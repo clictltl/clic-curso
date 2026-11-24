@@ -25,6 +25,7 @@ const photoSources={
   'relogio-sol.webp':'https://unsplash.com/photos/a-sundial-sitting-on-top-of-a-cement-block-CxJVLP2PsVk',
   'metronomo.webp':'https://commons.wikimedia.org/wiki/File:Taktell_Piccolo_Metronoom.jpg',
   'papert.webp':'https://commons.wikimedia.org/wiki/File:Seymour_Papert.jpg',
+  'piaget.webp':'https://commons.wikimedia.org/wiki/File:Jean_Piaget_in_Ann_Arbor.png',
   'novelo.webp':'https://clic.tltlab.org/app/novelo/editor'
 };
 function linkPhotoCredit(figure){
@@ -32,6 +33,7 @@ function linkPhotoCredit(figure){
   const file=image?.getAttribute('src')?.split('/').at(-1),url=photoSources[file];
   if(credit&&url){const label=credit.textContent;credit.replaceChildren(E('a',{href:url,target:'_blank',rel:'noopener noreferrer'},label));
     if(file==='metronomo.webp'||file==='papert.webp')credit.append(' ',E('a',{href:`https://creativecommons.org/licenses/by-sa/${file==='metronomo.webp'?'4.0':'3.0'}/`,target:'_blank',rel:'noopener noreferrer'},'Licença'));
+    if(figure.dataset.person)credit.prepend(E('strong',{},figure.dataset.person),E('br'));
   }
   return figure;
 }
@@ -42,6 +44,7 @@ function renderNode(node){
   if(typeof node!=='object')return document.createTextNode(node);
   const p=node.props||{};
   if(current?.code==='E3'&&p['data-name']==='Cartões')return understandings();
+  if(current?.code==='M1-11-A'&&p['data-name']==='Cartões')return axisCards();
   if(p['data-carousel'])return carousel(p['data-carousel']);
   if(p['data-kind']==='animation')return animation();
   if(p['data-kind']==='missing-photo')return document.createTextNode('');
@@ -104,6 +107,15 @@ function carousel(key){
 }
 function animation(){
   return createColoringAnimation(DATA.animation);
+}
+function axisCards(){
+  const list=E('div',{class:'axis-cards'});
+  DATA.axes.forEach(axis=>{
+    const card=E('details',{class:'axis-card'});card.open=axis.open;
+    const heading=E('span',{class:'axis-heading'},E('img',{src:axis.marker,alt:'',width:24,height:24}),E('span',{},axis.title));
+    const summary=E('summary',{},heading,E('span',{class:'axis-teaser'},axis.summary));
+    card.append(summary,E('div',{class:'axis-body'},E('p',{},axis.text)));list.append(card);
+  });return list;
 }
 function understandings(){
   const list=E('div',{class:'comprehensions'});
@@ -248,12 +260,14 @@ function renderSummary(){
 function renderCredits(){
   const wrap=E('div',{class:'summary-page'},E('h1',{},'Créditos das imagens'));
   const photos=[['Smartphone','Rahul Chakraborty','https://unsplash.com/photos/smartphone-and-laptop-workspace-xsGxhtAsfSA','Unsplash'],['Ábaco','Crissy Jarvis','https://unsplash.com/photos/multicolored-abacus-cHhbULJbPwM','Unsplash'],['Relógio de sol','Chris Kofoed','https://unsplash.com/photos/a-sundial-sitting-on-top-of-a-cement-block-CxJVLP2PsVk','Unsplash'],['Metrônomo','Henk Albert de Klerk','https://commons.wikimedia.org/wiki/File:Taktell_Piccolo_Metronoom.jpg','CC BY-SA 4.0'],['Seymour Papert','Matematicamente.it','https://commons.wikimedia.org/wiki/File:Seymour_Papert.jpg','CC BY-SA 3.0']];
+  photos.push(['Jean Piaget','autoria não identificada (Ensian, University of Michigan)','https://commons.wikimedia.org/wiki/File:Jean_Piaget_in_Ann_Arbor.png','Domínio público']);
   for(const[title,author,url,license]of photos)wrap.append(E('section',{class:'summary-module'},E('h2',{},title),E('p',{},'Foto de '+author+'. ',E('a',{href:url,target:'_blank',rel:'noopener noreferrer'},license))));
   wrap.append(E('p',{},'As fotos foram redimensionadas e convertidas para WebP. A captura do Novelo foi fornecida pela autora do curso.'));
   wrap.append(E('p',{},E('a',{href:'https://creativecommons.org/licenses/by-sa/4.0/',target:'_blank',rel:'noopener noreferrer'},'Licença CC BY-SA 4.0'),' · ',E('a',{href:'https://creativecommons.org/licenses/by-sa/3.0/',target:'_blank',rel:'noopener noreferrer'},'Licença CC BY-SA 3.0')));
   main.replaceChildren(wrap);
 }
 function render(focus=true){
+  main.classList.remove('supplemental-page');
   main.querySelectorAll('.coloring-demo').forEach(n=>n.dispose?.());
   hideTip();if(modal.open)modal.close();
   let path=location.pathname.replace(/\/+$/,'')+'/';if(path==='/')path='/e1/';
@@ -262,6 +276,7 @@ function render(focus=true){
   const screen=DATA.screens.find(s=>s.path===path);
   if(!screen){main.replaceChildren(E('div',{class:'summary-page'},E('h1',{},'Página não encontrada'),routeLink(DATA.screens[0],'Ir para o início')));return;}
   current=screen;document.title=(screen.code==='E1'?DATA.courseTitle:screen.title)+' | CLIC';
+  main.classList.toggle('supplemental-page',screen.code==='M1-15-A');
   const last=readStore('ultima',null);visited.add(screen.code);saveStore('vistas',[...visited]);if(screen.code!=='E1')saveStore('ultima',screen.code);
   const moduleScreens=DATA.screens.filter(s=>s.module===screen.module),position=moduleScreens.indexOf(screen)+1;
   const reading=E('article',{class:'reading','aria-label':screen.title});

@@ -2,7 +2,6 @@
 
 Fonte visual: Figma CLIC-AVAMEC, página Piloto - Módulos. Extração em 24/11/2026. As telas sem contexto visual completo usam o manuscrito local, com os componentes já extraídos.
 
-- Conferir o texto integral dos cartões fechados de M1-11-A, pois a extração retornou somente os resumos de alguns estados.
 - Conferência visual pendente por limite do Figma: M4-16
 - Conferência visual pendente por limite do Figma: M4-19
 - Conferência visual pendente por limite do Figma: M4-20
@@ -13,12 +12,11 @@ Fonte visual: Figma CLIC-AVAMEC, página Piloto - Módulos. Extração em 24/11/
 - Conferência visual pendente por limite do Figma: M4-27
 - Conferência visual pendente por limite do Figma: M4-29
 - Conferência visual pendente por limite do Figma: M4-30
-- Imagem sem arquivo correspondente: Jean Piaget
 - Imagem sem arquivo correspondente: captura do Caramelo com a malha, os blocos e o personagem
 
 - Nome definido pela autora em 24/11/2026: “Como integrar Computação ao Currículo”, já aplicado ao site.
 - Links dos fóruns e dos materiais ainda não definidos.
-- Curadoria de retrato de Piaget, captura do Caramelo e imagem dos dois pratos pendente.
+- Curadoria da captura do Caramelo e da imagem dos dois pratos pendente.
 - Conferência das diferenças entre celular e desktop pendente.
 
 ## Ajustes conferidos em 24/11/2026
@@ -34,3 +32,9 @@ Fonte visual: Figma CLIC-AVAMEC, página Piloto - Módulos. Extração em 24/11/
 - A saída da bolinha foi alterada a pedido da autora para um laço descendente com cruzamento, como um “e” cursivo espelhado verticalmente. O trecho de saída tem 1,9 segundo; a entrada e o processamento preservam os quadros anteriores.
 - Slides com fotografia apresentam foto à esquerda e título e descrição à direita no desktop, com imagem preenchendo a moldura. No celular os blocos ficam empilhados. Os créditos junto às imagens apontam para as fontes fornecidas em `rsc/referencias.md`, com link de licença quando aplicável. O rodapé não tem mais link para a página de créditos.
 - Modal de Papert reconstruído com retrato à esquerda e texto à direita no desktop, preservando os três parágrafos. Uma emissão de 42 confetes nas cores do CLIC acompanha a abertura e é encerrada ao fechar. A preferência de redução de movimento mantém as peças estáticas durante a breve exibição.
+
+## Terceira rodada de ajustes em 24/11/2026
+
+- Três eixos reconstruídos com bolinhas azul, verde e laranja, títulos, resumos e textos completos das instâncias `18:2042`, `18:2051` e `18:2060` do Figma. O primeiro cartão inicia aberto e os demais fechados, conforme a referência. Os cartões abrem e fecham por clique ou teclado.
+- A tela Piaget e Papert contém os dois retratos com borda tracejada, nomes e créditos clicáveis. A foto de Piaget e o crédito vêm dos arquivos fornecidos pela autora em `rsc/`. Os retratos ficam lado a lado no desktop e empilhados no celular.
+- A tela Saiba mais do Módulo 1 usa fundo bege e superfícies brancas para os slides, o índice lateral e a trilha da barra. A alteração é restrita a essa tela e é desfeita ao navegar para outra seção.

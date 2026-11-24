@@ -1,4 +1,24 @@
 /* Componentes conferidos com o Sumário e as referências visuais da autora. */
+.axis-cards{display:flex;flex-direction:column;gap:16px;width:100%}
+.axis-card{width:100%;padding:24px;border:1.5px solid var(--cor-borda-forte);border-radius:16px;background:var(--cor-superficie);box-shadow:var(--sombra-cartao)}
+.axis-card>summary{display:flex;flex-direction:column;gap:12px;list-style:none;cursor:pointer}
+.axis-card>summary::-webkit-details-marker{display:none}
+.axis-heading{display:flex;align-items:center;gap:12px;width:100%;font-size:24px;font-weight:500;line-height:1.25}
+.axis-heading img{flex:0 0 24px;width:24px;height:24px;object-fit:contain}
+.axis-heading>span{flex:1;min-width:0}
+.axis-heading::after{content:"+";font-size:24px;line-height:1.25;flex:none}
+.axis-card[open] .axis-heading::after{content:"−"}
+.axis-teaser{font-size:15px;font-weight:400;line-height:1.5;color:var(--cor-texto-suave)}
+.axis-card[open] .axis-teaser{display:none}
+.axis-card>.axis-body{margin-top:12px}
+.screen-body .axis-body p{font-size:17px;line-height:1.65}
+.screen-body [data-kind="portrait-pair"]{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start!important}
+.screen-body [data-kind="portrait-pair"]>[data-kind="photo"]{min-width:0;max-width:100%;width:100%}
+.screen-body [data-kind="portrait-pair"]>[data-kind="photo"]>img{display:block;width:100%;height:300px;object-fit:cover;object-position:50% 20%;border:1.5px dashed var(--cor-borda-forte);border-radius:16px;background:var(--cor-superficie-forte)}
+.screen-body [data-kind="portrait-pair"]>[data-person="Jean Piaget"]>img{object-position:50% 0%}
+.screen-body [data-kind="portrait-pair"] figcaption{font-size:13px;line-height:1.6}
+.screen-body [data-kind="portrait-pair"] figcaption strong{font-size:15px;font-weight:500;color:var(--cor-titulo)}
+main.supplemental-page{--cor-superficie:#fff;--cor-superficie-forte:#fff;background:var(--clic-creme)}
 .module-label{margin-bottom:8px;font-size:15px;line-height:1.55;color:var(--cor-texto-suave)}
 .screen-body [data-name="Citação em destaque"] p,.screen-body [data-name="Citação em destaque"] span,.screen-body [data-component="CitacaoEmDestaque"] p,.screen-body [data-component="CitacaoEmDestaque"] span{line-height:1.65!important}
 .screen-body [data-component="CartaoFixo"] p,.screen-body [data-name="Cartão fixo"] p{line-height:1.75!important}
@@ -79,6 +99,11 @@ dialog.papert-modal{width:880px;max-width:calc(100vw - 40px);padding:32px;border
 .screen-body .coloring-caption{font-size:17px;line-height:1.5;min-height:51px;color:var(--cor-titulo)}
 .position progress{margin-top:0}
 @media(max-width:800px){
+  .axis-card{padding:20px}
+  .axis-heading{font-size:22px;align-items:flex-start}
+  .axis-heading img{margin-top:2px}
+  .screen-body [data-kind="portrait-pair"]{grid-template-columns:minmax(0,1fr);gap:24px}
+  .screen-body [data-kind="portrait-pair"]>[data-kind="photo"]>img{height:340px}
   .module-label{font-size:14px}
   .carousel-panel>.photo-slide-body{grid-template-columns:minmax(0,1fr);gap:20px}
   .screen-body .photo-slide-body>[data-kind="photo"]>img{height:270px;object-fit:cover}

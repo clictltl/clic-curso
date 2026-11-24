@@ -14,7 +14,7 @@ const readStore=(key,fallback)=>{try{return JSON.parse(localStorage.getItem('cli
 let storageWarned=false;
 const saveStore=(key,value)=>{try{localStorage.setItem('clic-avamec:'+key,JSON.stringify(value));return true;}catch{if(!storageWarned){notify('O navegador não permitiu salvar. Copie suas anotações antes de sair.');storageWarned=true;}return false;}};
 let visited=new Set(readStore('vistas',[]));
-let current=null,backFromSummary=null,tooltip=null;
+let current=null,backFromSummary=null,tooltip=null,modalTrigger=null;
 const byCode=code=>DATA.screens.find(s=>s.code===code);
 const E=(tag,props={},...children)=>{const n=document.createElement(tag);for(const[k,v]of Object.entries(props)){if(k==='class')n.className=v;else n.setAttribute(k,String(v));}for(const c of children.flat()){if(c!=null)n.append(c instanceof Node?c:document.createTextNode(String(c)));}return n;};
 const plain=node=>typeof node==='object'&&node?node.children.map(plain).join(''):String(node??'');
@@ -25,6 +25,7 @@ const photoSources={
   'relogio-sol.webp':'https://unsplash.com/photos/a-sundial-sitting-on-top-of-a-cement-block-CxJVLP2PsVk',
   'metronomo.webp':'https://commons.wikimedia.org/wiki/File:Taktell_Piccolo_Metronoom.jpg',
   'papert.webp':'https://commons.wikimedia.org/wiki/File:Seymour_Papert.jpg',
+  'freire.webp':'https://commons.wikimedia.org/wiki/File:Paulo_Freire_1977.jpg',
   'piaget.webp':'https://commons.wikimedia.org/wiki/File:Jean_Piaget_in_Ann_Arbor.png',
   'novelo.webp':'https://clic.tltlab.org/app/novelo/editor'
 };
@@ -32,7 +33,7 @@ function linkPhotoCredit(figure){
   const image=figure.querySelector('img'),credit=figure.querySelector('figcaption');
   const file=image?.getAttribute('src')?.split('/').at(-1),url=photoSources[file];
   if(credit&&url){const label=credit.textContent;credit.replaceChildren(E('a',{href:url,target:'_blank',rel:'noopener noreferrer'},label));
-    if(file==='metronomo.webp'||file==='papert.webp')credit.append(' ',E('a',{href:`https://creativecommons.org/licenses/by-sa/${file==='metronomo.webp'?'4.0':'3.0'}/`,target:'_blank',rel:'noopener noreferrer'},'Licença'));
+    if(file==='metronomo.webp'||file==='papert.webp'||file==='freire.webp')credit.append(' ',E('a',{href:`https://creativecommons.org/licenses/by-sa/${file==='metronomo.webp'?'4.0':'3.0'}/`,target:'_blank',rel:'noopener noreferrer'},'Licença'));
     if(figure.dataset.person)credit.prepend(E('strong',{},figure.dataset.person),E('br'));
   }
   return figure;
@@ -170,25 +171,27 @@ function moduleIndex(screen){
     if(i===active)a.setAttribute('aria-current','step');aside.append(a);
   });return aside;
 }
-function openModal(key){
-  hideTip();clearConfetti();document.querySelector('#modal-title').textContent=key==='papert'?'Seymour Papert (1928 a 2016)':'O que são rotinas de pensamento?';
+function openModal(key,trigger=document.activeElement){
+  modalTrigger=trigger;
+  hideTip();clearConfetti();document.querySelector('#modal-title').textContent=key==='papert'?'Seymour Papert (1928 a 2016)':key==='freire'?'Paulo Freire':'O que são rotinas de pensamento?';
   const target=document.querySelector('#modal-content'),header=modal.querySelector('.modal-top');
-  modal.insertBefore(header,target);target.replaceChildren();modal.classList.toggle('papert-modal',key==='papert');
+  modal.insertBefore(header,target);target.replaceChildren();modal.classList.toggle('papert-modal',key==='papert'||key==='freire');
   const nodes=DATA.modals[key]||[];
-  if(key==='papert'){
+  if(key==='papert'||key==='freire'){
     const all=nodes.flatMap(walk),photo=all.find(n=>n.tag==='figure');
     const portrait=photo?renderNode(photo):null,copy=E('div',{class:'papert-copy'},header);
     const credit=portrait?.querySelector('figcaption');credit?.remove();portrait?.classList.add('papert-portrait');
     const seen=new Set();
     for(const n of all.filter(n=>n.tag==='p')){
-      const t=plain(n).trim();if(t.length<50||t.includes('Foto a curar')||seen.has(t)||t.includes('Matematicamente'))continue;
+      const t=plain(n).trim();if(n.props?.['data-kind']==='biography-pending'){copy.append(E('p',{class:'biography-pending'},t));continue;}if(t.length<50||t.includes('Foto a curar')||seen.has(t)||t.includes('Matematicamente'))continue;
       seen.add(t);copy.append(E('p',{},t));
     }
+    if(key==='freire'){const source=DATA.tips.find(t=>t.term==='Freire');copy.append(E('section',{class:'biography-source'},E('h3',{},'Leitura relacionada'),...source.definition.split('\n\n').map(t=>E('p',{},t))));}
     if(credit)copy.append(credit);
     target.append(E('div',{class:'papert-layout'},portrait,copy));
   }else for(const n of nodes)if(n.tag!=='h1')target.append(renderNode(n));
   modal.showModal();
-  if(key==='papert')papertConfetti();
+  if(key==='papert'||key==='freire')papertConfetti();
 }
 let confettiLayer=null,confettiTimer=null;
 function clearConfetti(){clearTimeout(confettiTimer);confettiLayer?.remove();confettiLayer=null;}
@@ -212,13 +215,19 @@ function papertConfetti(){
   }
   confettiTimer=setTimeout(clearConfetti,reduced?1800:3400);
 }
-modal.addEventListener('close',clearConfetti);
+modal.addEventListener('close',()=>{clearConfetti();if(modalTrigger?.isConnected)modalTrigger.focus({preventScroll:true});modalTrigger=null;});
 document.querySelector('#close-modal').addEventListener('click',()=>{clearConfetti();modal.close();});
 modal.addEventListener('cancel',clearConfetti);
 modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){clearConfetti();modal.close();}}});
-function hideTip(){tooltip?.remove();tooltip=null;}
+function hideTip(){document.querySelectorAll('[aria-describedby="term-tooltip"]').forEach(n=>n.removeAttribute('aria-describedby'));tooltip?.remove();tooltip=null;}
+function attachFreire(container){
+  const walker=document.createTreeWalker(container,NodeFilter.SHOW_TEXT);const matches=[];let node;
+  while((node=walker.nextNode()))if(!node.parentElement.closest('button,a,textarea')&&node.textContent.includes('Paulo Freire'))matches.push(node);
+  for(const node of matches){const index=node.textContent.indexOf('Paulo Freire'),button=E('button',{class:'plain modal-link',type:'button','aria-haspopup':'dialog'},'Paulo Freire');button.addEventListener('click',()=>openModal('freire',button));node.replaceWith(document.createTextNode(node.textContent.slice(0,index)),button,document.createTextNode(node.textContent.slice(index+12)));}
+}
 function attachTips(container,screen){
-  const entries=(DATA.tips||[]).filter(t=>t.screens.includes(screen.code));
+  const entries=(DATA.tips||[]).filter(t=>t.screens.includes(screen.code)).sort((a,b)=>b.term.length-a.term.length);
+  attachFreire(container);
   for(const tip of entries){
     const walker=document.createTreeWalker(container,NodeFilter.SHOW_TEXT);let n;
     while((n=walker.nextNode())){
@@ -228,9 +237,11 @@ function attachTips(container,screen){
       const start=n.textContent.toLowerCase().indexOf(term.toLowerCase());
       const before=n.textContent.slice(0,start),match=n.textContent.slice(start,start+term.length),after=n.textContent.slice(start+term.length);
       const button=E('button',{class:'term'+(tip.type==='source'?' source':''),type:'button','aria-label':match+(tip.type==='source'?', consultar fonte':', consultar definição')},match);
-      function show(){hideTip();tooltip=E('div',{class:'tooltip',role:'tooltip',id:'term-tooltip'},tip.definition);if(tip.link)tooltip.append(E('p',{},E('a',{href:tip.link,target:'_blank',rel:'noopener noreferrer'},'Abrir a fonte')));document.body.append(tooltip);button.setAttribute('aria-describedby','term-tooltip');const r=button.getBoundingClientRect(),w=tooltip.offsetWidth;tooltip.style.left=Math.max(16,Math.min(r.left,innerWidth-w-16))+'px';tooltip.style.top=Math.max(16,Math.min(r.bottom+8,innerHeight-tooltip.offsetHeight-16))+'px';}
+      function show(){hideTip();tooltip=E('div',{class:'tooltip',role:tip.link?'region':'tooltip',id:'term-tooltip','aria-label':tip.type==='source'?'Fonte de '+match:'Definição de '+match},...tip.definition.split('\n\n').map(t=>E('p',{},t))); if(tip.link)tooltip.append(E('p',{},E('a',{href:tip.link,target:'_blank',rel:'noopener noreferrer'},'Abrir a fonte')));tooltip.addEventListener('mouseleave',e=>{if(e.relatedTarget!==button&&!tooltip?.contains(document.activeElement))hideTip();});tooltip.addEventListener('focusout',e=>{if(e.relatedTarget!==button&&!tooltip?.contains(e.relatedTarget))hideTip();});document.body.append(tooltip);button.setAttribute('aria-describedby','term-tooltip');const r=button.getBoundingClientRect(),w=tooltip.offsetWidth;tooltip.style.left=Math.max(16,Math.min(r.left,innerWidth-w-16))+'px';tooltip.style.top=Math.max(16,Math.min(r.bottom+8,innerHeight-tooltip.offsetHeight-16))+'px';}
+      button.addEventListener('keydown',e=>{if(e.key==='ArrowDown'&&tip.link){e.preventDefault();show();tooltip.querySelector('a')?.focus();}});
       button.addEventListener('mouseenter',show);button.addEventListener('focus',show);button.addEventListener('click',show);
-      if(tip.type!=='source'){button.addEventListener('mouseleave',hideTip);button.addEventListener('blur',()=>{button.removeAttribute('aria-describedby');hideTip();});}
+      button.addEventListener('mouseleave',e=>{if(!tooltip?.contains(e.relatedTarget)&&document.activeElement!==button)hideTip();});
+      button.addEventListener('blur',e=>{if(!tooltip?.contains(e.relatedTarget))hideTip();});
       n.replaceWith(document.createTextNode(before),button,document.createTextNode(after));break;
     }
   }
@@ -261,6 +272,7 @@ function renderSummary(){
 function renderCredits(){
   const wrap=E('div',{class:'summary-page'},E('h1',{},'Créditos das imagens'));
   const photos=[['Smartphone','Rahul Chakraborty','https://unsplash.com/photos/smartphone-and-laptop-workspace-xsGxhtAsfSA','Unsplash'],['Ábaco','Crissy Jarvis','https://unsplash.com/photos/multicolored-abacus-cHhbULJbPwM','Unsplash'],['Relógio de sol','Chris Kofoed','https://unsplash.com/photos/a-sundial-sitting-on-top-of-a-cement-block-CxJVLP2PsVk','Unsplash'],['Metrônomo','Henk Albert de Klerk','https://commons.wikimedia.org/wiki/File:Taktell_Piccolo_Metronoom.jpg','CC BY-SA 4.0'],['Seymour Papert','Matematicamente.it','https://commons.wikimedia.org/wiki/File:Seymour_Papert.jpg','CC BY-SA 3.0']];
+  photos.push(['Paulo Freire','Slobodan Dimitro','https://commons.wikimedia.org/wiki/File:Paulo_Freire_1977.jpg','CC BY-SA 3.0']);
   photos.push(['Jean Piaget','autoria não identificada (Ensian, University of Michigan)','https://commons.wikimedia.org/wiki/File:Jean_Piaget_in_Ann_Arbor.png','Domínio público']);
   for(const[title,author,url,license]of photos)wrap.append(E('section',{class:'summary-module'},E('h2',{},title),E('p',{},'Foto de '+author+'. ',E('a',{href:url,target:'_blank',rel:'noopener noreferrer'},license))));
   wrap.append(E('p',{},'As fotos foram redimensionadas e convertidas para WebP. A captura do Novelo foi fornecida pela autora do curso.'));
@@ -308,5 +320,7 @@ document.addEventListener('keydown',e=>{
   const index=DATA.screens.indexOf(current),target=e.key==='ArrowRight'?DATA.screens[index+1]:e.key==='ArrowLeft'?DATA.screens[index-1]:null;
   if(target){e.preventDefault();navigate(target.path);}
 });
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.term,.tooltip'))hideTip();});
+addEventListener('resize',hideTip);
 addEventListener('scroll',hideTip,{passive:true});
 render(false);

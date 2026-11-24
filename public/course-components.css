@@ -141,3 +141,19 @@ dialog.papert-modal{width:880px;max-width:calc(100vw - 40px);padding:32px;border
   .coloring-replay{position:absolute;bottom:0;right:0;font-size:12px;padding:6px 10px}
   .screen-body .coloring-caption{font-size:15px;min-height:68px}
 }
+
+/* A navegação ocupa sempre a base da janela, com espaço livre no documento. */
+body:has(.page-nav){padding-bottom:90px;scroll-padding-bottom:110px}
+html{scroll-padding-bottom:110px}
+body:has(.page-nav) main{padding-bottom:120px}
+.page-nav{position:fixed;z-index:25;left:50%;bottom:0;transform:translateX(-50%);width:calc(100% - 48px);max-width:960px;padding:14px 0 calc(14px + env(safe-area-inset-bottom));flex-wrap:nowrap;align-items:center;isolation:isolate}
+.page-nav::before{content:"";position:absolute;inset:0;left:50%;transform:translateX(-50%);width:100vw;background:var(--cor-fundo);border-top:1px solid var(--cor-borda);z-index:-1}
+.page-nav>a:last-child{margin-left:auto;text-align:center}
+.tooltip{max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;white-space:normal}
+.tooltip p+p{margin-top:12px}
+.term.source{text-decoration-style:solid}
+.biography-pending{padding:20px;background:var(--cor-superficie);border-radius:14px}
+.biography-source{display:flex;flex-direction:column;gap:12px}
+.biography-source h3{font-size:18px}
+.biography-source p{font-size:15px}
+@media(max-width:800px){.page-nav .pill{font-size:15px;padding:10px 16px;min-height:46px}.page-nav{gap:12px}.papert-copy>.modal-top{flex-wrap:wrap}}

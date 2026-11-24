@@ -46,3 +46,10 @@ Fonte visual: Figma CLIC-AVAMEC, página Piloto - Módulos. Extração em 24/11/
 - A saída da bolinha usa os 17 pontos da entrada em sequência inversa e espelhados para a direita, formando dois saltos. A caixa desliza para a esquerda durante a saída, para deixar o movimento visível fora dela. O laço anterior foi retirado.
 - M1-13b apresenta o parágrafo de transição com tipografia maior, entrelinha 1,5 e alinhamento central. A coluna lateral sai dessa tela para ampliar a área de leitura e dar espaço ao texto.
 - Os confetes de Papert se distribuem por toda a área visível, com peças de 12 a 20 px de largura, maiores que as anteriores. São 84 peças no desktop e 56 no celular. O efeito permanece breve, respeita redução de movimento e é encerrado ao fechar.
+
+## Quinta rodada de ajustes em 24/11/2026
+
+- Navegação entre telas fixa na base da janela, com uma faixa de fundo e espaço reservado no documento para leitura do conteúdo e do rodapé. Os controles internos dos slides permanecem no cartão.
+- Nome Paulo Freire abre um modal com o mesmo desenho e confetes de Papert. O retrato e o crédito são os fornecidos pela autora em `rsc/`. A biografia tem a indicação “Texto em preparação.” e aguarda a redação da autora; a leitura relacionada recupera o convite e a referência já existentes.
+- Revisados os 21 registros de tooltips. Merkle, Freire, BNCC Computação e Wazlawick recuperam os convites à leitura de `conteudo/fontes.md`, substituindo notas editoriais internas. Edições e links ainda não confirmados não foram inventados. O convite de Freire fica na leitura relacionada do modal.
+- Fontes priorizam o termo mais longo para evitar que a definição de BNCC esconda a fonte de BNCC Computação. Balões preservam parágrafos, cabem na janela e fecham por Escape ou toque fora; links de fonte também podem ser focados com Seta para baixo a partir do termo.

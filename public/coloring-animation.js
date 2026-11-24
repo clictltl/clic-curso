@@ -15,10 +15,8 @@ export function createColoringAnimation(data){
   const parts=[back,ball,front,label];
   const keys=['back','ball','front','label'];
   const lerp=(a,b,t)=>a+(b-a)*t;
-  // O laço fica abaixo do cruzamento, como um e cursivo espelhado verticalmente.
-  const exitPath=document.createElementNS('http://www.w3.org/2000/svg','path');
-  exitPath.setAttribute('d','M303 140 C325 142 352 157 365 174 C382 198 358 218 338 199 C311 173 335 133 379 130 C420 127 472 133 525 120');
-  const exitLength=exitPath.getTotalLength();
+  // Inverte a sequência da entrada e espelha os pontos para o lado direito.
+  const exitPoints=frames.slice(0,17).reverse().map(f=>({...f.ball,x:532-f.ball.x}));
   function geometry(el,a,b,t){
     el.style.width=a.width+'px';el.style.height=a.height+'px';
     // Figma gira a partir da origem local. O eixo Y do CSS tem o mesmo sentido.
@@ -28,7 +26,7 @@ export function createColoringAnimation(data){
   function sparkle(index,t){
     const samples=Object.keys(data.sparks).map(id=>({index:frames.findIndex(f=>f.figma===id),nodes:data.sparks[id]})).sort((a,b)=>a.index-b.index);
     const point=index+t;
-    if(point<17||point>=23){particles.hidden=true;return;}
+    if(point<17||point>=22){particles.hidden=true;return;}
     particles.hidden=false;
     let a=samples[0],b=samples.at(-1);
     for(let i=0;i<samples.length-1;i++)if(point>=samples[i].index&&point<=samples[i+1].index){a=samples[i];b=samples[i+1];break;}
@@ -49,7 +47,16 @@ export function createColoringAnimation(data){
     parts.forEach((el,i)=>geometry(el,a[keys[i]],b[keys[i]],t));
     const exitProgress=index<22?0:index===22?t*.6:index===23?.6+t*.4:1;
     section.dataset.exitProgress=exitProgress.toFixed(3);
-    if(index>=22){const p=exitPath.getPointAtLength(exitLength*exitProgress);ball.style.transform=`translate(${p.x-30}px,${p.y-30}px)`;}
+    if(index>=22){
+      const step=exitProgress*(exitPoints.length-1),from=Math.min(exitPoints.length-2,Math.floor(step)),local=step-from;
+      geometry(ball,exitPoints[from],exitPoints[from+1],local);
+      // A caixa desliza para a esquerda enquanto os saltos acontecem à direita.
+      const slide=1-(1-Math.min(1,exitProgress*1.8))**3;
+      const boxX=lerp(241,-140,slide);
+      geometry(back,{...a.back,x:boxX,y:94,rotation:0},{...a.back,x:boxX,y:94,rotation:0},0);
+      geometry(front,{...a.front,x:boxX,y:124,rotation:0},{...a.front,x:boxX,y:124,rotation:0},0);
+      geometry(label,{...a.label,x:boxX+23.5,y:141,rotation:0},{...a.label,x:boxX+23.5,y:141,rotation:0},0);
+    }
     const phase=index>=22?2:index>=16?1:0;
     section.dataset.phase=['entrada','processamento','saida'][phase];
     section.dataset.frame=String(index+1);

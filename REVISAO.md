@@ -38,3 +38,11 @@ Fonte visual: Figma CLIC-AVAMEC, página Piloto - Módulos. Extração em 24/11/
 - Três eixos reconstruídos com bolinhas azul, verde e laranja, títulos, resumos e textos completos das instâncias `18:2042`, `18:2051` e `18:2060` do Figma. O primeiro cartão inicia aberto e os demais fechados, conforme a referência. Os cartões abrem e fecham por clique ou teclado.
 - A tela Piaget e Papert contém os dois retratos com borda tracejada, nomes e créditos clicáveis. A foto de Piaget e o crédito vêm dos arquivos fornecidos pela autora em `rsc/`. Os retratos ficam lado a lado no desktop e empilhados no celular.
 - A tela Saiba mais do Módulo 1 usa fundo bege e superfícies brancas para os slides, o índice lateral e a trilha da barra. A alteração é restrita a essa tela e é desfeita ao navegar para outra seção.
+
+## Quarta rodada de ajustes em 24/11/2026
+
+- M2-16 contém somente a pausa com o campo de anotação. O parágrafo e o destaque que vinham depois passam à nova tela M2-16b, “Investigação e autoria”, antes do fórum. O endereço da pausa e sua chave de anotação local são preservados. O percurso passa a ter 91 telas, com 19 no Módulo 2.
+- Os rótulos “Pausa para pensar” passam a “Pausa para refletir” em todo o site.
+- A saída da bolinha usa os 17 pontos da entrada em sequência inversa e espelhados para a direita, formando dois saltos. A caixa desliza para a esquerda durante a saída, para deixar o movimento visível fora dela. O laço anterior foi retirado.
+- M1-13b apresenta o parágrafo de transição com tipografia maior, entrelinha 1,5 e alinhamento central. A coluna lateral sai dessa tela para ampliar a área de leitura e dar espaço ao texto.
+- Os confetes de Papert se distribuem por toda a área visível, com peças de 12 a 20 px de largura, maiores que as anteriores. São 84 peças no desktop e 56 no celular. O efeito permanece breve, respeita redução de movimento e é encerrado ao fechar.

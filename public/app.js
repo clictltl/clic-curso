@@ -1,0 +1,213 @@
+const main=document.querySelector('main');
+const modal=document.querySelector('#modal');
+const DATA=await fetch('/curso.json').then(r=>{if(!r.ok)throw Error('Conteúdo indisponível');return r.json();}).catch(()=>null);
+if(!DATA){main.textContent='Não foi possível carregar o curso. Atualize esta página para tentar novamente.';throw Error('Curso indisponível');}
+const titles=['Apresentação','Desmistificando a computação','O construcionismo e a computação','Integrando a computação às demais áreas do conhecimento','Vivência prática'];
+const steps={
+  1:[['O que é computação','M1-01'],['Por que ensinar','M1-06'],['O que ensinar','M1-10'],['Fórum','M1-14'],['Saiba mais','M1-15-A']],
+  2:[['Objetos para pensar','M2-01'],['Construcionismo','M2-06'],['Letramento crítico','M2-09'],['Desenhos com Computação','M2-14'],['Fórum','M2-17']],
+  3:[['Pontes pedagógicas','M3-01'],['Anatomia de uma SD','M3-05'],['Como nasce uma sequência','M3-07'],['Para inspirar','M3-17'],['Fórum','M3-18']],
+  4:[['O incômodo','M4-01'],['Os primeiros passos','M4-06'],['A tecnologia','M4-15'],['Avaliar e adaptar','M4-18'],['Sua vez','M4-25']]
+};
+const readStore=(key,fallback)=>{try{return JSON.parse(localStorage.getItem('clic-avamec:'+key))??fallback;}catch{return fallback;}};
+let storageWarned=false;
+const saveStore=(key,value)=>{try{localStorage.setItem('clic-avamec:'+key,JSON.stringify(value));return true;}catch{if(!storageWarned){notify('O navegador não permitiu salvar. Copie suas anotações antes de sair.');storageWarned=true;}return false;}};
+let visited=new Set(readStore('vistas',[]));
+let current=null,backFromSummary=null,tooltip=null;
+const byCode=code=>DATA.screens.find(s=>s.code===code);
+const E=(tag,props={},...children)=>{const n=document.createElement(tag);for(const[k,v]of Object.entries(props)){if(k==='class')n.className=v;else n.setAttribute(k,String(v));}for(const c of children.flat()){if(c!=null)n.append(c instanceof Node?c:document.createTextNode(String(c)));}return n;};
+const plain=node=>typeof node==='object'&&node?node.children.map(plain).join(''):String(node??'');
+const walk=node=>node&&typeof node==='object'?[node,...node.children.flatMap(walk)]:[];
+function notify(message){const n=document.querySelector('.status-message');n.textContent=message;n.classList.add('visible');clearTimeout(notify.timer);notify.timer=setTimeout(()=>n.classList.remove('visible'),5000);}
+function routeLink(screen,label,secondary=false){return E('a',{href:screen.path,'data-route':'',class:'pill'+(secondary?' secondary':'')},label);}
+function renderNode(node){
+  if(node==null)return document.createTextNode('');
+  if(typeof node!=='object')return document.createTextNode(node);
+  const p=node.props||{};
+  if(p['data-carousel'])return carousel(p['data-carousel']);
+  if(p['data-kind']==='animation')return animation();
+  if(p['data-kind']==='missing-photo')return document.createTextNode('');
+  if(p['data-kind']==='disclosure'||p['data-name']==='Cartão que abre'){
+    const paras=walk(node).filter(n=>n.tag==='p').map(plain).filter(t=>t&&t!=='+'&&t!=='−');
+    const d=E('details',{},E('summary',{},paras[0]||'Ler mais'),E('div',{},...paras.slice(1).map(t=>E('p',{},t))));return d;
+  }
+  const tag=['a','p','span','div','img','button','textarea','h1','h2','h3','figure','figcaption','blockquote','ul','ol','li','label','strong','em','br'].includes(node.tag)?node.tag:'div';
+  const el=E(tag);
+  for(const[key,value]of Object.entries(p)){
+    if(key==='style'){el.style.cssText=value;continue;}
+    if(key==='data-component-props'||key==='children'||value==null)continue;
+    if(['href','src','alt','target','rel','loading','type','aria-label','aria-hidden'].includes(key)||key.startsWith('data-'))el.setAttribute(key,String(value));
+  }
+  if(tag==='img'){el.loading='lazy';if(!el.hasAttribute('alt'))el.alt='';}
+  for(const child of node.children||[])el.append(renderNode(child));
+  if(tag==='span'&&((current?.code==='M2-02'&&el.textContent==='Seymour Papert')||(current?.code==='M4-13'&&el.textContent==='Vejo, Penso, Pergunto'))){
+    const b=E('button',{class:'plain modal-link',type:'button','aria-haspopup':'dialog'},el.textContent);b.style.cssText=el.style.cssText;b.addEventListener('click',()=>openModal(current.code==='M2-02'?'papert':'rotinas'));return b;
+  }
+  if(tag==='button'&&!p['data-copy']){
+    const label=el.textContent.trim();
+    if(label==='Abrir o Caramelo'||label==='Abrir o Novelo'){
+      const a=E('a',{href:label.includes('Caramelo')?'https://clic.tltlab.org/caramelo/':'https://clic.tltlab.org/app/novelo/editor',target:'_blank',rel:'noopener noreferrer','data-kind':'button'},label);return a;
+    }
+    if(label==='Abrir a sequência'||label==='Baixar materiais')return E('p',{class:'note-info'},'Link disponível em breve.');
+  }
+  if(tag==='a'&&!el.hasAttribute('href')){
+    const label=el.textContent.trim();
+    if(label==='Seymour Papert'&&current?.code==='M2-02'){el.href='#papert';el.addEventListener('click',e=>{e.preventDefault();openModal('papert');});}
+    else if(label.includes('Vejo, Penso, Pergunto')&&current?.code==='M4-13'){el.href='#rotinas';el.addEventListener('click',e=>{e.preventDefault();openModal('rotinas');});}
+    else if(label==='Abrir a sequência'||label==='Baixar materiais'){const msg=E('p',{class:'note-info'},'Link disponível em breve.');return msg;}
+    else if(label.includes('Caramelo')){el.href='https://clic.tltlab.org/caramelo/';el.target='_blank';el.rel='noopener noreferrer';}
+    else if(label.includes('Novelo')){el.href='https://clic.tltlab.org/app/novelo/editor';el.target='_blank';el.rel='noopener noreferrer';}
+    else if(label.startsWith('Copiar')){const b=E('button',{'data-copy':'true',type:'button'},'Copiar resposta');return b;}
+    else {el.removeAttribute('target');el.removeAttribute('rel');el.style.cursor='default';}
+  }
+  return el;
+}
+function carousel(key){
+  const slides=(DATA.variants[key]||[]).filter(Boolean);
+  const box=E('section',{class:'carousel','aria-label':'Slides'}),panel=E('div',{class:'carousel-panel'});
+  let i=0;
+  const count=E('span',{'aria-live':'polite','aria-atomic':'true'});
+  const prev=E('button',{class:'secondary',type:'button'},'Anterior');
+  const next=E('button',{type:'button'},'Próximo');
+  function show(){panel.replaceChildren(renderNode(slides[i]));count.textContent=`${i+1} de ${slides.length}`;prev.disabled=i===0;next.disabled=i===slides.length-1;}
+  prev.addEventListener('click',()=>{i--;show();});next.addEventListener('click',()=>{i++;show();});
+  box.append(panel,E('div',{class:'carousel-controls'},prev,count,next));
+  if(slides.length)show();else panel.textContent='Conteúdo indisponível.';
+  return box;
+}
+function animation(){
+  const stage=E('div',{class:'animation-stage','aria-label':'Uma bolinha lilás entra na caixa colorir e sai laranja.'},E('div',{class:'animation-box'},'colorir'),E('img',{class:'animation-ball',src:DATA.animation.input,alt:''}),E('img',{class:'animation-ball output',src:DATA.animation.output,alt:''}));
+  const replay=E('button',{class:'secondary',type:'button'},'Reproduzir');
+  replay.addEventListener('click',()=>{stage.classList.remove('play');void stage.offsetWidth;stage.classList.add('play');replay.textContent='De novo';});
+  return E('section',{'data-animation':''},stage,replay);
+}
+function attachNotes(container){
+  // Figma field frames become native form controls with local persistence.
+  const frames=[...container.querySelectorAll('[data-name]')].filter(n=>/^(campo|caixa de resposta)/i.test(n.dataset.name));
+  for(const [i,frame]of frames.entries()){
+    if(frame.querySelector('textarea'))continue;
+    const label=frame.dataset.name.replace(/^campo\s*/i,'').trim()||'Sua resposta';
+    frame.replaceWith(E('label',{},label,E('textarea',{'aria-label':label,'data-note':'campo-'+i})));
+  }
+  const fields=[...container.querySelectorAll('textarea')];
+  fields.forEach((field,i)=>{
+    const label=field.parentElement.querySelector(':scope>p')?.textContent;
+    if(label&&field.parentElement.dataset.name?.startsWith('Campo'))field.setAttribute('aria-label',label);
+    const key=`nota:${current.code}:${field.dataset.note||'campo'}:${i}`;
+    field.value=readStore(key,'');field.addEventListener('input',()=>saveStore(key,field.value));
+    const hint=E('p',{class:'note-info'},'Sua resposta fica somente neste navegador e pode se perder se os dados de navegação forem apagados.');field.after(hint);
+  });
+  for(const button of container.querySelectorAll('[data-copy]'))button.addEventListener('click',async()=>{
+    const value=fields.map(f=>f.value.trim()).filter(Boolean).join('\n\n');
+    if(!value){notify('Escreva uma resposta antes de copiar.');fields[0]?.focus();return;}
+    try{await navigator.clipboard.writeText(value);notify('Resposta copiada. Você pode colá-la no fórum do AVAMEC.');}
+    catch{fields[0]?.focus();fields[0]?.select();notify('Selecione e copie o texto pelo menu do navegador.');}
+  });
+}
+function moduleIndex(screen){
+  const aside=E('aside',{class:'module-index','aria-label':'Neste módulo'},E('h2',{},'Neste módulo'));
+  const moduleScreens=DATA.screens.filter(s=>s.module===screen.module),currentIndex=moduleScreens.indexOf(screen);
+  const allSteps=steps[screen.module]||[];
+  let active=0;allSteps.forEach((s,i)=>{if(currentIndex>=moduleScreens.indexOf(byCode(s[1])))active=i;});
+  allSteps.forEach(([title,code],i)=>{
+    const target=byCode(code);if(!target)return;
+    const a=E('a',{href:target.path,'data-route':''},E('span',{class:'dot '+(i===active?'current':visited.has(code)?'seen':''),'aria-hidden':'true'}),title);
+    if(i===active)a.setAttribute('aria-current','step');aside.append(a);
+  });return aside;
+}
+function openModal(key){
+  hideTip();document.querySelector('#modal-title').textContent=key==='papert'?'Seymour Papert (1928 a 2016)':'O que são rotinas de pensamento?';
+  const target=document.querySelector('#modal-content');target.replaceChildren();
+  const nodes=DATA.modals[key]||[];
+  if(key==='papert'){
+    const all=nodes.flatMap(walk),photo=all.find(n=>n.tag==='figure');if(photo)target.append(renderNode(photo));
+    const seen=new Set();
+    for(const n of all.filter(n=>n.tag==='p')){
+      const t=plain(n).trim();if(t.length<50||t.includes('Foto a curar')||seen.has(t)||t.includes('Matematicamente'))continue;
+      seen.add(t);target.append(E('p',{},t));
+    }
+  }else for(const n of nodes)if(n.tag!=='h1')target.append(renderNode(n));
+  modal.showModal();
+}
+document.querySelector('#close-modal').addEventListener('click',()=>modal.close());
+modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();}});
+function hideTip(){tooltip?.remove();tooltip=null;}
+function attachTips(container,screen){
+  const entries=(DATA.tips||[]).filter(t=>t.screens.includes(screen.code));
+  for(const tip of entries){
+    const walker=document.createTreeWalker(container,NodeFilter.SHOW_TEXT);let n;
+    while((n=walker.nextNode())){
+      if(n.parentElement.closest('button,a,h1,h2,h3,.carousel,textarea'))continue;
+      const aliases=tip.term==='depuração'?['depuração','depurar','depuraram']:[tip.term];
+      const term=aliases.find(t=>n.textContent.toLowerCase().includes(t.toLowerCase()));if(!term)continue;
+      const start=n.textContent.toLowerCase().indexOf(term.toLowerCase());
+      const before=n.textContent.slice(0,start),match=n.textContent.slice(start,start+term.length),after=n.textContent.slice(start+term.length);
+      const button=E('button',{class:'term'+(tip.type==='source'?' source':''),type:'button','aria-label':match+(tip.type==='source'?', consultar fonte':', consultar definição')},match);
+      function show(){hideTip();tooltip=E('div',{class:'tooltip',role:'tooltip',id:'term-tooltip'},tip.definition);if(tip.link)tooltip.append(E('p',{},E('a',{href:tip.link,target:'_blank',rel:'noopener noreferrer'},'Abrir a fonte')));document.body.append(tooltip);button.setAttribute('aria-describedby','term-tooltip');const r=button.getBoundingClientRect(),w=tooltip.offsetWidth;tooltip.style.left=Math.max(16,Math.min(r.left,innerWidth-w-16))+'px';tooltip.style.top=Math.max(16,Math.min(r.bottom+8,innerHeight-tooltip.offsetHeight-16))+'px';}
+      button.addEventListener('mouseenter',show);button.addEventListener('focus',show);button.addEventListener('click',show);
+      if(tip.type!=='source'){button.addEventListener('mouseleave',hideTip);button.addEventListener('blur',()=>{button.removeAttribute('aria-describedby');hideTip();});}
+      n.replaceWith(document.createTextNode(before),button,document.createTextNode(after));break;
+    }
+  }
+}
+function renderSummary(){
+  const wrap=E('div',{class:'summary-page'},E('h1',{},'Sumário'),E('p',{},'Escolha um módulo ou uma tela para continuar a leitura.'));
+  if(backFromSummary)wrap.append(routeLink(backFromSummary,'Voltar à leitura',true));
+  for(let module=0;module<=4;module++){
+    const list=E('ol');
+    for(const screen of DATA.screens.filter(s=>s.module===module)){
+      const state=screen.code===backFromSummary?.code?'current':visited.has(screen.code)?'seen':'';
+      const label=screen.title+(state==='current'?', tela atual':state==='seen'?', visitada':'');
+      list.append(E('li',{},E('a',{href:screen.path,'data-route':'','aria-label':label},E('span',{class:'dot '+state,'aria-hidden':'true'}),screen.title)));
+    }
+    wrap.append(E('section',{class:'summary-module'},E('h2',{},module?`Módulo ${module}: ${titles[module]}`:titles[0]),list));
+  }
+  main.replaceChildren(wrap);
+}
+function renderCredits(){
+  const wrap=E('div',{class:'summary-page'},E('h1',{},'Créditos das imagens'));
+  const photos=[['Smartphone','Rahul Chakraborty','https://unsplash.com/photos/smartphone-and-laptop-workspace-xsGxhtAsfSA','Unsplash'],['Ábaco','Crissy Jarvis','https://unsplash.com/photos/multicolored-abacus-cHhbULJbPwM','Unsplash'],['Relógio de sol','Chris Kofoed','https://unsplash.com/photos/a-sundial-sitting-on-top-of-a-cement-block-CxJVLP2PsVk','Unsplash'],['Metrônomo','Henk Albert de Klerk','https://commons.wikimedia.org/wiki/File:Taktell_Piccolo_Metronoom.jpg','CC BY-SA 4.0'],['Seymour Papert','Matematicamente.it','https://commons.wikimedia.org/wiki/File:Seymour_Papert.jpg','CC BY-SA 3.0']];
+  for(const[title,author,url,license]of photos)wrap.append(E('section',{class:'summary-module'},E('h2',{},title),E('p',{},'Foto de '+author+'. ',E('a',{href:url,target:'_blank',rel:'noopener noreferrer'},license))));
+  wrap.append(E('p',{},'As fotos foram redimensionadas e convertidas para WebP. A captura do Novelo foi fornecida pela autora do curso.'));
+  wrap.append(E('p',{},E('a',{href:'https://creativecommons.org/licenses/by-sa/4.0/',target:'_blank',rel:'noopener noreferrer'},'Licença CC BY-SA 4.0'),' · ',E('a',{href:'https://creativecommons.org/licenses/by-sa/3.0/',target:'_blank',rel:'noopener noreferrer'},'Licença CC BY-SA 3.0')));
+  main.replaceChildren(wrap);
+}
+function render(focus=true){
+  hideTip();if(modal.open)modal.close();
+  let path=location.pathname.replace(/\/+$/,'')+'/';if(path==='/')path='/e1/';
+  if(path==='/sumario/'){document.title='Sumário | CLIC';renderSummary();if(focus)main.focus();return;}
+  if(path==='/creditos/'){document.title='Créditos das imagens | CLIC';renderCredits();if(focus)main.focus();return;}
+  const screen=DATA.screens.find(s=>s.path===path);
+  if(!screen){main.replaceChildren(E('div',{class:'summary-page'},E('h1',{},'Página não encontrada'),routeLink(DATA.screens[0],'Ir para o início')));return;}
+  current=screen;document.title=screen.title+' | CLIC';
+  const last=readStore('ultima',null);visited.add(screen.code);saveStore('vistas',[...visited]);if(screen.code!=='E1')saveStore('ultima',screen.code);
+  const moduleScreens=DATA.screens.filter(s=>s.module===screen.module),position=moduleScreens.indexOf(screen)+1;
+  const reading=E('article',{class:'reading','aria-label':screen.title});
+  if(screen.module)reading.append(E('div',{class:'position'},`Módulo ${screen.module} · tela ${position} de ${moduleScreens.length}`,E('progress',{value:position,max:moduleScreens.length,'aria-label':`Posição no módulo ${screen.module}`})));
+  const body=E('div',{class:'screen-body'},...screen.body.map(renderNode));reading.append(body);
+  if(!body.querySelector('h1')){const hidden=E('h1',{class:'sr-only'},screen.title);body.prepend(hidden);}
+  const idx=DATA.screens.indexOf(screen),nav=E('nav',{class:'page-nav','aria-label':'Navegação entre telas'});
+  if(idx>0)nav.append(routeLink(DATA.screens[idx-1],'Voltar',true));
+  if(idx<DATA.screens.length-1){const next=DATA.screens[idx+1];nav.append(routeLink(next,screen.code==='E1'?'Começar':next.module!==screen.module?`Ir para o Módulo ${next.module}`:'Continuar'));}
+  else nav.append(E('a',{href:'/sumario/','data-route':'',class:'pill'},'Voltar ao Sumário'));
+  reading.append(nav);
+  if(screen.code==='E1'&&last&&byCode(last))reading.append(E('div',{class:'resume'},routeLink(byCode(last),'Continuar de onde parei',true)));
+  const showAside=screen.module&&position>1&&position<moduleScreens.length;
+  const layout=E('div',{class:'layout'+(showAside?'':' no-aside')},reading);if(showAside)layout.append(moduleIndex(screen));main.replaceChildren(layout);
+  attachNotes(body);attachTips(body,screen);if(focus)main.focus();
+}
+function navigate(path){if(location.pathname===path)return;history.pushState({},'',path);render();scrollTo({top:0,behavior:'instant'});}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[data-route]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
+  e.preventDefault();if(a.getAttribute('href')==='/sumario/')backFromSummary=current;navigate(a.getAttribute('href'));
+});
+addEventListener('popstate',()=>render());
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){hideTip();return;}
+  if(e.target.closest('input,textarea,button,a,summary,dialog')||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||!current||location.pathname==='/sumario/')return;
+  const index=DATA.screens.indexOf(current),target=e.key==='ArrowRight'?DATA.screens[index+1]:e.key==='ArrowLeft'?DATA.screens[index-1]:null;
+  if(target){e.preventDefault();navigate(target.path);}
+});
+addEventListener('scroll',hideTip,{passive:true});
+document.querySelector('.site-footer').append(E('p',{},E('a',{href:'/creditos/','data-route':''},'Créditos das imagens')));
+render(false);

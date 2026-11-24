@@ -1,0 +1,4 @@
+Rubik, fonte variável (pesos 400 a 700), autoria do Rubik Project Authors (Hubert e Fischer, Meir Sadan, Cyreal).
+Licença: SIL Open Font License 1.1 (https://openfontlicense.org), que permite uso, incorporação e redistribuição.
+Hospedada aqui para que as páginas não precisem carregar fontes de servidores de terceiros (Google Fonts).
+Arquivos obtidos de fonts.gstatic.com em 30/09/2026 (Rubik v31).

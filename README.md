@@ -1,4 +1,4 @@
-# Curso CLIC AVAMEC
+# Como integrar Computação ao Currículo
 
 Site estático navegável com 90 telas, a partir do protótipo CLIC-AVAMEC no Figma. O percurso contém quatro telas de entrada e 19, 18, 18 e 31 telas nos módulos 1 a 4. Sumário, créditos e dois modais complementam o percurso.
 
@@ -18,6 +18,8 @@ Abra `http://127.0.0.1:4173`. Para gerar os arquivos de publicação, execute `n
 - `public/app.js` implementa navegação, Sumário, modais, slides, campos e armazenamento local.
 - `public/tokens.css` reutiliza os tokens e a Rubik do site CLIC já presente no workspace.
 - `public/app.css` adapta os componentes ao navegador e às larguras de celular e desktop.
+- `public/course-components.css` reúne a trilha do Sumário, os cartões de grandes compreensões com tamanho fixo e a moldura da animação.
+- `public/coloring-animation.js` reproduz as posições e rotações dos 25 quadros de bola e caixa recuperados do Figma, com movimento contínuo e controle das etapas. Os dados originais estão em `content/curso.json`.
 - `public/assets/` contém os gráficos do Figma, as fontes e cópias otimizadas das imagens fornecidas pela autora. Os originais ficam preservados em `rsc/` no projeto editorial.
 - `REVISAO.md` registra o que ainda precisa de conferência editorial ou visual.
 

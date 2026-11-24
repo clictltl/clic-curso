@@ -1,0 +1,76 @@
+/* Componentes conferidos com o Sumário e as referências visuais da autora. */
+.course-summary{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+.course-summary>h1{font-size:40px;line-height:1.15}
+.course-summary>p{font-size:17px;line-height:1.5;color:var(--cor-titulo)}
+.summary-trail{display:flex;flex-direction:column}
+.summary-course-row{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:stretch}
+.summary-rail{position:relative;display:flex;justify-content:center;align-items:flex-start}
+.summary-rail::after{content:"";position:absolute;top:44px;bottom:0;width:2px;background:var(--clic-grafite)}
+.summary-course-row:last-child .summary-rail::after{display:none}
+.summary-number{display:grid;place-items:center;position:relative;z-index:1;width:44px;height:44px;border-radius:50%;background:var(--clic-grafite);color:#fff;font-size:20px;font-weight:500;line-height:1}
+.summary-course-card{border:2px solid var(--cor-borda-forte);border-radius:16px;background:var(--cor-superficie);padding:20px;margin-bottom:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.summary-course-row:last-child .summary-course-card{margin-bottom:0}
+.summary-course-card h2{font-size:22px;font-weight:500;line-height:1.2}
+.summary-topics{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.summary-topics a{display:flex;align-items:flex-start;gap:12px;font-size:15px;line-height:1.5;text-decoration:none;color:var(--cor-titulo)}
+.summary-topics a:hover span{text-decoration:underline;text-underline-offset:3px}
+.summary-topics img{width:24px;height:24px;flex:0 0 24px;object-fit:contain}
+.summary-return{display:flex;justify-content:flex-end}
+.comprehensions{display:flex;flex-direction:column;gap:16px;width:100%}
+.comprehension-card{position:relative;width:100%;height:140px;flex:none;border:1.5px solid var(--cor-borda-forte);border-radius:16px;background:var(--cor-superficie);box-shadow:var(--sombra-cartao)}
+.comprehension-front{width:100%;height:100%;border:0;border-radius:inherit;background:transparent;padding:24px;text-align:left;color:var(--cor-titulo);display:flex;flex-direction:column;justify-content:center;gap:12px;font-family:inherit;cursor:pointer}
+.comprehension-heading{display:flex;align-items:center;gap:12px;width:100%;font-size:24px;font-weight:500;line-height:1.25}
+.comprehension-heading>span:not(.comprehension-sign){flex:1;min-width:0}
+.comprehension-marker{width:24px;height:24px;flex:0 0 24px;object-fit:contain}
+.comprehension-sign{flex:none;font-size:24px;font-weight:500}
+.comprehension-summary{font-size:15px;line-height:1.5;color:var(--cor-texto-suave)}
+.comprehension-back{position:absolute;inset:0;padding:20px 48px 20px 24px;display:flex;gap:12px;border-radius:inherit}
+.back-marker{margin-top:2px}
+.comprehension-full{height:100%;width:100%;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:4px;outline-offset:4px;scroll-padding:4px}
+.screen-body .comprehension-full p{font-size:17px;line-height:1.55}
+.comprehension-close{position:absolute;right:4px;top:4px;width:40px;height:40px;border:0;border-radius:50%;padding:0;background:transparent;color:var(--cor-titulo);font-size:24px;cursor:pointer}
+.comprehension-front[hidden],.comprehension-back[hidden]{display:none}
+.coloring-demo{width:100%;padding:24px;display:flex;flex-direction:column;gap:16px;border:2px solid var(--cor-borda-forte);border-radius:16px;background:var(--cor-superficie)}
+.coloring-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:29px}
+.coloring-tabs{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.coloring-tab,.coloring-replay{font-family:inherit;font-size:13px;font-weight:500;line-height:1.2;border:1.5px solid var(--clic-grafite);border-radius:999px;padding:6px 14px;min-height:29px;color:var(--cor-texto-suave);background:transparent;cursor:pointer}
+.coloring-tab[aria-pressed="true"],.coloring-replay{background:var(--clic-grafite);color:#fff}
+.coloring-replay{white-space:nowrap;padding:6px 16px}
+.coloring-replay[hidden]{display:block;visibility:hidden;pointer-events:none}
+.coloring-viewport{position:relative;width:100%;aspect-ratio:588/250;overflow:hidden;border:2px solid var(--clic-grafite);border-radius:8px;background:#fff}
+.coloring-scene{position:absolute;top:0;left:0;width:588px;height:250px;transform-origin:0 0}
+.coloring-box-back,.coloring-box-front,.coloring-box-label,.coloring-ball,.coloring-spark{position:absolute;top:0;left:0;transform-origin:0 0}
+.coloring-box-back{z-index:1;background:var(--site-areia);border:2px solid var(--clic-grafite);border-radius:10px}
+.coloring-box-front{z-index:3;background:var(--cor-superficie);border:2px solid var(--clic-grafite);border-radius:10px}
+.coloring-box-label{z-index:4;font-size:20px;line-height:24px;font-weight:500;color:var(--cor-titulo);white-space:nowrap}
+.coloring-ball{z-index:2}
+.coloring-ink{position:absolute;display:block;max-width:none}
+.coloring-ink.input{left:11.67%;right:11.67%;top:4.17%;bottom:4.17%;width:76.66%;height:91.66%}
+.coloring-ink.output{left:4.17%;right:4.17%;top:10.54%;bottom:10.54%;width:91.66%;height:78.92%;opacity:0}
+.coloring-particles{position:absolute;inset:0;z-index:5;pointer-events:none}
+.coloring-particles[hidden]{display:none}
+.coloring-spark{border-radius:50%}
+.coloring-spark.star{border-radius:0;clip-path:polygon(50% 0%,61.2% 34.5%,97.6% 34.5%,68.2% 55.9%,79.4% 90.5%,50% 69.1%,20.6% 90.5%,31.8% 55.9%,2.4% 34.5%,38.8% 34.5%)}
+.screen-body .coloring-caption{font-size:17px;line-height:1.5;min-height:51px;color:var(--cor-titulo)}
+.position progress{margin-top:0}
+@media(max-width:800px){
+  .course-summary>h1{font-size:36px}
+  .summary-course-row{grid-template-columns:36px minmax(0,1fr);gap:12px}
+  .summary-number{width:36px;height:36px;font-size:18px}
+  .summary-rail::after{top:36px}
+  .summary-course-card{padding:16px}
+  .summary-course-card h2{font-size:20px}
+  .summary-topics a{font-size:15px;gap:8px}
+  .comprehension-card{height:188px}
+  .comprehension-front{padding:20px;gap:12px}
+  .comprehension-heading{font-size:22px;align-items:flex-start;gap:10px}
+  .comprehension-marker{margin-top:2px}
+  .comprehension-summary{font-size:15px}
+  .comprehension-back{padding:20px 44px 20px 20px}
+  .coloring-demo{padding:16px;gap:14px}
+  .coloring-top{align-items:flex-start;min-height:64px}
+  .coloring-tab{padding:6px 10px;font-size:12px}
+  .coloring-tabs{gap:6px}
+  .coloring-replay{position:absolute;bottom:0;right:0;font-size:12px;padding:6px 10px}
+  .screen-body .coloring-caption{font-size:15px;min-height:68px}
+}

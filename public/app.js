@@ -1,3 +1,4 @@
+import {createColoringAnimation} from './coloring-animation.js';
 const main=document.querySelector('main');
 const modal=document.querySelector('#modal');
 const DATA=await fetch('/curso.json').then(r=>{if(!r.ok)throw Error('Conteúdo indisponível');return r.json();}).catch(()=>null);
@@ -24,6 +25,7 @@ function renderNode(node){
   if(node==null)return document.createTextNode('');
   if(typeof node!=='object')return document.createTextNode(node);
   const p=node.props||{};
+  if(current?.code==='E3'&&p['data-name']==='Cartões')return understandings();
   if(p['data-carousel'])return carousel(p['data-carousel']);
   if(p['data-kind']==='animation')return animation();
   if(p['data-kind']==='missing-photo')return document.createTextNode('');
@@ -76,10 +78,26 @@ function carousel(key){
   return box;
 }
 function animation(){
-  const stage=E('div',{class:'animation-stage','aria-label':'Uma bolinha lilás entra na caixa colorir e sai laranja.'},E('div',{class:'animation-box'},'colorir'),E('img',{class:'animation-ball',src:DATA.animation.input,alt:''}),E('img',{class:'animation-ball output',src:DATA.animation.output,alt:''}));
-  const replay=E('button',{class:'secondary',type:'button'},'Reproduzir');
-  replay.addEventListener('click',()=>{stage.classList.remove('play');void stage.offsetWidth;stage.classList.add('play');replay.textContent='De novo';});
-  return E('section',{'data-animation':''},stage,replay);
+  return createColoringAnimation(DATA.animation);
+}
+function understandings(){
+  const list=E('div',{class:'comprehensions'});
+  DATA.understandings.forEach((item,i)=>{
+    const card=E('section',{class:'comprehension-card'});
+    const sign=E('span',{class:'comprehension-sign','aria-hidden':'true'},'+');
+    const front=E('button',{type:'button',class:'plain comprehension-front','aria-expanded':'false','aria-controls':`comprehension-${i}`},
+      E('span',{class:'comprehension-heading'},E('img',{src:DATA.animation.output,alt:'',class:'comprehension-marker',width:24,height:24}),E('span',{},item.title),sign),
+      E('span',{class:'comprehension-summary'},item.summary));
+    const text=E('div',{class:'comprehension-full',tabindex:'0'},E('p',{},item.text));
+    const close=E('button',{type:'button',class:'plain comprehension-close','aria-label':'Voltar ao resumo: '+item.title},'−');
+    const marker=E('img',{src:DATA.animation.output,alt:'',class:'comprehension-marker back-marker',width:24,height:24});
+    const back=E('div',{class:'comprehension-back',id:`comprehension-${i}`,role:'region','aria-label':item.title},marker,text,close);back.hidden=true;
+    function toggle(open){front.hidden=open;back.hidden=!open;front.setAttribute('aria-expanded',String(open));(open?text:front).focus({preventScroll:true});}
+    front.addEventListener('click',()=>toggle(true));close.addEventListener('click',()=>toggle(false));
+    back.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();toggle(false);}});
+    card.append(front,back);list.append(card);
+  });
+  return list;
 }
 function attachNotes(container){
   // Figma field frames become native form controls with local persistence.
@@ -151,17 +169,26 @@ function attachTips(container,screen){
   }
 }
 function renderSummary(){
-  const wrap=E('div',{class:'summary-page'},E('h1',{},'Sumário'),E('p',{},'Escolha um módulo ou uma tela para continuar a leitura.'));
-  if(backFromSummary)wrap.append(routeLink(backFromSummary,'Voltar à leitura',true));
-  for(let module=0;module<=4;module++){
-    const list=E('ol');
-    for(const screen of DATA.screens.filter(s=>s.module===module)){
-      const state=screen.code===backFromSummary?.code?'current':visited.has(screen.code)?'seen':'';
-      const label=screen.title+(state==='current'?', tela atual':state==='seen'?', visitada':'');
-      list.append(E('li',{},E('a',{href:screen.path,'data-route':'','aria-label':label},E('span',{class:'dot '+state,'aria-hidden':'true'}),screen.title)));
-    }
-    wrap.append(E('section',{class:'summary-module'},E('h2',{},module?`Módulo ${module}: ${titles[module]}`:titles[0]),list));
-  }
+  const last=backFromSummary||current||byCode(readStore('ultima',null));
+  const wrap=E('div',{class:'course-summary'},E('h1',{},'Sumário'),E('p',{},'As bolinhas verdes marcam o que você já viu e a laranja, onde você está.'));
+  const trail=E('div',{class:'summary-trail'});
+  DATA.summary.forEach(group=>{
+    const list=E('ul',{class:'summary-topics'}),inModule=DATA.screens.filter(s=>s.module===group.module),lastIndex=inModule.indexOf(last);
+    const indices=group.items.map(([,code])=>inModule.indexOf(byCode(code)));
+    let active=-1;if(lastIndex>=0)indices.forEach((start,i)=>{if(lastIndex>=start)active=i;});
+    group.items.forEach(([title,code],i)=>{
+      const target=byCode(code),start=indices[i],end=indices[i+1]??inModule.length;
+      const seen=inModule.slice(start,end).some(s=>visited.has(s.code));
+      const state=i===active?'current':seen?'seen':'';
+      const src=state==='current'?DATA.markers.orange:state==='seen'?DATA.markers.green:DATA.markers.lilac;
+      const link=E('a',{href:target.path,'data-route':'','aria-label':title+(state==='current'?', seção atual':seen?', visitada':'')},E('img',{src,alt:'',width:24,height:24}),E('span',{},title));
+      if(state==='current')link.setAttribute('aria-current','location');list.append(E('li',{},link));
+    });
+    const number=E('div',{class:'summary-number','aria-hidden':'true'},group.module);
+    const card=E('section',{class:'summary-course-card'},E('h2',{},group.title),list);
+    trail.append(E('div',{class:'summary-course-row'},E('div',{class:'summary-rail'},number),card));
+  });
+  wrap.append(trail,E('nav',{class:'summary-return','aria-label':'Voltar ao curso'},routeLink(last||DATA.screens[0],'Voltar ao curso')));
   main.replaceChildren(wrap);
 }
 function renderCredits(){
@@ -173,17 +200,18 @@ function renderCredits(){
   main.replaceChildren(wrap);
 }
 function render(focus=true){
+  main.querySelectorAll('.coloring-demo').forEach(n=>n.dispose?.());
   hideTip();if(modal.open)modal.close();
   let path=location.pathname.replace(/\/+$/,'')+'/';if(path==='/')path='/e1/';
   if(path==='/sumario/'){document.title='Sumário | CLIC';renderSummary();if(focus)main.focus();return;}
   if(path==='/creditos/'){document.title='Créditos das imagens | CLIC';renderCredits();if(focus)main.focus();return;}
   const screen=DATA.screens.find(s=>s.path===path);
   if(!screen){main.replaceChildren(E('div',{class:'summary-page'},E('h1',{},'Página não encontrada'),routeLink(DATA.screens[0],'Ir para o início')));return;}
-  current=screen;document.title=screen.title+' | CLIC';
+  current=screen;document.title=(screen.code==='E1'?DATA.courseTitle:screen.title)+' | CLIC';
   const last=readStore('ultima',null);visited.add(screen.code);saveStore('vistas',[...visited]);if(screen.code!=='E1')saveStore('ultima',screen.code);
   const moduleScreens=DATA.screens.filter(s=>s.module===screen.module),position=moduleScreens.indexOf(screen)+1;
   const reading=E('article',{class:'reading','aria-label':screen.title});
-  if(screen.module)reading.append(E('div',{class:'position'},`Módulo ${screen.module} · tela ${position} de ${moduleScreens.length}`,E('progress',{value:position,max:moduleScreens.length,'aria-label':`Posição no módulo ${screen.module}`})));
+  if(screen.module)reading.append(E('div',{class:'position'},E('progress',{value:position,max:moduleScreens.length,'aria-label':`Posição no módulo ${screen.module}`})));
   const body=E('div',{class:'screen-body'},...screen.body.map(renderNode));reading.append(body);
   if(!body.querySelector('h1')){const hidden=E('h1',{class:'sr-only'},screen.title);body.prepend(hidden);}
   const idx=DATA.screens.indexOf(screen),nav=E('nav',{class:'page-nav','aria-label':'Navegação entre telas'});

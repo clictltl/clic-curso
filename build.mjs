@@ -10,8 +10,8 @@ const shell=await readFile(path.join(root,'public/index.html'),'utf8');
 for(const screen of [...data.screens,{path:'/sumario/',title:'Sumário'},{path:'/creditos/',title:'Créditos das imagens'}]){
   const folder=path.join(root,'dist',screen.path);
   await mkdir(folder,{recursive:true});
-  const title=screen.title.replaceAll('&','&amp;').replaceAll('<','&lt;');
-  await writeFile(path.join(folder,'index.html'),shell.replace('<title>CLIC | Curso AVAMEC</title>',`<title>${title} | CLIC</title>`));
+  const title=(screen.code==='E1'?data.courseTitle:screen.title).replaceAll('&','&amp;').replaceAll('<','&lt;');
+  await writeFile(path.join(folder,'index.html'),shell.replace(/<title>.*?<\/title>/,`<title>${title} | CLIC</title>`));
 }
 await writeFile(path.join(root,'dist/404.html'),shell);
 console.log(`${data.screens.length} telas, Sumário e créditos exportados para dist/.`);

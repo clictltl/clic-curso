@@ -27,3 +27,10 @@ Fonte visual: Figma CLIC-AVAMEC, página Piloto - Módulos. Extração em 24/11/
 - Grandes compreensões com texto integral recuperado das cinco instâncias do Figma. Os cartões têm 140 px de altura no desktop e 188 px no celular, com dimensões constantes ao trocar o resumo pelo texto completo. O conteúdo que excede a área tem rolagem interna.
 - Retirada da legenda técnica de contagem de telas. A barra de posição permanece.
 - Animação reconstruída com posições, rotações, legendas e faíscas dos 25 quadros originais do conjunto `129:897`. Preservadas as durações de transição; os pontos intermediários das parábolas seguem sem as pausas de 800 ms entre cada ponto para manter movimento contínuo. Há pausa inicial e pausas entre etapas. A moldura foi comparada com a referência fornecida pela autora.
+
+## Segunda rodada de ajustes em 24/11/2026
+
+- Caixas de citação usam entrelinha 1,65. O rótulo acima da barra mostra o número e o nome do módulo, sem contagem de telas.
+- A saída da bolinha foi alterada a pedido da autora para um laço descendente com cruzamento, como um “e” cursivo espelhado verticalmente. O trecho de saída tem 1,9 segundo; a entrada e o processamento preservam os quadros anteriores.
+- Slides com fotografia apresentam foto à esquerda e título e descrição à direita no desktop, com imagem preenchendo a moldura. No celular os blocos ficam empilhados. Os créditos junto às imagens apontam para as fontes fornecidas em `rsc/referencias.md`, com link de licença quando aplicável. O rodapé não tem mais link para a página de créditos.
+- Modal de Papert reconstruído com retrato à esquerda e texto à direita no desktop, preservando os três parágrafos. Uma emissão de 42 confetes nas cores do CLIC acompanha a abertura e é encerrada ao fechar. A preferência de redução de movimento mantém as peças estáticas durante a breve exibição.

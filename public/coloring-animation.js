@@ -15,6 +15,10 @@ export function createColoringAnimation(data){
   const parts=[back,ball,front,label];
   const keys=['back','ball','front','label'];
   const lerp=(a,b,t)=>a+(b-a)*t;
+  // O laço fica abaixo do cruzamento, como um e cursivo espelhado verticalmente.
+  const exitPath=document.createElementNS('http://www.w3.org/2000/svg','path');
+  exitPath.setAttribute('d','M303 140 C325 142 352 157 365 174 C382 198 358 218 338 199 C311 173 335 133 379 130 C420 127 472 133 525 120');
+  const exitLength=exitPath.getTotalLength();
   function geometry(el,a,b,t){
     el.style.width=a.width+'px';el.style.height=a.height+'px';
     // Figma gira a partir da origem local. O eixo Y do CSS tem o mesmo sentido.
@@ -43,20 +47,23 @@ export function createColoringAnimation(data){
   function draw(index,t){
     const a=frames[index],b=frames[Math.min(index+1,24)];
     parts.forEach((el,i)=>geometry(el,a[keys[i]],b[keys[i]],t));
-    const phase=index>=23?2:index>=16?1:0;
+    const exitProgress=index<22?0:index===22?t*.6:index===23?.6+t*.4:1;
+    section.dataset.exitProgress=exitProgress.toFixed(3);
+    if(index>=22){const p=exitPath.getPointAtLength(exitLength*exitProgress);ball.style.transform=`translate(${p.x-30}px,${p.y-30}px)`;}
+    const phase=index>=22?2:index>=16?1:0;
     section.dataset.phase=['entrada','processamento','saida'][phase];
     section.dataset.frame=String(index+1);
     tabNodes.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===phase)));
     const text=frames[[0,16,23][phase]].caption;if(caption.textContent!==text)caption.textContent=text;
-    const outputProgress=index<22?0:index===22?t:1;input.style.opacity=String(1-outputProgress);output.style.opacity=String(outputProgress);
+    const outputProgress=index<22?0:1;input.style.opacity=String(1-outputProgress);output.style.opacity=String(outputProgress);
     sparkle(index,t);
   }
   function stop(){playing=false;cancelAnimationFrame(raf);}
   const timeline=[];let total=800;
   for(let i=0;i<24;i++){
     // Os pontos das parábolas são contínuos. Há pausas somente entre as etapas.
-    if(i===16)total+=120;if(i===22)total+=180;if(i===23)total+=350;
-    const duration=frames[i].duration||100;timeline.push({index:i,start:total,end:total+duration});total+=duration;
+    if(i===16)total+=120;if(i===22)total+=180;
+    const duration=i===22?1100:i===23?800:frames[i].duration||100;timeline.push({index:i,start:total,end:total+duration});total+=duration;
   }
   function tick(now){
     if(!section.isConnected){disposed=true;stop();observer.disconnect();resize.disconnect();return;}
@@ -64,7 +71,7 @@ export function createColoringAnimation(data){
     const elapsed=now-started;
     if(elapsed>=total){draw(24,0);stop();replay.hidden=false;section.dataset.playing='false';return;}
     const segment=timeline.find(s=>elapsed<s.end);
-    if(segment){let t=Math.max(0,(elapsed-segment.start)/(segment.end-segment.start));const easing=frames[segment.index].easing;if(easing==='EASE_OUT')t=1-(1-t)**2;if(easing==='EASE_IN')t=t*t;draw(segment.index,t);}
+    if(segment){let t=Math.max(0,(elapsed-segment.start)/(segment.end-segment.start));const easing=frames[segment.index].easing;if(segment.index<22&&easing==='EASE_OUT')t=1-(1-t)**2;if(segment.index<22&&easing==='EASE_IN')t=t*t;draw(segment.index,t);}
     raf=requestAnimationFrame(tick);
   }
   function play(){

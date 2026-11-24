@@ -19,6 +19,22 @@ const byCode=code=>DATA.screens.find(s=>s.code===code);
 const E=(tag,props={},...children)=>{const n=document.createElement(tag);for(const[k,v]of Object.entries(props)){if(k==='class')n.className=v;else n.setAttribute(k,String(v));}for(const c of children.flat()){if(c!=null)n.append(c instanceof Node?c:document.createTextNode(String(c)));}return n;};
 const plain=node=>typeof node==='object'&&node?node.children.map(plain).join(''):String(node??'');
 const walk=node=>node&&typeof node==='object'?[node,...node.children.flatMap(walk)]:[];
+const photoSources={
+  'smartphone.webp':'https://unsplash.com/photos/smartphone-and-laptop-workspace-xsGxhtAsfSA',
+  'abaco.webp':'https://unsplash.com/photos/multicolored-abacus-cHhbULJbPwM',
+  'relogio-sol.webp':'https://unsplash.com/photos/a-sundial-sitting-on-top-of-a-cement-block-CxJVLP2PsVk',
+  'metronomo.webp':'https://commons.wikimedia.org/wiki/File:Taktell_Piccolo_Metronoom.jpg',
+  'papert.webp':'https://commons.wikimedia.org/wiki/File:Seymour_Papert.jpg',
+  'novelo.webp':'https://clic.tltlab.org/app/novelo/editor'
+};
+function linkPhotoCredit(figure){
+  const image=figure.querySelector('img'),credit=figure.querySelector('figcaption');
+  const file=image?.getAttribute('src')?.split('/').at(-1),url=photoSources[file];
+  if(credit&&url){const label=credit.textContent;credit.replaceChildren(E('a',{href:url,target:'_blank',rel:'noopener noreferrer'},label));
+    if(file==='metronomo.webp'||file==='papert.webp')credit.append(' ',E('a',{href:`https://creativecommons.org/licenses/by-sa/${file==='metronomo.webp'?'4.0':'3.0'}/`,target:'_blank',rel:'noopener noreferrer'},'Licença'));
+  }
+  return figure;
+}
 function notify(message){const n=document.querySelector('.status-message');n.textContent=message;n.classList.add('visible');clearTimeout(notify.timer);notify.timer=setTimeout(()=>n.classList.remove('visible'),5000);}
 function routeLink(screen,label,secondary=false){return E('a',{href:screen.path,'data-route':'',class:'pill'+(secondary?' secondary':'')},label);}
 function renderNode(node){
@@ -42,6 +58,7 @@ function renderNode(node){
   }
   if(tag==='img'){el.loading='lazy';if(!el.hasAttribute('alt'))el.alt='';}
   for(const child of node.children||[])el.append(renderNode(child));
+  if(tag==='figure'&&p['data-kind']==='photo')linkPhotoCredit(el);
   if(tag==='span'&&((current?.code==='M2-02'&&el.textContent==='Seymour Papert')||(current?.code==='M4-13'&&el.textContent==='Vejo, Penso, Pergunto'))){
     const b=E('button',{class:'plain modal-link',type:'button','aria-haspopup':'dialog'},el.textContent);b.style.cssText=el.style.cssText;b.addEventListener('click',()=>openModal(current.code==='M2-02'?'papert':'rotinas'));return b;
   }
@@ -71,7 +88,15 @@ function carousel(key){
   const count=E('span',{'aria-live':'polite','aria-atomic':'true'});
   const prev=E('button',{class:'secondary',type:'button'},'Anterior');
   const next=E('button',{type:'button'},'Próximo');
-  function show(){panel.replaceChildren(renderNode(slides[i]));count.textContent=`${i+1} de ${slides.length}`;prev.disabled=i===0;next.disabled=i===slides.length-1;}
+  function show(){
+    const content=renderNode(slides[i]),photo=content.querySelector(':scope>figure');
+    box.classList.toggle('photo-carousel',!!photo);
+    if(photo){
+      photo.remove();const copy=E('div',{class:'photo-slide-copy'},...content.childNodes);
+      panel.replaceChildren(E('div',{class:'photo-slide-body'},photo,copy));
+    }else panel.replaceChildren(content);
+    count.textContent=`${i+1} de ${slides.length}`;prev.disabled=i===0;next.disabled=i===slides.length-1;
+  }
   prev.addEventListener('click',()=>{i--;show();});next.addEventListener('click',()=>{i++;show();});
   box.append(panel,E('div',{class:'carousel-controls'},prev,count,next));
   if(slides.length)show();else panel.textContent='Conteúdo indisponível.';
@@ -134,21 +159,50 @@ function moduleIndex(screen){
   });return aside;
 }
 function openModal(key){
-  hideTip();document.querySelector('#modal-title').textContent=key==='papert'?'Seymour Papert (1928 a 2016)':'O que são rotinas de pensamento?';
-  const target=document.querySelector('#modal-content');target.replaceChildren();
+  hideTip();clearConfetti();document.querySelector('#modal-title').textContent=key==='papert'?'Seymour Papert (1928 a 2016)':'O que são rotinas de pensamento?';
+  const target=document.querySelector('#modal-content'),header=modal.querySelector('.modal-top');
+  modal.insertBefore(header,target);target.replaceChildren();modal.classList.toggle('papert-modal',key==='papert');
   const nodes=DATA.modals[key]||[];
   if(key==='papert'){
-    const all=nodes.flatMap(walk),photo=all.find(n=>n.tag==='figure');if(photo)target.append(renderNode(photo));
+    const all=nodes.flatMap(walk),photo=all.find(n=>n.tag==='figure');
+    const portrait=photo?renderNode(photo):null,copy=E('div',{class:'papert-copy'},header);
+    const credit=portrait?.querySelector('figcaption');credit?.remove();portrait?.classList.add('papert-portrait');
     const seen=new Set();
     for(const n of all.filter(n=>n.tag==='p')){
       const t=plain(n).trim();if(t.length<50||t.includes('Foto a curar')||seen.has(t)||t.includes('Matematicamente'))continue;
-      seen.add(t);target.append(E('p',{},t));
+      seen.add(t);copy.append(E('p',{},t));
     }
+    if(credit)copy.append(credit);
+    target.append(E('div',{class:'papert-layout'},portrait,copy));
   }else for(const n of nodes)if(n.tag!=='h1')target.append(renderNode(n));
   modal.showModal();
+  if(key==='papert')papertConfetti();
 }
-document.querySelector('#close-modal').addEventListener('click',()=>modal.close());
-modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();}});
+let confettiLayer=null,confettiTimer=null;
+function clearConfetti(){clearTimeout(confettiTimer);confettiLayer?.remove();confettiLayer=null;}
+function papertConfetti(){
+  const layer=E('div',{class:'papert-confetti','aria-hidden':'true'});confettiLayer=layer;modal.append(layer);
+  const rect=modal.getBoundingClientRect(),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const colors=['--clic-vermelho','--clic-azul','--clic-verde','--clic-amarelo','--clic-laranja','--clic-teal','--clic-lilas'];
+  for(let i=0;i<42;i++){
+    const piece=E('i',{class:'confetti-piece'+(i%3===0?' round':'')});piece.style.background=`var(${colors[i%colors.length]})`;
+    piece.style.width=(6+i%7)+'px';piece.style.height=(i%3===0?6+i%7:10+i%10)+'px';layer.append(piece);
+    const side=i%2===0?-1:1,x=rect.left+rect.width*(side<0?.23:.77),y=rect.top+28+i%5*8;
+    const dx=side*(70+(i*43)%Math.min(340,innerWidth*.4)),rise=50+(i*17)%100,fall=260+(i*31)%370,angle=i*37;
+    if(reduced){piece.style.transform=`translate(${Math.max(8,Math.min(innerWidth-20,x+dx*.6))}px,${Math.max(8,y-rise*.6)}px) rotate(${angle}deg)`;continue;}
+    piece.animate([
+      {transform:`translate(${x}px,${y}px) rotate(${angle}deg)`,opacity:0},
+      {offset:.12,transform:`translate(${x+dx*.3}px,${y-rise*.7}px) rotate(${angle+50}deg)`,opacity:1},
+      {offset:.3,transform:`translate(${x+dx*.7}px,${y-rise}px) rotate(${angle+140}deg)`,opacity:1},
+      {transform:`translate(${x+dx}px,${y+fall}px) rotate(${angle+580}deg)`,opacity:0}
+    ],{duration:1900+i%7*120,delay:i%5*20,easing:'ease-out',fill:'both'});
+  }
+  confettiTimer=setTimeout(clearConfetti,reduced?1800:3000);
+}
+modal.addEventListener('close',clearConfetti);
+document.querySelector('#close-modal').addEventListener('click',()=>{clearConfetti();modal.close();});
+modal.addEventListener('cancel',clearConfetti);
+modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){clearConfetti();modal.close();}}});
 function hideTip(){tooltip?.remove();tooltip=null;}
 function attachTips(container,screen){
   const entries=(DATA.tips||[]).filter(t=>t.screens.includes(screen.code));
@@ -211,7 +265,7 @@ function render(focus=true){
   const last=readStore('ultima',null);visited.add(screen.code);saveStore('vistas',[...visited]);if(screen.code!=='E1')saveStore('ultima',screen.code);
   const moduleScreens=DATA.screens.filter(s=>s.module===screen.module),position=moduleScreens.indexOf(screen)+1;
   const reading=E('article',{class:'reading','aria-label':screen.title});
-  if(screen.module)reading.append(E('div',{class:'position'},E('progress',{value:position,max:moduleScreens.length,'aria-label':`Posição no módulo ${screen.module}`})));
+  if(screen.module)reading.append(E('div',{class:'position'},E('p',{class:'module-label'},`Módulo ${screen.module}: ${titles[screen.module]}`),E('progress',{value:position,max:moduleScreens.length,'aria-label':`Posição no módulo ${screen.module}`})));
   const body=E('div',{class:'screen-body'},...screen.body.map(renderNode));reading.append(body);
   if(!body.querySelector('h1')){const hidden=E('h1',{class:'sr-only'},screen.title);body.prepend(hidden);}
   const idx=DATA.screens.indexOf(screen),nav=E('nav',{class:'page-nav','aria-label':'Navegação entre telas'});
@@ -237,5 +291,4 @@ document.addEventListener('keydown',e=>{
   if(target){e.preventDefault();navigate(target.path);}
 });
 addEventListener('scroll',hideTip,{passive:true});
-document.querySelector('.site-footer').append(E('p',{},E('a',{href:'/creditos/','data-route':''},'Créditos das imagens')));
 render(false);

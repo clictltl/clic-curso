@@ -1,4 +1,29 @@
 /* Componentes conferidos com o Sumário e as referências visuais da autora. */
+.module-label{margin-bottom:8px;font-size:15px;line-height:1.55;color:var(--cor-texto-suave)}
+.screen-body [data-name="Citação em destaque"] p,.screen-body [data-name="Citação em destaque"] span,.screen-body [data-component="CitacaoEmDestaque"] p,.screen-body [data-component="CitacaoEmDestaque"] span{line-height:1.65!important}
+.screen-body [data-component="CartaoFixo"] p,.screen-body [data-name="Cartão fixo"] p{line-height:1.75!important}
+.screen-body figure figcaption a{color:var(--cor-texto-suave);text-decoration:underline;text-underline-offset:3px}
+.carousel-panel>.photo-slide-body{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start!important}
+.screen-body .photo-slide-body>[data-kind="photo"]{margin:0;width:100%;gap:10px}
+.screen-body .photo-slide-body>[data-kind="photo"]>img{width:100%;height:270px;object-fit:cover;object-position:center;border-radius:12px}
+.photo-slide-copy{display:flex;flex-direction:column;gap:16px;min-width:0;padding:4px 0}
+.screen-body .photo-slide-copy>p{line-height:1.75!important}
+.photo-slide-copy [data-name="topo"]{align-items:flex-start!important}
+.photo-carousel .carousel-panel{min-height:370px!important}
+dialog.papert-modal{width:880px;max-width:calc(100vw - 40px);padding:32px;border-radius:24px}
+.papert-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:start}
+.papert-copy{display:flex;flex-direction:column;gap:18px;min-width:0}
+.papert-copy>.modal-top{margin:0;align-items:flex-start;gap:20px}
+.papert-copy>.modal-top h2{font-size:30px;line-height:1.25}
+.papert-copy p{font-size:17px;line-height:1.75}
+.papert-copy figcaption{font-size:13px;line-height:1.6;color:var(--cor-texto-suave)}
+.papert-copy figcaption a{color:inherit;text-underline-offset:3px}
+#modal-content .papert-portrait{width:220px;max-width:220px;float:none;margin:0}
+#modal-content .papert-portrait img{display:block;width:220px;height:300px;max-height:300px;object-fit:cover;border-radius:14px}
+.papert-modal .modal-top #close-modal{background:#fff;color:var(--cor-titulo)}
+.papert-confetti{position:fixed;inset:0;width:100vw;height:100dvh;z-index:80;pointer-events:none;overflow:hidden}
+.confetti-piece{position:absolute;left:0;top:0;display:block;will-change:transform,opacity;pointer-events:none}
+.confetti-piece.round{border-radius:50%}
 .course-summary{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
 .course-summary>h1{font-size:40px;line-height:1.15}
 .course-summary>p{font-size:17px;line-height:1.5;color:var(--cor-titulo)}
@@ -54,6 +79,16 @@
 .screen-body .coloring-caption{font-size:17px;line-height:1.5;min-height:51px;color:var(--cor-titulo)}
 .position progress{margin-top:0}
 @media(max-width:800px){
+  .module-label{font-size:14px}
+  .carousel-panel>.photo-slide-body{grid-template-columns:minmax(0,1fr);gap:20px}
+  .screen-body .photo-slide-body>[data-kind="photo"]>img{height:270px;object-fit:cover}
+  .photo-carousel .carousel-panel{min-height:0!important}
+  dialog.papert-modal{padding:20px}
+  .papert-layout{grid-template-columns:minmax(0,1fr);gap:24px}
+  #modal-content .papert-portrait{width:180px;max-width:180px;justify-self:center}
+  #modal-content .papert-portrait img{width:180px;height:230px}
+  .papert-copy>.modal-top h2{font-size:24px}
+  .papert-copy>.modal-top{gap:12px}
   .course-summary>h1{font-size:36px}
   .summary-course-row{grid-template-columns:36px minmax(0,1fr);gap:12px}
   .summary-number{width:36px;height:36px;font-size:18px}

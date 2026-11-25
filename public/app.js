@@ -166,7 +166,7 @@ function attachNotes(container){
     fields.at(-1).after(hint);
   }
   for(const button of container.querySelectorAll('[data-copy]'))button.addEventListener('click',async()=>{
-    const value=fields.map(f=>f.value.trim()).filter(Boolean).join('\n\n');
+    const value=fields.map((f,i)=>{const answer=f.value.trim();return answer&&current.code==='M3-18'?`${['Ano escolar','Habilidades','Artefato'][i]}: ${answer}`:answer;}).filter(Boolean).join('\n\n');
     if(!value){notify('Escreva uma resposta antes de copiar.');fields[0]?.focus();return;}
     try{await navigator.clipboard.writeText(value);notify('Resposta copiada. Você pode colá-la no fórum do AVAMEC.');}
     catch{fields[0]?.focus();fields[0]?.select();notify('Selecione e copie o texto pelo menu do navegador.');}

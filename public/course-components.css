@@ -170,3 +170,17 @@ body:has(.page-nav) main{padding-bottom:120px}
 .carousel-controls button[aria-disabled="true"]{cursor:default;opacity:.4}
 
 textarea{border-color:var(--cor-borda-forte)}
+
+/* Preserva a tipografia das telas ao corrigir a hierarquia dos títulos. */
+.screen-body>h1[data-heading-size="40"]{font-size:40px!important;line-height:1.15!important}
+.screen-body>h1[data-heading-size="0"]{font-size:0!important;line-height:0!important}
+
+/* As duas faces participam da medida para manter os cinco cartões iguais. */
+.comprehensions{display:grid;grid-auto-rows:1fr}
+.comprehension-card{display:grid;grid-template-columns:minmax(0,1fr);height:auto;min-height:140px}
+.comprehension-front,.comprehension-back{grid-area:1 / 1;min-width:0}
+.comprehension-front{height:auto}
+.comprehension-back{position:relative;inset:auto}
+.comprehension-full{height:auto;overflow:visible;overscroll-behavior:auto}
+.comprehension-front[hidden],.comprehension-back[hidden]{display:flex;visibility:hidden;pointer-events:none}
+@media(max-width:800px){.comprehension-card{height:auto;min-height:188px}}

@@ -7,10 +7,14 @@ await mkdir(path.join(root,'dist'),{recursive:true});
 await cp(path.join(root,'public'),path.join(root,'dist'),{recursive:true});
 await cp(path.join(root,'content/curso.json'),path.join(root,'dist/curso.json'));
 const shell=await readFile(path.join(root,'public/index.html'),'utf8');
+const plain=node=>typeof node==='object'&&node?(node.tag==='br'?' ':node.children.map(plain).join('')):String(node??'');
+const walk=node=>node&&typeof node==='object'?[node,...node.children.flatMap(walk)]:[];
+const pageTitle=screen=>screen.code==='E1'?data.courseTitle:
+  plain((screen.body||[]).flatMap(walk).find(node=>node.tag==='h1')).replace(/\s+/g,' ').trim()||screen.title;
 for(const screen of [...data.screens,{path:'/sumario/',title:'Sumário'},{path:'/creditos/',title:'Créditos das imagens'}]){
   const folder=path.join(root,'dist',screen.path);
   await mkdir(folder,{recursive:true});
-  const title=(screen.code==='E1'?data.courseTitle:screen.title).replaceAll('&','&amp;').replaceAll('<','&lt;');
+  const title=pageTitle(screen).replaceAll('&','&amp;').replaceAll('<','&lt;');
   await writeFile(path.join(folder,'index.html'),shell.replace(/<title>.*?<\/title>/,`<title>${title} | CLIC</title>`));
 }
 await writeFile(path.join(root,'dist/404.html'),shell);

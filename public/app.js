@@ -373,6 +373,7 @@ function render(focus=true){
   const bridge=screen.code==='M1-13b';
   const layout=E('div',{class:'layout no-aside'},reading);main.replaceChildren(layout);
   if(bridge)layout.classList.add('bridge-layout');
+  if(screen.code==='M3-14b')layout.classList.add('reflection-followup-layout');
   attachNotes(body);attachTips(body,screen);if(focus)main.focus();
 }
 function navigate(path){if(location.pathname===path){main.focus();return;}history.pushState({},'',path);render();scrollTo({top:0,behavior:'instant'});}

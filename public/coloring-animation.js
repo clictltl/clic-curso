@@ -2,7 +2,7 @@
 export function createColoringAnimation(data){
   const make=(tag,className,text)=>{const n=document.createElement(tag);if(className)n.className=className;if(text)n.textContent=text;return n;};
   const section=make('section','coloring-demo');section.setAttribute('aria-label','Entrada, processamento e saída');
-  const top=make('div','coloring-top'),tabs=make('div','coloring-tabs');tabs.setAttribute('aria-label','Etapas da animação');
+  const top=make('div','coloring-top'),tabs=make('div','coloring-tabs');tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Etapas da animação');
   const replay=make('button','plain coloring-replay','De novo');replay.type='button';replay.hidden=true;
   top.append(tabs,replay);
   const viewport=make('div','coloring-viewport'),scene=make('div','coloring-scene');viewport.append(scene);viewport.setAttribute('aria-hidden','true');
@@ -61,7 +61,7 @@ export function createColoringAnimation(data){
     section.dataset.phase=['entrada','processamento','saida'][phase];
     section.dataset.frame=String(index+1);
     tabNodes.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===phase)));
-    const text=frames[[0,16,23][phase]].caption;if(caption.textContent!==text)caption.textContent=text;
+    const text=index===24?'Regra aplicada: colorir. A bolinha entrou lilás e saiu laranja.':frames[[0,16,23][phase]].caption;if(caption.textContent!==text)caption.textContent=text;
     const outputProgress=index<22?0:1;input.style.opacity=String(1-outputProgress);output.style.opacity=String(outputProgress);
     sparkle(index,t);
   }

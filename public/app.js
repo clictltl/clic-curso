@@ -205,11 +205,17 @@ function openModal(key,trigger=document.activeElement){
   modal.showModal();
   if(key==='papert'||key==='freire')papertConfetti();
 }
-let confettiLayer=null,confettiTimer=null;
-function clearConfetti(){clearTimeout(confettiTimer);confettiLayer?.remove();confettiLayer=null;}
+let confettiLayer=null,confettiTimer=null,confettiResize=null;
+function clearConfetti(){clearTimeout(confettiTimer);confettiResize?.disconnect();confettiResize=null;window.removeEventListener('resize',positionConfettiMask);confettiLayer?.remove();confettiLayer=null;}
+function positionConfettiMask(){
+  if(!confettiLayer)return;
+  const r=modal.getBoundingClientRect(),left=Math.max(0,r.left-2),top=Math.max(0,r.top-2),right=Math.min(innerWidth,r.right+2),bottom=Math.min(innerHeight,r.bottom+2);
+  confettiLayer.style.clipPath=`path(evenodd, "M0 0H${innerWidth}V${innerHeight}H0Z M${left} ${top}H${right}V${bottom}H${left}Z")`;
+}
 function papertConfetti(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const layer=E('div',{class:'papert-confetti','aria-hidden':'true'});confettiLayer=layer;modal.append(layer);
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  positionConfettiMask();confettiResize=new ResizeObserver(positionConfettiMask);confettiResize.observe(modal);window.addEventListener('resize',positionConfettiMask);
   const colors=['--clic-vermelho','--clic-azul','--clic-verde','--clic-amarelo','--clic-laranja','--clic-teal','--clic-lilas'];
   const count=innerWidth<=600?56:84;
   for(let i=0;i<count;i++){
@@ -217,7 +223,6 @@ function papertConfetti(){
     piece.style.width=(12+i%9)+'px';piece.style.height=(i%3===0?12+i%9:18+i%14)+'px';layer.append(piece);
     const x=20+((i*.61803398875)%1)*(innerWidth-40),y=20+((i*.41421356237)%1)*(innerHeight-40);
     const dx=(i*43)%181-90,rise=20+(i*17)%60,fall=100+(i*31)%240,angle=i*37;
-    if(reduced){piece.style.transform=`translate(${x}px,${y}px) rotate(${angle}deg)`;continue;}
     piece.animate([
       {transform:`translate(${x}px,${y}px) rotate(${angle}deg)`,opacity:0},
       {offset:.12,transform:`translate(${x+dx*.15}px,${y-rise}px) rotate(${angle+50}deg)`,opacity:1},
@@ -225,7 +230,7 @@ function papertConfetti(){
       {transform:`translate(${x+dx}px,${y+fall}px) rotate(${angle+580}deg)`,opacity:0}
     ],{duration:2400+i%7*100,delay:i%7*30,easing:'ease-out',fill:'both'});
   }
-  confettiTimer=setTimeout(clearConfetti,reduced?1800:3400);
+  confettiTimer=setTimeout(clearConfetti,3400);
 }
 modal.addEventListener('close',()=>{clearConfetti();if(modalTrigger?.isConnected)modalTrigger.focus({preventScroll:true});modalTrigger=null;});
 document.querySelector('#close-modal').addEventListener('click',()=>{clearConfetti();modal.close();});

@@ -87,22 +87,27 @@ function renderNode(node){
 }
 function carousel(key){
   const slides=(DATA.variants[key]||[]).filter(Boolean);
-  const box=E('section',{class:'carousel','aria-label':'Slides'}),panel=E('div',{class:'carousel-panel'});
+  const heading=plain(current.body.flatMap(walk).find(node=>node.tag==='h1')).trim()||current.title;
+  const box=E('section',{class:'carousel','aria-label':'Slides: '+heading}),panel=E('div',{class:'carousel-panel'});
   let i=0;
-  const count=E('span',{'aria-live':'polite','aria-atomic':'true'});
+  const count=E('span');
+  const announcement=E('span',{class:'sr-only',role:'status','aria-live':'polite','aria-atomic':'true'});
   const prev=E('button',{class:'secondary',type:'button'},'Anterior');
   const next=E('button',{type:'button'},'Próximo');
-  function show(){
+  function show(announce=false){
     const content=renderNode(slides[i]),photo=content.querySelector(':scope>figure');
     box.classList.toggle('photo-carousel',!!photo);
     if(photo){
       photo.remove();const copy=E('div',{class:'photo-slide-copy'},...content.childNodes);
       panel.replaceChildren(E('div',{class:'photo-slide-body'},photo,copy));
     }else panel.replaceChildren(content);
-    count.textContent=`${i+1} de ${slides.length}`;prev.disabled=i===0;next.disabled=i===slides.length-1;
+    count.textContent=`${i+1} de ${slides.length}`;
+    prev.setAttribute('aria-disabled',String(i===0));next.setAttribute('aria-disabled',String(i===slides.length-1));
+    if(announce)announcement.textContent=`Slide ${count.textContent}. ${panel.textContent.replace(/\s+/g,' ').trim()}`;
   }
-  prev.addEventListener('click',()=>{i--;show();});next.addEventListener('click',()=>{i++;show();});
-  box.append(panel,E('div',{class:'carousel-controls'},prev,count,next));
+  prev.addEventListener('click',()=>{if(i>0){i--;show(true);}});
+  next.addEventListener('click',()=>{if(i<slides.length-1){i++;show(true);}});
+  box.append(panel,E('div',{class:'carousel-controls'},prev,count,next),announcement);
   if(slides.length)show();else panel.textContent='Conteúdo indisponível.';
   return box;
 }

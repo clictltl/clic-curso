@@ -218,3 +218,14 @@ body:has(#course-path[open]){overflow:hidden}
 .reflection-followup-layout .screen-body>p{font-size:26px!important;line-height:1.65!important;width:100%!important}
 .reflection-followup-layout .screen-body [data-name="Frase em destaque (compacta)"] p{font-size:30px!important;line-height:1.55!important}
 @media(max-width:800px){.reflection-followup-layout .screen-body{gap:28px;padding:24px 0 32px}.reflection-followup-layout .screen-body>p{font-size:23px!important}.reflection-followup-layout .screen-body [data-name="Frase em destaque (compacta)"] p{font-size:26px!important}}
+
+/* Marcas compactas ao lado do CLIC, com proporções originais. */
+.header-brands{display:flex;align-items:center;gap:16px;min-width:0}
+.header-brands>a{display:block;flex-shrink:0}
+.header-partner{display:flex;align-items:center;border-left:1px solid var(--cor-borda);padding-left:16px;flex-shrink:0}
+.header-institution{display:block;height:auto;object-fit:contain}
+.header-brands .tltl-logo{width:110px}
+.header-brands .tc-logo{width:88px}
+@media(max-width:800px){.header-brands{gap:10px}.header-partner{padding-left:10px}.header-brands .tltl-logo{width:80px}.header-brands .tc-logo{width:66px}}
+@media(max-width:600px){.site-header{gap:12px}.course-path-label{display:none}.course-path-trigger{min-width:44px;min-height:44px;justify-content:center;padding:0}.header-brands{gap:8px}.header-partner{padding-left:8px}.header-brands .tltl-logo{width:72px}.header-brands .tc-logo{width:60px}}
+@media(max-width:360px){.header-brands .tltl-logo{width:60px}.header-brands .tc-logo{width:52px}}

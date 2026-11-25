@@ -1,6 +1,6 @@
 # Como integrar Computação ao Currículo
 
-Site estático navegável com 91 telas, a partir do protótipo CLIC-AVAMEC no Figma. O percurso contém quatro telas de entrada e 19, 19, 18 e 31 telas nos módulos 1 a 4. Sumário, créditos e dois modais complementam o percurso.
+Site estático navegável com 92 telas, a partir do protótipo CLIC-AVAMEC no Figma. O percurso contém quatro telas de entrada e 19, 19, 19 e 31 telas nos módulos 1 a 4. Sumário, créditos e dois modais complementam o percurso.
 
 ## Executar
 

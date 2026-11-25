@@ -3,7 +3,7 @@ const main=document.querySelector('main');
 const modal=document.querySelector('#modal');
 const DATA=await fetch('/curso.json').then(r=>{if(!r.ok)throw Error('Conteúdo indisponível');return r.json();}).catch(()=>null);
 if(!DATA){main.textContent='Não foi possível carregar o curso. Atualize esta página para tentar novamente.';throw Error('Curso indisponível');}
-const titles=['Apresentação','Desmistificando a computação','O construcionismo e a computação','Integrando a computação às demais áreas do conhecimento','Vivência prática'];
+const titles=['Apresentação',...DATA.summary.map(group=>group.title)];
 const steps={
   1:[['O que é computação','M1-01'],['Por que ensinar','M1-06'],['O que ensinar','M1-10'],['Fórum','M1-14'],['Saiba mais','M1-15-A']],
   2:[['Objetos para pensar','M2-01'],['Construcionismo','M2-06'],['Letramento crítico','M2-09'],['Desenhos com Computação','M2-14'],['Fórum','M2-17']],

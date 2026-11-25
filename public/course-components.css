@@ -184,3 +184,29 @@ textarea{border-color:var(--cor-borda-forte)}
 .comprehension-full{height:auto;overflow:visible;overscroll-behavior:auto}
 .comprehension-front[hidden],.comprehension-back[hidden]{display:flex;visibility:hidden;pointer-events:none}
 @media(max-width:800px){.comprehension-card{height:auto;min-height:188px}}
+
+/* O percurso reúne os destinos sem alterar os componentes de leitura. */
+.course-path-trigger{border:0;background:transparent;cursor:pointer;font-family:inherit}
+.course-path-trigger:focus-visible{outline:3px solid var(--cor-foco);outline-offset:4px}
+dialog.course-path-dialog{position:fixed;inset:0 0 0 auto;margin:0;width:440px;max-width:100%;height:100dvh;max-height:100dvh;padding:28px;border-radius:0;background:var(--cor-fundo);overflow-y:auto;overscroll-behavior:contain}
+.course-path-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
+.course-path-top h2{font-size:24px;line-height:1.25}
+.course-path-top button{flex-shrink:0;font-size:15px}
+.course-path-groups{display:flex;flex-direction:column;gap:12px}
+.course-path-groups>.pill{align-self:flex-start;margin-bottom:8px}
+.course-path-module{border:0;border-bottom:1px solid var(--cor-borda);border-radius:0;padding:0 0 12px;background:transparent;box-shadow:none}
+.course-path-module>summary{display:flex;align-items:flex-start;gap:12px;padding:12px 0;font-size:17px;font-weight:500;line-height:1.5;list-style:none;cursor:pointer;color:var(--cor-titulo)}
+.course-path-module>summary::-webkit-details-marker{display:none}
+.course-path-module>summary::after{content:'+';margin-left:auto;font-size:22px;line-height:1.2}
+.course-path-module[open]>summary::after{content:'−'}
+.course-path-module .summary-number{width:32px;height:32px;flex:0 0 32px;font-size:17px}
+.course-path-module-name{flex:1;min-width:0}
+.course-path-module-current{display:block;font-size:13px;font-weight:400;color:var(--cor-link);margin-top:4px}
+.course-path-module .summary-topics{display:flex;flex-direction:column;gap:4px;padding:4px 0 0 16px}
+.course-path-module .summary-topics a{padding:10px 8px;border-radius:8px;min-height:44px}
+.course-path-module .summary-topics a:hover,.course-path-module .summary-topics a[aria-current]{background:var(--cor-superficie)}
+.course-path-module .summary-topics a[aria-current]{font-weight:500}
+.course-path-status{display:block;font-size:13px;line-height:1.5;font-weight:400;color:var(--cor-texto-suave);margin-top:4px}
+@media(max-width:480px){dialog.course-path-dialog{width:100%;padding:24px}.course-path-top h2{font-size:22px}}
+
+body:has(#course-path[open]){overflow:hidden}

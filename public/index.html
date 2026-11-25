@@ -16,11 +16,12 @@
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
   <header class="site-header">
     <a href="/e1/" data-route aria-label="CLIC, início do curso"><img class="logo" src="/assets/logo-clic.svg" alt="CLIC" width="80" height="48"></a>
-    <a href="/sumario/" data-route class="summary-link"><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>Sumário</a>
+    <button type="button" class="summary-link plain course-path-trigger" data-open-path aria-haspopup="dialog" aria-controls="course-path" aria-expanded="false"><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>Ver percurso</button>
   </header>
   <main id="conteudo" tabindex="-1"><p class="loading">Carregando o curso…</p></main>
   <footer class="site-footer"><p>Computação Integrada ao Currículo (CLIC) · Transformative Learning Technologies Lab · Teachers College, Columbia University</p><p class="version">Versão de revisão · 24/11/2026</p></footer>
   <dialog id="modal" aria-labelledby="modal-title"><div class="modal-top"><h2 id="modal-title"></h2><button type="button" id="close-modal">Fechar</button></div><div id="modal-content"></div></dialog>
+  <dialog id="course-path" class="course-path-dialog" aria-labelledby="course-path-title"><div class="course-path-top"><h2 id="course-path-title">Percurso do curso</h2><button type="button" class="pill secondary" data-close-path autofocus>Fechar</button></div><nav class="course-path-groups" aria-label="Módulos e etapas"></nav></dialog>
   <div role="status" class="status-message" aria-live="polite"></div>
   <noscript>Ative o JavaScript do navegador para navegar pelo curso e guardar suas anotações.</noscript>
 </body>

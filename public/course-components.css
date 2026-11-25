@@ -168,3 +168,5 @@ body:has(.page-nav) main{padding-bottom:120px}
 }
 
 .carousel-controls button[aria-disabled="true"]{cursor:default;opacity:.4}
+
+textarea{border-color:var(--cor-borda-forte)}

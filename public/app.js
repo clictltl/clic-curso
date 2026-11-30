@@ -185,7 +185,7 @@ function moduleIndex(screen){
 }
 function openModal(key,trigger=document.activeElement){
   modalTrigger=trigger;
-  hideTip();clearConfetti();document.querySelector('#modal-title').textContent=key==='papert'?'Seymour Papert (1928 a 2016)':key==='freire'?'Paulo Freire':'O que são rotinas de pensamento?';
+  hideTip();clearConfetti();document.querySelector('#modal-title').textContent=key==='papert'?'Seymour Papert (1928 a 2016)':key==='freire'?'Paulo Freire (1921 a 1997)':'O que são rotinas de pensamento?';
   const target=document.querySelector('#modal-content'),header=modal.querySelector('.modal-top');
   modal.insertBefore(header,target);target.replaceChildren();modal.classList.toggle('papert-modal',key==='papert'||key==='freire');
   const nodes=DATA.modals[key]||[];

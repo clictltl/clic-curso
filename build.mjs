@@ -16,6 +16,11 @@ for(const screen of [...data.screens,{path:'/sumario/',title:'Sumário'},{path:'
   await mkdir(folder,{recursive:true});
   const title=pageTitle(screen).replaceAll('&','&amp;').replaceAll('<','&lt;');
   await writeFile(path.join(folder,'index.html'),shell.replace(/<title>.*?<\/title>/,`<title>${title} | CLIC</title>`));
+  if(screen.legacyPath&&screen.legacyPath!==screen.path){
+    const legacyFolder=path.join(root,'dist',screen.legacyPath);
+    await mkdir(legacyFolder,{recursive:true});
+    await writeFile(path.join(legacyFolder,'index.html'),shell.replace(/<title>.*?<\/title>/,`<title>${title} | CLIC</title>`));
+  }
 }
 await writeFile(path.join(root,'dist/404.html'),shell);
 console.log(`${data.screens.length} telas, Sumário e créditos exportados para dist/.`);

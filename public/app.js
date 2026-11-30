@@ -349,11 +349,16 @@ function render(focus=true){
   main.classList.remove('supplemental-page');
   main.querySelectorAll('.coloring-demo').forEach(n=>n.dispose?.());
   hideTip();if(modal.open)modal.close();
-  let path=location.pathname.replace(/\/+$/,'')+'/';if(path==='/')path='/e1/';
+  let path=location.pathname.replace(/\/+$/,'')+'/';if(path==='/')path='/boas-vindas/';
   if(path==='/sumario/'){document.title='Sumário | CLIC';renderSummary();if(focus)main.focus();return;}
   if(path==='/creditos/'){document.title='Créditos das imagens | CLIC';renderCredits();if(focus)main.focus();return;}
-  const screen=DATA.screens.find(s=>s.path===path);
+  let screen=DATA.screens.find(s=>s.path===path||s.legacyPath===path);
+  if(!screen){
+    const clean=path.replaceAll('/','').toLowerCase();
+    screen=DATA.screens.find(s=>s.code.toLowerCase()===clean);
+  }
   if(!screen){main.replaceChildren(E('div',{class:'summary-page'},E('h1',{},'Página não encontrada'),routeLink(DATA.screens[0],'Ir para o início')));return;}
+  if(location.pathname!==screen.path){history.replaceState({},'',screen.path);}
   current=screen;
   main.classList.toggle('supplemental-page',screen.code==='M1-15-A');
   const last=readStore('ultima',null);visited.add(screen.code);saveStore('vistas',[...visited]);if(screen.code!=='E1')saveStore('ultima',screen.code);

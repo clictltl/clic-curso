@@ -151,7 +151,7 @@ body:has(.page-nav) main{padding-bottom:120px}
 .page-nav>a:last-child{margin-left:auto;text-align:center}
 .tooltip{max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;white-space:normal}
 .tooltip p+p{margin-top:12px}
-.term.source{text-decoration-style:solid}
+
 .biography-pending{padding:20px;background:var(--cor-superficie);border-radius:14px}
 .biography-source{display:flex;flex-direction:column;gap:12px}
 .biography-source h3{font-size:18px}
@@ -229,3 +229,5 @@ body:has(#course-path[open]){overflow:hidden}
 @media(max-width:800px){.header-brands{gap:10px}.header-partner{padding-left:10px}.header-brands .tltl-logo{width:80px}.header-brands .tc-logo{width:66px}}
 @media(max-width:600px){.site-header{gap:12px}.course-path-label{display:none}.course-path-trigger{min-width:44px;min-height:44px;justify-content:center;padding:0}.header-brands{gap:8px}.header-partner{padding-left:8px}.header-brands .tltl-logo{width:72px}.header-brands .tc-logo{width:60px}}
 @media(max-width:360px){.header-brands .tltl-logo{width:60px}.header-brands .tc-logo{width:52px}}
+/* Passar o mouse: terracota com linha pontilhada. Abrir modal: fundo laranja, sem linha. */
+.screen-body .modal-link,.screen-body a[href^="#"]{color:var(--cor-titulo,#2b2b2b)!important;background:#f5c3ad;text-decoration:none!important;border-radius:4px;padding:0 .2em;box-decoration-break:clone;-webkit-box-decoration-break:clone}

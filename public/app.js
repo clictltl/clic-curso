@@ -198,7 +198,7 @@ function openModal(key,trigger=document.activeElement){
       const t=plain(n).trim();if(n.props?.['data-kind']==='biography-pending'){copy.append(E('p',{class:'biography-pending'},t));continue;}if(t.length<50||t.includes('Foto a curar')||seen.has(t)||t.includes('Matematicamente'))continue;
       seen.add(t);copy.append(E('p',{},t));
     }
-    if(key==='freire'){const source=DATA.tips.find(t=>t.term==='Freire');copy.append(E('section',{class:'biography-source'},E('h3',{},'Leitura relacionada'),...source.definition.split('\n\n').map(t=>E('p',{},t))));}
+    if(key==='freire'){const source=DATA.tips.find(t=>t.term==='educação bancária');copy.append(E('section',{class:'biography-source'},E('h3',{},'Leitura relacionada'),...source.definition.split('\n\n').map(t=>E('p',{},t))));}
     if(credit)copy.append(credit);
     target.append(E('div',{class:'papert-layout'},portrait,copy));
   }else for(const n of nodes)if(n.tag!=='h1')target.append(renderNode(n));
@@ -255,10 +255,14 @@ function attachTips(container,screen){
   const entries=(DATA.tips||[]).filter(t=>t.screens.includes(screen.code)).sort((a,b)=>b.term.length-a.term.length);
   attachFreire(container);
   for(const tip of entries){
-    const walker=document.createTreeWalker(container,NodeFilter.SHOW_TEXT);let n;
+    // A expressão que o desenho já marca tem prioridade sobre a primeira ocorrência no texto.
+    const marked=[...container.querySelectorAll('span')].find(el=>el.style.textDecorationLine.includes('underline')&&el.textContent.toLowerCase()===tip.term.toLowerCase());
+    const walker=document.createTreeWalker(marked||container,NodeFilter.SHOW_TEXT);let n;
     while((n=walker.nextNode())){
-      if(n.parentElement.closest('button,a,h1,h2,h3,.carousel,textarea'))continue;
-      const aliases=tip.term==='depuração'?['depuração','depurar','depuraram']:[tip.term];
+      if(n.parentElement.closest('button,a,.carousel,textarea'))continue;
+      // Em títulos, só recebe o balão a expressão que já vem sublinhada.
+      if(n.parentElement.closest('h1,h2,h3')&&!n.parentElement.style.textDecorationLine.includes('underline'))continue;
+      const aliases=tip.term==='depuração'?['depuração','depuraram','depurar']:[tip.term];
       const term=aliases.find(t=>n.textContent.toLowerCase().includes(t.toLowerCase()));if(!term)continue;
       const start=n.textContent.toLowerCase().indexOf(term.toLowerCase());
       const before=n.textContent.slice(0,start),match=n.textContent.slice(start,start+term.length),after=n.textContent.slice(start+term.length);
@@ -271,6 +275,12 @@ function attachTips(container,screen){
       n.replaceWith(document.createTextNode(before),button,document.createTextNode(after));break;
     }
   }
+}
+// Retira o sublinhado herdado do desenho que envolve um destaque, para não haver duas linhas.
+function tidyMarks(container){
+  for(const el of container.querySelectorAll('a[href] [style]'))if(el.style.textDecorationLine.includes('underline'))el.style.textDecoration='none';
+  for(const el of container.querySelectorAll('.term,.modal-link,a[href]'))
+    for(let n=el.parentElement;n&&n!==container;n=n.parentElement)if(n.style.textDecorationLine.includes('underline'))n.style.textDecoration='none';
 }
 function renderSummary(){
   const last=backFromSummary||current||byCode(readStore('ultima',null));
@@ -379,7 +389,7 @@ function render(focus=true){
   const layout=E('div',{class:'layout no-aside'},reading);main.replaceChildren(layout);
   if(bridge)layout.classList.add('bridge-layout');
   if(screen.code==='M3-14b')layout.classList.add('reflection-followup-layout');
-  attachNotes(body);attachTips(body,screen);if(focus)main.focus();
+  attachNotes(body);attachTips(body,screen);tidyMarks(body);if(focus)main.focus();
 }
 function navigate(path){if(location.pathname===path){main.focus();return;}history.pushState({},'',path);render();scrollTo({top:0,behavior:'instant'});}
 document.addEventListener('click',e=>{

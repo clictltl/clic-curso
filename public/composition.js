@@ -19,6 +19,8 @@ import {composeM4Passo2} from './m4-passo2.js';
 import {composeM4Passo3} from './m4-passo3.js';
 import {composeM4Passo4} from './m4-passo4.js';
 import {composeM4Passo5} from './m4-passo5.js';
+import {composeCursoFim} from './curso-fim.js';
+import {composeM4Viva,composeM4SuaVez,composeM4Bastidores,composeM4Levamos} from './m4-fecho.js';
 const ASSETS='/assets/composicao/';
 const AXIS_NAMES=['pensamento','mundo','cultura'];
 // As mesmas cores do menu lateral de cada módulo (module-layout.css).
@@ -576,6 +578,11 @@ export function composeScreen(body,screen,data,resume){
   if(code==='M4-12'){composeM4Passo3(body,screen,data);return false;}
   if(code==='M4-15'){composeM4Passo4(body,screen,data);return false;}
   if(code==='M4-18'){composeM4Passo5(body,screen);return false;}
+  if(code==='F-01'||code==='F-02'){composeCursoFim(body,screen,data);return false;}
+  if(code==='M4-23'){composeM4Viva(body,screen);return false;}
+  if(code==='M4-25'){composeM4SuaVez(body,screen);return false;}
+  if(code==='M4-30'){composeM4Bastidores(body,screen,data);return false;}
+  if(code==='M4-31'){composeM4Levamos(body,screen);return false;}
   // Estes dois modelos reorganizam a tela sem trocar os estilos de texto dos módulos.
   if(code==='M1-04'){suputar(body);return false;}
   if(code==='M1-05'){usingAndProgramming(body);return false;}

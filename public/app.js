@@ -16,7 +16,7 @@ const steps={
   1:[['O que é computação','M1-01'],['Por que ensinar','M1-06'],['O que ensinar','M1-10'],['Fórum','M1-14'],['Saiba mais','M1-15-A']],
   2:[['Objetos para pensar','M2-01'],['Construcionismo','M2-06'],['Letramento crítico','M2-09'],['Desenhos com Computação','M2-14'],['Fórum','M2-17']],
   3:[['Pontes pedagógicas','M3-01'],['Anatomia de uma SD','M3-05'],['Como nasce uma sequência','M3-07'],['Para inspirar','M3-17'],['Fórum','M3-18']],
-  4:[['O incômodo','M4-01'],['Passo 1: cotidiano','M4-06'],['Passo 2: pesquisa','M4-09'],['Passo 3: incômodos revisitados','M4-12'],['Passo 4: usar, editar e criar','M4-15'],['Passo 5: avaliação','M4-18'],['Sua vez','M4-25']]
+  4:[['O incômodo','M4-01'],['Passo 1: cotidiano','M4-06'],['Passo 2: pesquisa','M4-09'],['Passo 3: incômodos revisitados','M4-12'],['Passo 4: usar, editar e criar','M4-15'],['Passo 5: avaliação','M4-18'],['Sua vez','M4-23']]
 };
 const readStore=(key,fallback)=>{try{return JSON.parse(localStorage.getItem('clic-avamec:'+key))??fallback;}catch{return fallback;}};
 let storageWarned=false;

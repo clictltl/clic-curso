@@ -1,0 +1,31 @@
+/* M3-05: pilha de lâminas com ilustração e descritivo que abre ao lado */
+.m3-anatomy-screen .m3a-layout{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:start;width:100%}
+.m3-anatomy-screen .m3a-text{display:grid;min-width:0;max-width:540px}
+.m3-anatomy-screen .m3a-intro,.m3-anatomy-screen .m3a-card{grid-area:1/1;transition:opacity .45s ease,transform .7s cubic-bezier(.65,0,.25,1)}
+.m3-anatomy-screen .m3a-intro p,.m3-anatomy-screen .m3a-intro h2{width:auto!important;max-width:none!important}
+.m3-anatomy-screen .m3a-intro p{margin:0 0 16px;font-size:18px;line-height:1.65}
+.m3-anatomy-screen .m3a-intro h2{margin:6px 0 8px;font-size:22px;font-weight:500;color:var(--cor-titulo,#2b2b2b)}
+.m3-anatomy-screen .m3a-hint{margin:10px 0 0!important;font-size:15px!important;line-height:1.4!important;color:#666;text-align:center}
+.m3-anatomy-screen .m3a-right{display:flex;flex-direction:column;align-items:center}
+.m3-anatomy-screen .m3a-card{opacity:0;transform:translateX(26px);pointer-events:none}
+.m3-anatomy-screen .m3a-kicker{margin:0 0 6px;font-size:15px;color:#666}
+.m3-anatomy-screen .m3a-title{margin:0 0 14px;font-size:32px;line-height:1.15;font-weight:500;color:var(--cor-titulo,#2b2b2b)}
+.m3-anatomy-screen .m3a-body{margin:0;font-size:18px;line-height:1.65}
+.m3-anatomy-screen .m3a-card.swap .m3a-kicker,.m3-anatomy-screen .m3a-card.swap .m3a-title,.m3-anatomy-screen .m3a-card.swap .m3a-body{opacity:0}
+.m3-anatomy-screen .m3a-kicker,.m3-anatomy-screen .m3a-title,.m3-anatomy-screen .m3a-body{transition:opacity .22s ease}
+.m3-anatomy-screen:not([data-step="0"]) .m3a-intro{opacity:0;transform:translateX(-26px);pointer-events:none;visibility:hidden;transition:opacity .45s ease,transform .7s cubic-bezier(.65,0,.25,1),visibility 0s .45s}
+.m3-anatomy-screen:not([data-step="0"]) .m3a-card{opacity:1;transform:none;pointer-events:auto}
+.m3-anatomy-screen .m3a-stage{position:relative;flex:none}
+.m3-anatomy-screen .m3a-stack{position:absolute;left:0;top:0;width:440px;height:560px;transform:scale(var(--fit,1));transform-origin:top left}
+.m3-anatomy-screen .m3a-plane{position:absolute;left:0;top:0;width:212px;height:212px;margin:-106px 0 0 -106px;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;min-height:0!important;min-width:0!important;border-radius:0!important;cursor:pointer;transform:translate(var(--x),var(--y)) scale(var(--s));transition:transform .8s cubic-bezier(.65,0,.25,1),opacity .6s ease;z-index:var(--z);opacity:var(--o)}
+.m3-anatomy-screen .m3a-fw{position:absolute;inset:0;filter:drop-shadow(0 10px 0 var(--e))}
+.m3-anatomy-screen .m3a-face{position:absolute;inset:0;background:var(--c);border:2px solid #2d2d2e;transform:rotateX(60deg) rotateZ(45deg)}
+.m3-anatomy-screen .m3a-face::after{content:"";position:absolute;inset:14%;border:1.5px dashed #2d2d2e44}
+.m3-anatomy-screen .m3a-plane:focus-visible{outline:none}
+.m3-anatomy-screen .m3a-plane:focus-visible .m3a-face{outline:4px solid #2a4687;outline-offset:4px}
+.m3-anatomy-screen .m3a-art{position:absolute;left:0;top:0;width:132px;height:143px;margin:-126px 0 0 -66px;pointer-events:none;z-index:60;transform:translate(var(--x),var(--y)) scale(var(--k));transition:transform .8s cubic-bezier(.65,0,.25,1),opacity .6s ease;opacity:var(--o)}
+.m3-anatomy-screen .m3a-art svg{display:block;width:100%;height:100%}
+.m3-anatomy-screen .m3a-tip{position:absolute;pointer-events:none;background:#2b2b2b;color:#fff;font-size:14px;font-weight:500;padding:6px 12px;border-radius:999px;white-space:nowrap;opacity:0;transform:translate(-50%,4px);transition:opacity .2s ease,transform .2s ease;z-index:99}
+.m3-anatomy-screen .m3a-tip.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:759px){.m3-anatomy-screen .m3a-layout{grid-template-columns:minmax(0,1fr)}.m3-anatomy-screen .m3a-stage{margin:0 auto}}
+@media(prefers-reduced-motion:reduce){.m3-anatomy-screen .m3a-intro,.m3-anatomy-screen .m3a-card,.m3-anatomy-screen .m3a-plane,.m3-anatomy-screen .m3a-art,.m3-anatomy-screen .m3a-tip,.m3-anatomy-screen .m3a-kicker,.m3-anatomy-screen .m3a-title,.m3-anatomy-screen .m3a-body{transition:none}}

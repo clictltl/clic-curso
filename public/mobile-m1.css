@@ -1,0 +1,121 @@
+.opening-dots{display:none}
+/* Módulo 1 em celular (até 650 px), conforme o Figma "Mobile · Módulo 1 · 06-12". */
+@media(max-width:650px){
+  /* M1-00: abertura sem o cabeçalho do CLIC e sem a ilustração grande; fileira de bolotas no lugar */
+  body.clic-mock.module-opening{padding-top:0}
+  body.clic-mock.module-opening .clic-mock-header{display:none}
+  body.module-opening{--m-tint:#e9eaf8}
+  body.module-opening[data-module="2"]{--m-tint:#fee4e2}
+  body.module-opening[data-module="3"]{--m-tint:#dceff6}
+  body.module-opening[data-module="4"]{--m-tint:#f8eac6}
+  body.module-opening .opening-brands{justify-content:flex-start;padding-top:8px}
+  body.module-opening .opening-brands>a{display:none}
+  body.module-opening .opening-art{display:none}
+  body.module-opening .composition-opening{justify-content:flex-start!important;gap:16px;min-height:0!important}
+  body.module-opening main{min-height:0!important}
+  .opening-dots{display:flex!important;align-items:center;gap:16px;margin:22px 0 0;height:54px}
+  .opening-dots img{display:block;flex:none}
+  .opening-dots img:nth-child(1){width:34px;height:30px;rotate:-14deg}
+  .opening-dots img:nth-child(2){width:24px;height:21px;rotate:11deg;translate:0 8px}
+  .opening-dots img:nth-child(3){width:38px;height:33px;rotate:-7deg;translate:0 -4px}
+  .opening-dots img:nth-child(4){width:27px;height:23px;rotate:19deg;translate:0 6px}
+  body.module-opening .page-nav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;width:100%!important;max-width:none!important;margin:0!important;padding:14px 20px calc(14px + env(safe-area-inset-bottom))!important;background:var(--m-tint,#e9eaf8);box-shadow:0 -1px 0 rgb(0 0 0 / .08);z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  body.module-opening main{padding-bottom:96px!important}
+  body.module-opening .page-nav .opening-path{font-size:14px}
+  body.module-opening .page-nav .pill{white-space:nowrap}
+
+  /* Boas-vindas sem o desenho */
+  .hero-art{display:none!important}
+
+  /* M1-01: aparelhos em faixas de largura total */
+  .composition-blocks [data-name="Exemplos"]{display:flex!important;flex-direction:column!important;gap:10px!important;width:100%}
+  body.module-view .composition-blocks [data-name="Chip"]{min-height:0!important;max-height:none!important;display:grid!important;grid-template-columns:44px 1fr!important;grid-auto-flow:row!important;align-items:center!important;column-gap:14px!important;width:100%!important;height:auto!important;padding:10px 16px!important;rotate:none!important}
+  .composition-blocks [data-name="Chip"]>div{position:relative!important;flex:none!important;width:40px!important;height:36px!important;inset:auto!important;transform:none!important}
+  .composition-blocks [data-name="Chip"]>div img{width:100%!important;height:100%!important}
+  .composition-blocks [data-name="Chip"]>p{margin:0!important;align-self:center}
+
+  /* M1-03: acordeão de aparelhos */
+  .photo-accordion{display:flex;flex-direction:column;gap:10px;width:100%}
+  .pa-item{background:var(--cor-superficie,#f8f1e4);border:1.5px solid #2d2d2e;border-radius:16px;overflow:hidden}
+  .pa-toggle{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:12px 16px;border:0;background:transparent!important;color:var(--cor-titulo,#2b2b2b);font:inherit;font-size:19px;font-weight:600;text-align:left;cursor:pointer}
+  .pa-icon{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:10px;background:#fff;color:#2b2b2b}
+  .pa-title{flex:1}
+  .pa-sign{position:relative;width:16px;height:16px;flex:none}
+  .pa-sign::before,.pa-sign::after{content:"";position:absolute;background:#2b2b2b;border-radius:2px}
+  .pa-sign::before{left:0;right:0;top:7px;height:2px}
+  .pa-sign::after{top:0;bottom:0;left:7px;width:2px}
+  .pa-item.open .pa-sign::after{display:none}
+  .pa-panel{padding:0 0 16px}
+  .pa-panel>*:not(figure){padding:0 16px!important}
+  .pa-panel figure{margin:0 0 10px!important}
+  .pa-panel figcaption{padding:0 16px!important}
+  .pa-panel figure,.pa-panel figure img{height:auto!important}
+  .pa-panel figure img{display:block;width:100%!important;aspect-ratio:16/9!important;object-fit:cover!important;border-radius:0!important}
+  .pa-panel figcaption{font-size:12px;margin-top:6px;color:var(--cor-texto-suave)}
+  .pa-panel>div,.pa-panel>div>*{border:0!important;background:none!important;padding:0!important;min-height:0!important;height:auto!important;box-shadow:none!important;border-radius:0!important}
+  .pa-panel,.pa-panel>*,.pa-panel p{box-sizing:border-box!important}
+  .pa-panel>div{display:block!important;width:100%!important;padding:0 16px!important}
+  .pa-panel>div>*{padding:0!important}
+  .pa-panel p{flex:none!important;font-size:17px;line-height:1.6;width:100%!important}
+  .pa-toggle:focus-visible{outline:3px solid #2a4687;outline-offset:-3px}
+
+  /* M1-07-A: cartão do leque com botões Anterior e Próximo abaixo */
+  .approach-deck-stage{display:grid!important;grid-template-columns:1fr 1fr;gap:12px;padding:12px 0 0!important;margin-top:12px!important}
+  .approach-deck-stage .deck-preview{display:none!important}
+  .approach-deck-stage>.carousel{grid-column:1/-1;order:1}
+  .approach-deck-stage>button.deck-previous,.approach-deck-stage>button.deck-next{position:static!important;order:2;width:auto!important;height:48px!important;border-radius:999px!important;font-size:0!important;border:1.5px solid #2b2b2b!important;background:#fff!important;color:#2b2b2b!important}
+  .approach-deck-stage>button.deck-previous::before{content:"Anterior";font-size:16px;font-weight:600}
+  .approach-deck-stage>button.deck-next::before{content:"Próximo";font-size:16px;font-weight:600}
+  body.module-view .approach-deck-screen .carousel{padding:24px 20px 20px!important;border:2px solid #2d2d2e!important;border-radius:20px!important;margin:0 12px 10px 0!important;width:auto!important;box-shadow:12px 10px 0 -1px #f8ecb5,12px 10px 0 1px #2d2d2e!important}
+  body.module-view .approach-deck-screen .carousel-panel p{font-size:17px!important;line-height:1.6!important}
+  body.module-view .approach-deck-screen .carousel-panel h2{font-size:24px!important}
+
+  /* M1-09: sem a ilustração animada */
+  .banking-figure{display:none!important}
+
+  /* M1-10: uma coluna; documento com borda empilhada e as duas bolotas do protótipo */
+  .bncc-introduction-columns{display:flex!important;flex-direction:column!important;gap:20px!important}
+  .bncc-document-composition{position:relative!important;width:100%!important;min-height:0!important;height:auto!important;padding:16px 14px 34px 6px!important}
+  .bncc-document-back{display:block!important;position:absolute!important;inset:22px 8px 28px 0!important;border-radius:24px!important;background:#e5e5f5!important;border:1px solid #d1d0e4!important;transform:none!important;rotate:none!important}
+  .bncc-document{position:relative!important;inset:auto!important;width:100%!important;transform:none!important;rotate:none!important;margin:0 !important;border-radius:22px!important}
+  .bncc-blob{display:block!important;position:absolute!important;height:auto!important;z-index:2}
+  .bncc-blob-orange{width:78px!important;top:0!important;right:-4px!important;left:auto!important;bottom:auto!important}
+  .bncc-blob-yellow{width:70px!important;bottom:0!important;left:-6px!important;right:auto!important;top:auto!important}
+  .bncc-blob-orange{content:url(/assets/composicao/bolota-laranja.svg)!important;opacity:1!important}
+  .bncc-blob-yellow{content:url(/assets/composicao/bolota-amarela.svg)!important;opacity:1!important}
+  .bncc-document h2{font-size:28px!important}
+  .bncc-document h2 span{text-decoration:underline;text-decoration-color:#d75930;text-underline-offset:6px;text-shadow:0 0 10px rgb(215 89 48 / .45)}
+
+  /* M1-12: só os três eixos, em coluna, sem a chave "Computação" */
+  .axes-study-compact .axes-study-grid{display:flex!important;flex-direction:column!important;gap:12px!important}
+  .axes-study-compact .axis-study-card{width:100%!important;min-height:0!important;padding:16px 20px!important}
+  .axes-study-compact .axis-study-card h2 br{display:none}
+  .axes-study-compact .axis-study-card h2{word-break:normal!important;hyphens:none!important;overflow-wrap:normal!important;font-size:20px!important}
+  .axes-study-compact .axes-common{display:none!important}
+
+  /* M1-15-A: linha do tempo horizontal (mantida), com o primeiro rótulo inteiro */
+  .hist-year{font-size:17px!important}
+  .hist-closing{font-size:14px!important}
+
+  /* M1-16: polaroides em faixas horizontais */
+  .screen-body .polaroid-list{grid-template-columns:1fr!important;gap:18px!important}
+  .screen-body .polaroid-list>li.polaroid{display:grid!important;grid-template-columns:104px 1fr;column-gap:14px;align-items:center;padding:10px 14px 10px 10px!important;rotate:-.8deg}
+  .screen-body .polaroid-list>li.polaroid-aulas{rotate:.8deg}
+  .polaroid-tape{display:none}
+  .polaroid-photo{grid-row:1/3;height:104px!important}
+  .screen-body .polaroid-list>li.polaroid h2{font-size:20px!important;margin:0!important;align-self:end}
+  .screen-body .polaroid-list>li.polaroid p{font-size:15px!important;line-height:1.45!important;margin:4px 0 0!important;align-self:start}
+
+  /* Modal de biografia como folha na base da tela (Freire, Papert, Piaget) */
+  dialog.papert-modal{margin:auto 0 0!important;width:100%!important;max-width:100%!important;max-height:88dvh;padding:10px 20px 20px!important;border-radius:24px 24px 0 0!important;overflow:auto}
+  dialog.papert-modal::before{content:"";display:block;width:44px;height:4px;margin:0 auto 14px;border-radius:2px;background:#c9c9d6}
+  .papert-modal .papert-layout{display:grid!important;grid-template-columns:104px 1fr;gap:12px 14px;align-items:start}
+  .papert-modal .papert-copy,.papert-modal .modal-top{display:contents!important}
+  .papert-modal #modal-content .papert-portrait{width:104px!important;max-width:104px!important;grid-column:1;grid-row:1;order:0}
+  .papert-modal #modal-content .papert-portrait img{width:104px!important;height:128px!important;border-radius:12px}
+  .papert-modal .papert-copy>figcaption{grid-column:2;grid-row:1;order:1;align-self:start;font-size:12px}
+  .papert-modal .modal-top h2{grid-column:1/-1;order:2;font-size:22px!important;margin:4px 0 0}
+  .papert-modal .biography-source{display:none!important}
+  .papert-modal .papert-copy>p{grid-column:1/-1;order:3;font-size:16px!important;line-height:1.6!important}
+  .papert-modal #close-modal{grid-column:1/-1;order:9;width:100%!important;min-height:52px;border:1.5px solid #2b2b2b!important;border-radius:999px!important;background:#fff!important;font-size:17px;font-weight:600;margin-top:4px}
+}

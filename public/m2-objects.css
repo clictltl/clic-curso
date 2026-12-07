@@ -1,0 +1,33 @@
+/* M2-02: do concreto ao abstrato em três objetos */
+body.module-view .screen-body.m2o-screen{gap:24px}
+.m2o-screen>p{margin:0!important}
+.m2o-screen .m2o-quote{padding-top:22px!important;padding-bottom:22px!important;margin-bottom:0!important}
+.m2o-screen .m2o-quote p{width:auto!important;max-width:60em}
+.m2o-row{display:flex;align-items:flex-start;justify-content:space-between;gap:0;margin:0}
+.m2o-item{--w:clamp(190px,17vw,250px);display:flex;flex-direction:column;align-items:center;gap:12px;width:var(--w);flex:none;margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:center}
+.m2o-card{display:block;width:100%;aspect-ratio:300/190;border-radius:18px;overflow:hidden;border:3px solid;box-sizing:border-box}
+.m2o-svg{display:block;width:100%;height:100%}
+.m2o-gears-card{background:#e3f1e4;border-color:#D75930}
+.m2o-code-card{background:#fff;border-color:#2b2b2b}
+.m2o-note-card{background:#fdf3cf;border-color:#E9BF49}
+.m2o-label{display:flex;flex-direction:column;gap:2px}
+.m2o-label strong{font-size:18px;font-weight:600;color:#2b2b2b}
+.m2o-label small{font-size:15px;color:#5c5c5e}
+.m2o-gears{position:relative;cursor:pointer}
+.m2o-link{color:#9b3c1e!important;text-decoration:underline;text-underline-offset:3px}
+.m2o-gears:hover .m2o-link{text-decoration-thickness:2px}
+.m2o-gears:focus-visible{outline:3px solid #2b2b2b;outline-offset:6px;border-radius:20px}
+.m2o-hint{position:absolute;top:-12px;right:12px;padding:4px 14px;border-radius:14px;background:#D75930;color:#fff;font-size:14px;font-weight:500;line-height:1.3}
+.m2o-thread{flex:1 1 40px;min-width:28px;position:relative;height:0;margin-top:calc(var(--w,300px)*190/300/2);border-top:3px dotted #D75930;align-self:flex-start}
+.m2o-thread::after{content:"";position:absolute;left:calc(50% - 6px);top:-9px;width:12px;height:12px;border-radius:50%;background:#D75930}
+.m2o-screen .m2o-closing{max-width:none!important}
+.m2o-gears-card[data-invite]{border-radius:18px}
+/* modal das engrenagens */
+#modal-content .m2o-source{font-size:16px;color:#5c5c5e;margin:0 0 6px}
+#modal-content .m2o-excerpt{font-size:17px;line-height:1.55;margin:0}
+#modal-content .m2o-ellipsis{text-align:center;font-size:22px;line-height:1;color:#9b9b9d;margin:2px 0}
+@media(max-width:900px){
+  .m2o-row{flex-direction:column;align-items:center;gap:22px}
+  .m2o-thread{display:none}
+  .m2o-item{--w:min(300px,80vw)}
+}

@@ -1,0 +1,68 @@
+/* M4-09: tela-passo do Passo 2, em três partes. Reaproveita o esqueleto de m4-passo1.css (título, índice à direita,
+   centralização vertical e "Parte N de 3" no celular); aqui ficam as partes e o ponto azul do índice. */
+.m4p2 .m4p1-index-item.on .m4p1-dot{background:#2a4687;border-color:#2a4687}
+.screen-body.m4p2-screen .m4p1-heading{font-size:clamp(24px,2.15vw,30px)!important}
+.m4p2-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+.m4p2 .m4p2-em{font-weight:700;color:inherit}
+.m4p2 .m4p2-bar{flex:none;width:5px;border-radius:2px;background:#c64f28}
+
+/* Parte 1 */
+.m4p2-card{box-sizing:border-box;width:100%;padding:16px 24px;border:1.5px solid #eed597;border-radius:16px;background:#fcf5e3}
+
+/* Parte 2 */
+.m4p2-societies{display:flex;flex-direction:column;gap:calc(var(--g) * .7)}
+.m4p2-pills{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
+.m4p2-pill{--c:#a53237;display:inline-flex;align-items:center;gap:7px;margin:0;padding:5px 13px 5px 8px;border:2px solid var(--c);border-radius:999px;background:#fff;font-size:14px;line-height:1.2;font-weight:500;color:var(--cor-titulo,#2b2b2b);white-space:nowrap}
+.m4p2-pill:nth-child(2){--c:#2b4586}
+.m4p2-pill:nth-child(3){--c:#50a554}
+.m4p2-pill:nth-child(4){--c:#e9bf49}
+.m4p2-pill:nth-child(5){--c:#d75930}
+.m4p2-pill-dot{flex:none;display:block;width:19px;height:auto;max-height:20px}
+.screen-body.m4-passo1-screen .m4p1 .m4p1-part .m4p2-caption{font-size:14px!important;line-height:1.3!important;color:#8a8a8a}
+
+/* Parte 3 */
+.m4p2-table{table-layout:fixed;border-collapse:separate;border-spacing:8px 8px;width:calc(100% + 16px);margin:-8px}
+.m4p2-th{box-sizing:border-box;height:auto;padding:10px 10px 12px;border:1.5px solid #eed597;border-radius:12px;background:#fcf5e3;text-align:left;vertical-align:top;font-weight:700;font-size:14px;line-height:1.3;color:var(--cor-titulo,#2b2b2b)}
+.m4p2-th-first{background:#f8eac6}
+.m4p2-th-icon{display:block;width:auto;height:16px;max-width:20px;margin-bottom:8px;object-fit:contain;object-position:left center}
+.m4p2-td{height:clamp(22px,3vh,30px);border:1.5px solid #e3e3e3;border-radius:10px;background:#fff}
+.m4p2-skill{display:flex;align-items:center;gap:16px}
+.m4p2-chip{flex:none;padding:5px 14px;border:2px solid var(--cor-titulo,#2b2b2b);border-radius:999px;background:#fff;font-size:14px;font-weight:700;line-height:1.2;color:var(--cor-titulo,#2b2b2b)}
+.m4p2-close{display:flex;gap:20px;align-items:stretch}
+.screen-body.m4-passo1-screen .m4p1 .m4p1-part .m4p2-close-text{font-size:24px!important;line-height:1.35!important;font-weight:500;color:var(--cor-titulo,#2b2b2b)}
+
+@media(min-width:801px) and (max-width:1400px){
+  .m4p2-th{padding:8px 8px 10px;font-size:14px;line-height:1.25}
+  .m4p2-td{height:clamp(22px,3vh,28px)}
+}
+
+/* Abaixo de 800 px: partes empilhadas, sem índice lateral; a tabela vira uma grade de cabeçalhos em duas colunas */
+@media(max-width:800px){
+  .screen-body.m4p2-screen .m4p1-heading{font-size:26px!important}
+  .m4p1-part.m4p2-part-1,.m4p1-part.m4p2-part-2,.m4p1-part.m4p2-part-3{gap:20px}
+  .m4p2-card{padding:16px 18px}
+  .m4p2-pills{gap:10px}
+  .m4p2-table,.m4p2-table thead,.m4p2-table tr{display:block;width:100%;margin:0}
+  .m4p2-table tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .m4p2-table tbody{display:none}
+  .m4p2-th{display:block}
+  .m4p2-skill{flex-direction:column;align-items:flex-start;gap:10px}
+  .screen-body.m4-passo1-screen .m4p1 .m4p1-part .m4p2-close-text{font-size:20px!important}
+}
+
+/* Conteúdo alinhado ao topo, logo abaixo do título; o espaço entre blocos vem de --g (m4-passo1.css) */
+@media(min-width:801px){
+  .m4p2 .m4p1-stage>.m4p1-part{align-self:start}
+}
+
+/* Altura apertada (até 1400 px de largura, com o corpo em 18 px) */
+@media(min-width:801px) and (max-width:1400px){
+  .m4p2-card{padding:12px 20px}
+  .m4p2-table{border-spacing:6px}
+  .m4p2-table{width:calc(100% + 12px);margin:-6px}
+  .m4p2-th{padding:6px 8px 8px}
+  .m4p2-th-icon{height:14px;margin-bottom:5px}
+  .m4p2-td{height:20px}
+  .screen-body.m4-passo1-screen .m4p1 .m4p1-part .m4p2-close-text{font-size:22px!important}
+}

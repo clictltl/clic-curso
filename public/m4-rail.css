@@ -1,0 +1,6 @@
+/* Menu lateral do Módulo 4: sete itens; compacta em janelas baixas para caber sem rolagem. */
+@media(min-width:1100px) and (max-height:800px){
+  .module-rail[data-module="4"] .module-rail-course p{margin-top:28px}
+  .module-rail[data-module="4"] .module-rail-steps{gap:2px;margin-bottom:12px}
+  .module-rail[data-module="4"] .module-rail-steps a{min-height:44px;padding:10px 16px}
+}

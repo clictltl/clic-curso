@@ -1,0 +1,43 @@
+/* M4-02: linha do tempo linear eurocêntrica da Idade Média e pergunta final sem box. */
+.screen-body.m4-eurocentric-screen{gap:32px;align-items:stretch}
+.screen-body.m4-eurocentric-screen .m4e-heading,
+.screen-body.m4-eurocentric-screen .m4e-intro{width:100%!important;max-width:900px}
+
+.m4e-timeline{margin:36px auto 32px;padding:12px 0;width:100%;max-width:900px}
+.screen-body .m4e-track{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));list-style:none;margin:0;padding:0;width:100%}
+.screen-body .m4e-mark{display:grid;grid-template-rows:auto 32px auto;justify-items:center;align-content:start;margin:0;padding:0;min-width:0}
+
+.m4e-date{align-self:end;padding:0 8px 14px;font-family:var(--fonte-sans);font-size:17px;font-weight:700;line-height:1.25;color:var(--cor-titulo,#2b2b2b);text-align:center}
+
+.m4e-axis{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:32px;color:var(--cor-titulo,#2b2b2b)}
+.m4e-axis::before{content:"";position:absolute;top:50%;left:-1px;right:-1px;height:3px;transform:translateY(-50%);background:currentColor}
+.m4e-mark:first-child .m4e-axis::before{left:6px;border-radius:2px 0 0 2px}
+.m4e-mark:last-child .m4e-axis::before{right:5px}
+
+.m4e-dot{position:relative;z-index:1;width:16px;height:16px;border-radius:50%;background:var(--clic-amarelo,#e9bf49);border:3px solid var(--cor-titulo,#2b2b2b);box-shadow:0 0 0 5px #fff}
+
+.m4e-arrow-right{position:absolute;right:0;top:50%;transform:translateY(-50%);width:14px;height:20px;display:block;color:var(--cor-titulo,#2b2b2b)}
+.m4e-arrow-down{display:none}
+
+.m4e-label{padding:16px 14px 0;font-family:var(--fonte-sans);font-size:15px;font-weight:400;line-height:1.45;color:var(--cor-texto,#3a3a3b);text-align:center;text-wrap:balance}
+
+.screen-body.m4-eurocentric-screen .m4e-question{margin:12px 0 0;padding:0;background:none;border:0;border-radius:0;width:100%!important;max-width:900px;font-size:22px!important;font-weight:500;line-height:1.45!important;color:var(--cor-titulo,#2b2b2b)}
+
+@media(min-width:1100px){
+  .m4e-timeline{margin:56px 0 48px}
+}
+
+@media(max-width:800px){
+  .screen-body.m4-eurocentric-screen{gap:24px}
+  .m4e-timeline{margin:12px 0}
+  .screen-body .m4e-track{display:flex;flex-direction:column;gap:20px;padding:4px 0 24px 28px}
+  .screen-body .m4e-track::before{content:"";position:absolute;left:9px;top:10px;bottom:8px;width:3px;background:var(--cor-titulo,#2b2b2b);border-radius:2px}
+  .screen-body .m4e-mark{position:relative;display:block;text-align:left}
+  .m4e-axis{position:absolute;left:-28px;top:3px;width:20px;height:20px}
+  .m4e-axis::before,.m4e-arrow-right{display:none}
+  .m4e-dot{width:14px;height:14px;box-shadow:0 0 0 3px #fff}
+  .m4e-arrow-down{position:absolute;left:0.5px;bottom:0;display:block;width:20px;height:14px;color:var(--cor-titulo,#2b2b2b)}
+  .m4e-date{display:block;padding:0;font-size:16px;text-align:left}
+  .m4e-label{display:block;padding:4px 0 0;font-size:15px;text-align:left;text-wrap:pretty}
+  .screen-body.m4-eurocentric-screen .m4e-question{margin-top:8px;font-size:19px!important;line-height:1.45!important}
+}

@@ -1,0 +1,13 @@
+/* Abertura do Módulo 4: numeral 4, faixas simultâneas e eixo com marcos, à direita do texto */
+.module-opening[data-module="4"] .opening-main{grid-template-columns:minmax(0,720px) minmax(0,1fr);gap:48px}
+.module-opening[data-module="4"] .reading,.module-opening[data-module="4"] .screen-body,.module-opening[data-module="4"] .composition-opening{width:100%;align-self:stretch}
+.m4-open-art{align-self:center;justify-self:end;width:100%;max-width:640px;margin-right:-24px;pointer-events:none}
+.m4-open-art svg{display:block;width:100%;height:auto;overflow:visible}
+.m4-open-bar{animation:m4-open-slide .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.15s + var(--i) * .11s)}
+@keyframes m4-open-slide{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.m4-open-bar{animation:none}}
+@media (max-width:900px){
+  .module-opening[data-module="4"] .opening-main{grid-template-columns:1fr}
+  .m4-open-art{justify-self:center;max-width:380px;margin-right:0}
+}
+@media (max-width:650px){.module-opening[data-module="4"] .m4-open-art{display:none!important}}

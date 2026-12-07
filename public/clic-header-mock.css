@@ -1,0 +1,29 @@
+/* Simulação local do cabeçalho do site do CLIC (ver clic-header-mock.js). */
+body.clic-mock{--clic-header:76px;padding-top:var(--clic-header)}
+.clic-mock-header{position:fixed;inset:0 0 auto 0;height:76px;z-index:300;background:#fff;box-shadow:0 1px 4px rgb(0 0 0 / .1)}
+.clic-mock-header>div{display:flex;align-items:center;justify-content:space-between;gap:24px;height:100%;max-width:1490px;margin:auto;padding:0 24px}
+.clic-mock-header img{width:88px;height:56px;object-fit:contain}
+.clic-mock-items{display:flex;align-items:center;gap:22px;font-size:15px;font-weight:600;text-transform:uppercase;color:var(--cor-titulo);white-space:nowrap}
+.clic-mock-enter{background:#c64f28;color:#fff;border-radius:999px;padding:3px 20px;margin-left:8px}
+.clic-mock-language{text-transform:none;font-weight:400;font-size:13px}
+@media(max-width:900px){.clic-mock-items{display:none}}
+
+/* Um só logo: o do cabeçalho. */
+body.clic-mock .module-rail .header-brands,body.clic-mock .opening-brands>a{display:none}
+body.clic-mock .opening-brands{justify-content:flex-end}
+body.clic-mock.intro-page>.site-header{display:none}
+body.clic-mock .module-sheet{top:var(--clic-header)}
+
+/* Altura disponível abaixo do cabeçalho. */
+@media(min-width:1100px){
+  body.clic-mock .module-rail{top:var(--clic-header);height:calc(100dvh - var(--clic-header));padding-top:40px}
+  body.clic-mock.module-view main{min-height:calc(100dvh - var(--clic-header))}
+  body.clic-mock.module-view .reading{min-height:calc(100dvh - var(--clic-header) - 154px)}
+}
+body.clic-mock.module-opening main{min-height:calc(100dvh - var(--clic-header))}
+body.clic-mock.intro-page main{padding-top:40px}
+body.clic-mock.intro-page[data-screen="E1"] main{min-height:calc(100dvh - var(--clic-header));padding-top:24px}
+body.clic-mock .composition-home{min-height:calc(100dvh - var(--clic-header) - 56px)}
+body.clic-mock.intro-page:not([data-screen="E1"]) .reading{min-height:calc(100dvh - var(--clic-header) - 170px)}
+body.clic-mock .composition-introduction,body.clic-mock .composition-overview{min-height:calc(100dvh - var(--clic-header) - 190px)}
+body.clic-mock.intro-page .page-nav .opening-path,body.clic-mock .mock-link{border:0;background:transparent;padding:0;min-height:44px;color:var(--cor-titulo);font:inherit;font-size:16px;font-weight:500;text-decoration:underline;text-underline-offset:4px;cursor:pointer}

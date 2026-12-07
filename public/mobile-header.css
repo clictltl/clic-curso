@@ -1,0 +1,30 @@
+/* Cabeçalho de celular dos módulos, conforme o Figma (página "Mobile · Módulo 1 · 06-12"):
+   linha 1 com TLTL, Columbia e menu; linha 2 "Módulo N · título"; barra de progresso.
+   O cabeçalho do CLIC não entra: quando o curso estiver no site do CLIC, o fixo será o dele. */
+@media(max-width:650px){
+  body.module-view{--m-tint:#e9eaf8}
+  body.module-view[data-module="2"]{--m-tint:#fee4e2}
+  body.module-view[data-module="3"]{--m-tint:#dceff6}
+  body.module-view[data-module="4"]{--m-tint:#f8eac6}
+  body.clic-mock.module-view{padding-top:0}
+  body.clic-mock.module-view .clic-mock-header{display:none}
+  .module-view>.site-header{display:flex;position:static;align-items:center;justify-content:space-between;min-height:64px;padding:10px 20px 4px;background:var(--m-tint);border:0;box-shadow:none}
+  .module-view .site-header .header-brands{display:flex;align-items:center;gap:12px}
+  .module-view .site-header .header-brands>a{display:none}
+  .module-view .site-header .header-partner{padding-left:0;border:0}
+  .module-view .site-header .header-brands .tltl-logo{width:112px}
+  .module-view .site-header .header-brands .columbia-logo{width:124px;height:auto;mix-blend-mode:multiply}
+  .module-view .site-header .header-navigation{margin-left:auto}
+  .module-view .site-header .header-navigation>a{display:none}
+  .module-view .site-header .course-path-trigger{width:44px;height:44px}
+  /* Linha 2 e progresso, no mesmo fundo do cabeçalho */
+  .module-view .reading{padding-top:0}
+  .module-view main{padding-top:0;overflow-x:clip}
+  .module-view .composition-position{background:var(--m-tint);margin:0 -24px 24px;padding:0 20px 0}
+  .module-view .composition-heading{padding:2px 0 10px}
+  .module-view .composition-module-name{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px}
+  .module-view .composition-module-name p{font-size:15px;margin:0;font-weight:500;color:var(--cor-titulo)}
+  .module-view .composition-module-name p::after{content:"·";margin-left:6px}
+  .module-view .composition-module-name h2{font-size:15px;line-height:1.4;font-weight:500;margin:0}
+  .module-view .composition-position>progress{display:block;width:calc(100% + 40px);margin:0 -20px;height:5px}
+}

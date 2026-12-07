@@ -1,0 +1,83 @@
+/* M4-03: faixas temporais clicáveis com traços verticais descendo até a linha da Europa ocidental. */
+.screen-body.m4-world-screen{gap:24px;align-items:stretch}
+.screen-body.m4-world-screen .m4w-heading{width:100%!important;max-width:900px}
+
+.m4w{display:flex;flex-direction:column;width:100%;max-width:900px;margin-top:12px}
+.m4w-chart{position:relative;width:100%}
+
+/* Quatro faixas paralelas acima do eixo europeu */
+.screen-body .m4w-lanes{position:relative;display:flex;flex-direction:column;gap:22px;list-style:none;margin:0;padding:0 0 24px;width:100%}
+.screen-body .m4w-lane-row{position:relative;height:42px;margin:0;padding:0;display:flex;align-items:center}
+
+.screen-body button.m4w-pill{position:relative;z-index:2;left:var(--start);width:var(--width);height:36px;min-height:36px;padding:0 16px;border:2px solid var(--cor-titulo,#2b2b2b);border-radius:999px;background:var(--fill);color:var(--cor-titulo,#2b2b2b);display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;cursor:pointer;transition:transform .22s ease,box-shadow .22s ease,opacity .22s ease}
+.screen-body button.m4w-pill:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgb(45 45 46 / .12)}
+.screen-body button.m4w-pill:focus-visible{outline:3px solid var(--cor-foco,#2a4687);outline-offset:3px}
+
+.m4w-pill-title{font-size:15px;font-weight:600;line-height:1.2;color:var(--cor-titulo,#2b2b2b)}
+.m4w-pill-period{font-size:12.5px;font-weight:400;line-height:1.2;color:var(--cor-texto-suave,#57575a)}
+
+/* Traços verticais ligando início e fim da faixa até o eixo da Europa ocidental */
+.m4w-stem{position:absolute;top:calc(100% + 2px);height:var(--drop);width:0;border-left:1.5px dashed rgb(43 43 43 / .28);pointer-events:none;z-index:0;transition:border-color .22s ease,border-left-width .22s ease,opacity .22s ease}
+.m4w-stem-start{left:18px}
+.m4w-stem-end{right:18px}
+
+.screen-body button.m4w-pill:hover .m4w-stem{border-left:2px solid var(--accent)}
+
+/* Estado selecionado: realça a faixa escolhida e seus traços até o eixo */
+.m4w.open button.m4w-pill[aria-pressed="false"]{opacity:.58}
+.m4w.open button.m4w-pill[aria-pressed="false"]:hover{opacity:.95}
+.m4w.open button.m4w-pill[aria-pressed="false"] .m4w-stem{opacity:.45}
+.screen-body button.m4w-pill[aria-pressed="true"]{z-index:4;opacity:1;transform:translateY(-2px);box-shadow:0 6px 14px rgb(45 45 46 / .16);border-width:2.5px}
+.screen-body button.m4w-pill[aria-pressed="true"] .m4w-stem{border-left:2.5px solid var(--accent);opacity:1}
+
+/* Eixo da Europa ocidental na base, reaproveitando os cinco marcos de M4-02 */
+.m4w-europe{position:relative;z-index:5;width:100%}
+.screen-body .m4w-eu-track{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));list-style:none;margin:0;padding:0;width:100%}
+.screen-body .m4w-eu-mark{display:grid;grid-template-rows:28px auto auto;justify-items:center;align-content:start;margin:0;padding:0;min-width:0}
+
+.m4w-eu-axis{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:28px;color:var(--cor-titulo,#2b2b2b)}
+.m4w-eu-axis::before{content:"";position:absolute;top:50%;left:-1px;right:-1px;height:3px;transform:translateY(-50%);background:currentColor}
+.m4w-eu-mark:first-child .m4w-eu-axis::before{left:6px;border-radius:2px 0 0 2px}
+.m4w-eu-mark:last-child .m4w-eu-axis::before{right:5px}
+
+.m4w-eu-dot{position:relative;z-index:1;width:15px;height:15px;border-radius:50%;background:var(--clic-amarelo,#e9bf49);border:2.5px solid var(--cor-titulo,#2b2b2b);box-shadow:0 0 0 4px #fff}
+.m4w-eu-arrow{position:absolute;right:0;top:50%;transform:translateY(-50%);width:14px;height:20px;display:block;color:var(--cor-titulo,#2b2b2b)}
+
+.m4w-eu-date{padding:8px 6px 0;font-size:15px;font-weight:700;line-height:1.25;color:var(--cor-titulo,#2b2b2b);text-align:center}
+.m4w-eu-label{padding:4px 8px 0;font-size:13px;font-weight:400;line-height:1.35;color:var(--cor-texto-suave,#57575a);text-align:center;text-wrap:balance}
+body.module-view .m4-world-screen .m4w-eu-caption{margin:12px 0 0;font-size:13px!important;font-weight:500;line-height:1.4!important;color:var(--cor-texto-suave,#57575a);text-align:right;max-width:none}
+
+/* Painel de leitura abaixo, sem box */
+.m4w-panel{min-height:136px;margin-top:22px;padding-top:20px;border-top:1px solid #e6dcc0}
+body.module-view .m4-world-screen .m4w-invitation{margin:6px 0 0;text-align:center;color:var(--cor-texto-suave,#57575a);font-size:17px!important;max-width:none}
+.m4w-copy{max-width:760px}
+.m4w-copy-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-bottom:8px}
+.m4w-copy-dot{width:14px;height:14px;border-radius:50%;border:2.5px solid var(--cor-titulo,#2b2b2b);flex:none}
+body.module-view .m4-world-screen .m4w-copy h2{margin:0;font-size:22px;font-weight:600;line-height:1.25;color:var(--cor-titulo,#2b2b2b)}
+.m4w-copy-period{font-size:14px;font-weight:500;color:var(--cor-texto-suave,#57575a)}
+body.module-view .m4-world-screen .m4w-copy p{margin:0;font-size:18px!important;line-height:1.6!important;color:var(--cor-texto,#3a3a3b)}
+
+@media(max-width:860px){
+  .m4w-pill-period{display:none}
+  .screen-body button.m4w-pill{padding:0 12px}
+  .m4w-pill-title{font-size:14px}
+}
+
+@media(max-width:700px){
+  .screen-body .m4w-lanes{gap:14px;padding-bottom:18px}
+  .screen-body .m4w-lane-row{height:auto}
+  .screen-body button.m4w-pill{left:0;width:100%;height:auto;min-height:46px;padding:10px 16px;justify-content:space-between;white-space:normal}
+  .m4w-pill-title{font-size:15px}
+  .m4w-pill-period{display:inline;font-size:12.5px}
+  .m4w-stem{display:none}
+  .m4w-eu-date{font-size:12px;padding-top:6px}
+  .m4w-eu-label{display:none}
+  body.module-view .m4-world-screen .m4w-eu-caption{text-align:center;margin-top:8px}
+  .m4w-panel{min-height:110px;margin-top:16px;padding-top:16px}
+  body.module-view .m4-world-screen .m4w-copy h2{font-size:20px}
+  body.module-view .m4-world-screen .m4w-copy p{font-size:17px!important}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .screen-body button.m4w-pill,.m4w-stem{transition:none}
+}

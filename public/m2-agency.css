@@ -1,0 +1,10 @@
+body.module-view .screen-body.m2-agency-screen{gap:0}
+body.module-view .m2-agency-screen>h1{margin:0 0 40px}
+body.module-view .screen-body.m2-agency-screen>p{width:100%!important;max-width:780px;margin:0;font-weight:400!important}
+body.module-view .screen-body.m2-agency-screen>.m2-agency-opening{font-size:clamp(23px,2.1vw,30px)!important;line-height:1.55!important}
+body.module-view .screen-body.m2-agency-screen>.m2-agency-ending{margin-top:44px;font-size:21px!important;line-height:1.65!important}
+.m2-agency-screen strong{font-weight:600;color:var(--cor-titulo,#2b2b2b)}
+@media(max-width:800px){
+  body.module-view .m2-agency-screen>h1{margin-bottom:28px}
+  body.module-view .screen-body.m2-agency-screen>.m2-agency-ending{margin-top:32px;font-size:18px!important}
+}

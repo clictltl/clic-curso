@@ -1,0 +1,110 @@
+/* M4-18: tela-passo do Passo 5, em cinco partes. Reaproveita o esqueleto de m4-passo1.css (título, índice à direita,
+   espaçamento --g e "Parte N de 5" no celular); aqui ficam os cartões, a faixa de aulas, a depuração, a rubrica e os anéis. */
+.m4p5 .m4p1-index-item.on .m4p1-dot{background:#e9bf49;border-color:#e9bf49}
+.m4p5-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.m4p5-part-1,.m4p5-part-2,.m4p5-part-3,.m4p5-part-4,.m4p5-part-5{max-width:860px}
+@media(min-width:801px){.m4p5 .m4p1-stage>.m4p1-part{align-self:start}}
+.m4p5 .m4p5-label{font-size:14px;line-height:1.3;color:var(--cor-texto,#3a3a3b);font-weight:400}
+.screen-body.m4-passo1-screen .m4p1 .m4p5-card-title{margin:0;font-size:22px;font-weight:600;line-height:1.25;color:var(--cor-titulo,#2b2b2b)}
+.screen-body.m4-passo1-screen .m4p1 .m4p5-part-1 p,.m4p5 ul{margin:0}
+.m4p5 ul{list-style:none;padding:0}
+.m4p5-dot{flex:none;width:28px;height:28px;border-radius:50%;background:var(--dot)}
+.m4p5-dim-head{display:flex;align-items:center;gap:12px}
+.m4p5-dark{display:inline-flex;align-items:center;box-sizing:border-box;height:28px;padding:0 14px;border-radius:999px;background:#2b2b2b;color:#fff!important;font-weight:600!important;white-space:nowrap}
+
+/* Parte 1: três cartões de mesma altura */
+.m4p5-dims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.m4p5-dim{display:flex;flex-direction:column;gap:12px;box-sizing:border-box;padding:18px;border-radius:16px;background:var(--bg)}
+.screen-body.m4-passo1-screen .m4p1 .m4p5-dim p{margin:0}
+
+/* Parte 2: faixa contínua com seis marcas sem número */
+.m4p5-panel{box-sizing:border-box;border-radius:16px;background:#f3f4f6;box-shadow:inset 0 0 0 1.5px #ddd}
+.m4p5-panel-track{padding:18px 20px 16px;display:flex;flex-direction:column;gap:14px}
+.m4p5-track{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));row-gap:0}
+.m4p5-day{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:10px}
+.m4p5-traces{display:flex;gap:4px}
+.m4p5-trace{display:block;width:12px;height:12px;border-radius:2px}
+.m4p5-band{position:absolute;left:calc(100% / 12 - 30px);right:calc(100% / 12 - 30px);top:26px;height:28px;border-radius:999px;background:#f0dfa8}
+.m4p5-tick{display:block;width:3px;height:16px;margin-top:-2px;border-radius:2px;background:#2b2b2b}
+.m4p5-day-name{margin-top:6px}
+.m4p5-legend{display:flex;flex-wrap:wrap;gap:6px 36px}
+.m4p5-key{display:inline-flex;align-items:center;gap:8px}
+.m4p5-swatch{width:12px;height:12px;border-radius:2px}
+
+/* Parte 3: dois cartões de depuração e a linha do autor */
+.m4p5-panel-debug{padding:10px;display:flex;flex-direction:column;gap:8px}
+.m4p5-debugs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.m4p5-debug{display:flex;flex-direction:column;gap:8px;box-sizing:border-box;padding:10px 14px 12px;border-radius:14px;background:var(--bg)}
+.m4p5-art{position:relative;width:100%;height:46px}
+.m4p5-blk{position:absolute;top:6px;width:29%;height:36px;box-sizing:border-box;border:1px solid #e5e7eb;border-radius:6px;background:#fff;overflow:hidden}
+.m4p5-blk::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--hc)}
+.m4p5-blk-line{position:absolute;left:8%;top:15px;width:70%;height:5px;border-radius:3px;background:#e5e7eb}
+.m4p5-blk-short{top:24px;width:50%}
+.m4p5-links{position:absolute;left:0;top:6px;width:100%;height:36px;overflow:visible}
+.m4p5-x{position:absolute;left:61%;top:-3px;font-size:16px;font-weight:700;line-height:1;color:#d75930}
+.m4p5-axis{position:absolute;left:0;right:0;top:78%;height:2px;background:#8a8a8a}
+.m4p5-strip{position:absolute;height:12px;border-radius:999px}
+.m4p5-cut{position:absolute;left:51%;top:18%;width:4px;height:62%;border-radius:3px;background:#4a4a4a}
+.m4p5-q{position:absolute;left:51.7%;top:-6%;transform:translateX(-50%);font-size:14px;font-weight:700;line-height:1;color:#d75930}
+.m4p5-ask{display:flex;flex-direction:column;gap:4px;padding:0 4px 2px}
+.m4p5-ask-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.m4p5-ask-label{color:#57575a}
+.m4p5-ask-tags{display:flex;flex-wrap:wrap;gap:8px}
+.m4p5-tag{display:inline-flex;align-items:center;box-sizing:border-box;padding:5px 14px;border:1.5px solid #e9bf49;border-radius:999px;background:#fdf3cf;color:#2b2b2b;font-size:14px;font-weight:600;line-height:1.3}
+
+/* Parte 4: três linhas da rubrica */
+.m4p5-rows{display:flex;flex-direction:column;gap:12px}
+.m4p5-row{display:grid;grid-template-columns:64px minmax(0,210px) minmax(0,1fr);gap:20px;align-items:center;box-sizing:border-box;padding:14px 20px;border-radius:14px;background:var(--bg)}
+.screen-body.m4-passo1-screen .m4p1 .m4p5-row p{margin:0}
+.m4p5-glyph{display:flex;align-items:center;height:20px}
+.m4p5-glyph-path i{display:block;box-sizing:border-box;border-radius:50%}
+.m4p5-from{flex:none;width:14px;height:14px;border:2.5px solid var(--c);background:#fff}
+.m4p5-to{flex:none;width:20px;height:20px;background:var(--c)}
+.m4p5-line{flex:1 1 auto;height:2.5px;border-radius:2px!important;background:var(--c)}
+.m4p5-glyph-blocks{gap:5px}
+.m4p5-glyph-blocks i{display:block;width:17px;height:24px;border-radius:3px;background:#2a4687}
+
+/* Parte 5: três anéis */
+.m4p5-panel-rings{position:relative;padding:14px 18px}
+.m4p5-rings-box{position:relative;width:100%;aspect-ratio:860/232}
+.m4p5-rings{position:absolute;inset:0;width:100%;height:100%}
+.m4p5-ring-label{position:absolute;transform:translateY(-50%);white-space:nowrap;font-weight:600!important;color:var(--cor-titulo,#2b2b2b)!important}
+.m4p5-dark-corner{position:absolute;right:16px;top:14px}
+
+
+@media(max-width:800px){
+  .screen-body.m4p5-screen .m4p1-heading{font-size:clamp(20px,5.6vw,26px)!important}
+  .m4p1-part.m4p5-part-1,.m4p1-part.m4p5-part-2,.m4p1-part.m4p5-part-3,.m4p1-part.m4p5-part-4,.m4p1-part.m4p5-part-5{gap:18px}
+  .m4p5-dims,.m4p5-debugs{grid-template-columns:1fr}
+  .m4p5-row{grid-template-columns:64px minmax(0,1fr)}
+  .m4p5-row p{grid-column:1 / -1}
+  .m4p5-panel-track{overflow-x:auto}
+  .m4p5-track{min-width:520px}
+  .m4p5-panel-rings{overflow-x:auto}
+  .m4p5-rings-box{min-width:480px}
+  .m4p5-ask{flex-direction:column;align-items:flex-start}
+}
+
+/* Altura livre: em 1400 px ou menos, espaços internos cedem antes do texto e o índice fica mais estreito */
+@media(min-width:801px){
+  .m4p5.m4p1{--idx:170px;--gapx:32px;--g:16px}
+  .screen-body.m4p5-screen .m4p1-head{margin-bottom:12px}
+  .m4p5-dim-head{gap:10px}
+  .m4p5-dim{padding:14px 16px}
+  .m4p5-row{padding:12px 18px}
+  .m4p5-rows{gap:12px}
+  .m4p5-panel-track{padding:16px 20px 14px;gap:12px}
+}
+@media(min-width:801px) and (max-width:1400px){
+  .m4p5.m4p1{--idx:136px;--gapx:18px;--g:8px;grid-template-columns:minmax(0,1fr) var(--idx);gap:var(--gapx)}
+  .m4p5 .m4p5-card-title{white-space:nowrap}
+  .m4p5 ul.m4p5-dims{margin-right:calc(-1 * (var(--idx) + var(--gapx)))}
+  .m4p5-dim{padding:10px 14px 12px}
+  .m4p5-rows{gap:10px}
+  .m4p5-row{grid-template-columns:56px minmax(0,1fr);row-gap:2px;column-gap:14px;padding:10px 16px 12px}
+  .m4p5-row p{grid-column:1 / -1}
+  .m4p5-panel-track{padding:12px 16px 10px;gap:8px}
+}
+@media(max-width:800px){
+  .screen-body.m4p5-screen .m4p1-heading{font-size:clamp(20px,5.6vw,26px)!important}
+}

@@ -22,5 +22,10 @@ for(const screen of [...data.screens,{path:'/sumario/',title:'Sumário'},{path:'
     await writeFile(path.join(legacyFolder,'index.html'),shell.replace(/<title>.*?<\/title>/,`<title>${title} | CLIC</title>`));
   }
 }
+for(const alias of data.aliases||[]){
+  const target=data.screens.find(screen=>screen.code===alias.target);
+  if(!target)throw Error('Destino de alias ausente: '+alias.target);
+  for(const aliasPath of alias.paths){const folder=path.join(root,'dist',aliasPath);await mkdir(folder,{recursive:true});await writeFile(path.join(folder,'index.html'),shell);}
+}
 await writeFile(path.join(root,'dist/404.html'),shell);
 console.log(`${data.screens.length} telas, Sumário e créditos exportados para dist/.`);

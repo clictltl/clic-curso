@@ -1,0 +1,16 @@
+/* M3-17: duas abas e um cartão horizontal por vez */
+.m3-inspire-screen .m3i-tabs{display:flex;gap:8px;margin:18px 0 0;border-bottom:2px solid #e3e3e3}
+.m3-inspire-screen .m3i-tab{position:relative;padding:12px 22px;border:0!important;border-radius:14px 14px 0 0!important;background:#f3f3f3!important;color:#555;font:inherit;font-size:17px;font-weight:500;cursor:pointer;margin-bottom:-2px;border-bottom:2px solid transparent!important;transition:background .2s,color .2s}
+.m3-inspire-screen .m3i-tab[aria-selected="true"]{background:#eef6f9!important;color:var(--cor-titulo,#2b2b2b);font-weight:600;border-bottom-color:#d75930!important}
+.m3-inspire-screen .m3i-tab:focus-visible{outline:3px solid #2a4687;outline-offset:2px}
+.m3-inspire-screen .m3i-panel{margin-top:0}
+.m3-inspire-screen .m3i-card{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:center;padding:28px 32px;border-radius:0 0 20px 20px;background:#eef6f9}
+.m3-inspire-screen .m3i-art{display:flex;align-items:center;justify-content:center}
+.m3-inspire-screen .m3i-art img{display:block;width:100%;height:330px;object-fit:contain}
+.m3-inspire-screen .m3i-copy h2{margin:0 0 10px;font-size:24px;font-weight:600;line-height:1.25;color:var(--cor-titulo,#2b2b2b)}
+.m3-inspire-screen .m3i-copy p{margin:0 0 10px;font-size:18px;line-height:1.6}
+.m3-inspire-screen .m3i-copy .note-info{font-size:15px;color:#666}
+@media(max-width:800px){.m3-inspire-screen .m3i-card{grid-template-columns:1fr;gap:16px;padding:20px}.m3-inspire-screen .m3i-art img{height:200px}.m3-inspire-screen .m3i-tab{padding:10px 12px;font-size:15px}}
+.m3-inspire-screen .m3i-art img{width:100%!important;height:auto!important;max-height:250px}
+/* Altura fixa: o cartão não muda de tamanho ao alternar as abas */
+@media(min-width:801px){.m3-inspire-screen .m3i-panel{height:310px}.m3-inspire-screen .m3i-card{height:100%;box-sizing:border-box}}

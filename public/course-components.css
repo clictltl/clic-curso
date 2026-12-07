@@ -1,8 +1,4 @@
 /* Componentes conferidos com o Sumário e as referências visuais da autora. */
-.layout.bridge-layout{max-width:900px;min-height:calc(100dvh - 290px)}
-.bridge-layout .reading{min-height:inherit;width:100%}
-.bridge-layout .screen-body{flex:1;justify-content:center;padding:48px 0 64px}
-.bridge-layout .screen-body>p{font-size:clamp(28px,2.7vw,36px)!important;line-height:1.5!important;font-weight:500!important;text-align:center}
 .axis-cards{display:flex;flex-direction:column;gap:16px;width:100%}
 .axis-card{width:100%;padding:24px;border:1.5px solid var(--cor-borda-forte);border-radius:16px;background:var(--cor-superficie);box-shadow:var(--sombra-cartao)}
 .axis-card>summary{display:flex;flex-direction:column;gap:12px;list-style:none;cursor:pointer}
@@ -103,9 +99,6 @@ dialog.papert-modal{width:880px;max-width:calc(100vw - 40px);padding:32px;border
 .screen-body .coloring-caption{font-size:17px;line-height:1.5;min-height:51px;color:var(--cor-titulo)}
 .position progress{margin-top:0}
 @media(max-width:800px){
-  .layout.bridge-layout{min-height:calc(100dvh - 260px)}
-  .bridge-layout .screen-body{padding:32px 0 48px}
-  .bridge-layout .screen-body>p{font-size:27px!important;line-height:1.5!important}
   .axis-card{padding:20px}
   .axis-heading{font-size:22px;align-items:flex-start}
   .axis-heading img{margin-top:2px}
@@ -231,3 +224,60 @@ body:has(#course-path[open]){overflow:hidden}
 @media(max-width:360px){.header-brands .tltl-logo{width:60px}.header-brands .tc-logo{width:52px}}
 /* Passar o mouse: terracota com linha pontilhada. Abrir modal: fundo laranja, sem linha. */
 .screen-body .modal-link,.screen-body a[href^="#"]{color:var(--cor-titulo,#2b2b2b)!important;background:#f5c3ad;text-decoration:none!important;border-radius:4px;padding:0 .2em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+.comprehension-card,.axis-card,.screen-body details,.course-path-module{cursor:pointer}
+
+/* Balões com leitura neutra e sem sublinhados nos destaques. */
+.tooltip{background:#fff;color:var(--cor-texto);font-weight:400;text-decoration:none}
+.tooltip *{color:inherit!important;font-weight:400!important;text-decoration:none!important}
+.screen-body a,.screen-body .term,.screen-body .modal-link{text-decoration:none!important}
+
+#modal.caramelo-modal{width:1040px;max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);padding:24px 32px}
+#modal.caramelo-modal .modal-top{margin-bottom:16px;align-items:center}
+#modal.caramelo-modal .modal-top h2{font-size:20px}
+.caramelo-tutorial{display:flex;flex-direction:column;gap:20px}
+.caramelo-tutorial h3{font-size:30px;line-height:1.35;outline:none}
+.caramelo-description{font-size:19px;line-height:1.55}
+.caramelo-media{display:flex;flex-direction:column;gap:12px}
+#modal.caramelo-modal #modal-content figure{max-width:none;float:none;margin:0}
+#modal.caramelo-modal #modal-content figure img{display:block;width:100%;height:min(42dvh,380px);max-height:none;object-fit:contain}
+.caramelo-introduction{display:flex;align-items:center;justify-content:center;gap:48px;padding:24px 40px;border-radius:16px;background:var(--cor-superficie)}
+.caramelo-introduction>img{width:170px;height:264px;object-fit:contain;flex:none}
+.caramelo-introduction>div{max-width:490px;display:flex;flex-direction:column;gap:12px;font-size:20px;line-height:1.55}
+.caramelo-intro-heading{font-size:28px;font-weight:500;line-height:1.4}
+.caramelo-controls{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.caramelo-controls button,.caramelo-experiment,.caramelo-playback{border:1px solid var(--cor-borda-forte);border-radius:999px;padding:10px 20px;min-height:44px;font:inherit;font-size:17px;line-height:1.4;text-decoration:none}
+.caramelo-previous,.caramelo-playback{background:#fff;color:var(--cor-titulo)}
+.caramelo-next,.caramelo-experiment{background:var(--clic-grafite);color:#fff}
+.caramelo-playback{align-self:flex-start}
+.caramelo-count{font-size:15px;color:var(--cor-texto-suave);white-space:nowrap}
+.caramelo-controls [hidden]{display:none}
+@media(max-width:600px){#modal.caramelo-modal{padding:20px}.caramelo-introduction{flex-direction:column;gap:16px;padding:20px}.caramelo-introduction>img{width:100px;height:150px}.caramelo-intro-heading{font-size:23px}.caramelo-tutorial h3{font-size:25px}.caramelo-controls{flex-wrap:wrap}.caramelo-controls button,.caramelo-experiment{font-size:15px;padding:10px 14px}}
+
+/* Controles secundários discretos no modal do Caramelo. */
+#modal.caramelo-modal #close-modal{display:grid;place-items:center;width:40px;height:40px;min-height:40px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--cor-titulo);font-size:30px;font-weight:400;line-height:1}
+#modal.caramelo-modal #close-modal:hover{background:var(--cor-superficie)}
+#modal.caramelo-modal .caramelo-playback{align-self:center;padding:4px 8px;min-height:32px;border:0;border-radius:4px;background:transparent;color:var(--cor-texto-suave);font-size:14px}
+#modal.caramelo-modal .caramelo-playback:hover{background:var(--cor-superficie)}
+.screen-body .caramelo-activity{align-self:flex-start}
+.caramelo-steps{list-style:none;margin:0;padding:24px 28px;display:flex;flex-direction:column;gap:20px;border-radius:16px;background:var(--cor-superficie)}
+.caramelo-steps li{display:flex;gap:16px;align-items:flex-start}
+.caramelo-steps img{width:24px;height:24px;object-fit:contain;flex:none;margin-top:3px}
+.caramelo-steps strong{font-size:19px;font-weight:600;color:var(--cor-titulo)}
+.caramelo-steps p{font-size:18px;line-height:1.6;margin:4px 0 0}
+
+
+/* Fórum do Módulo 3: passos numerados e campos proporcionais à resposta esperada */
+.forum-steps{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:8px;font-size:17px;line-height:1.6;width:100%}
+.forum-steps strong{font-weight:600}
+[data-name="Cartão de fórum com três campos"] [data-name="Campo 1"] textarea{width:min(100%,220px)!important;min-height:0!important;height:48px!important;resize:none;overflow:hidden;padding:10px 14px}
+[data-name="Cartão de fórum com três campos"] [data-name="Campo 2"] textarea{width:min(100%,420px)!important;min-height:0!important;height:48px!important;resize:none;overflow:hidden;padding:10px 14px}
+[data-name="Cartão de fórum com três campos"] [data-name="Campo 3"] textarea{width:100%!important;min-height:200px!important;height:200px}
+/* Ano escolar e habilidades lado a lado; o artefato ocupa a largura toda */
+@media(min-width:700px){
+  [data-name="Cartão de fórum com três campos"]{display:grid!important;grid-template-columns:220px minmax(0,420px) 1fr;column-gap:24px;align-items:start}
+  [data-name="Cartão de fórum com três campos"]>*{grid-column:1/-1}
+  [data-name="Cartão de fórum com três campos"]>[data-name="Campo 1"]{grid-column:1}
+  [data-name="Cartão de fórum com três campos"]>[data-name="Campo 2"]{grid-column:2}
+  [data-name="Cartão de fórum com três campos"] [data-name="Campo 2"] textarea{width:100%!important}
+}

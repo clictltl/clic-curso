@@ -1,0 +1,9 @@
+/* M2-10: cartões com aparência de post-it (inclinação leve, papel com gradiente, sombra curvada, fita translúcida) */
+body[data-screen="M2-10"] .screen-body [data-name="Cartões"]{margin-block:22px 18px;gap:28px}
+body[data-screen="M2-10"] .screen-body [data-name="Cartões"]>[data-name="Cartão fixo"]{position:relative;isolation:isolate;border:0!important;border-radius:2px 2px 3px 18px / 2px 2px 3px 6px!important;background:linear-gradient(172deg,#fff4b8 0%,#ffeea0 55%,#fbe58a 100%)!important;transform:rotate(-1deg);box-shadow:0 1px 1px #2d2d2e1a,0 16px 12px -12px #2d2d2e66,0 6px 10px -6px #2d2d2e33;transition:transform .2s ease}
+body[data-screen="M2-10"] .screen-body [data-name="Cartões"]>[data-name="Cartão fixo"]:nth-child(2){background:linear-gradient(174deg,#f1ebfa 0%,#e7dff3 60%,#ddd2ee 100%)!important;transform:rotate(.9deg) translateY(6px)}
+/* fita adesiva translúcida com pontas serrilhadas */
+body[data-screen="M2-10"] .screen-body [data-name="Cartões"]>[data-name="Cartão fixo"]::before{content:"";position:absolute;z-index:2;top:-13px;left:calc(50% - 44px);width:88px;height:26px;background:linear-gradient(180deg,#ffffffb8,#f3efe0a6);box-shadow:0 1px 2px #2d2d2e1f;transform:rotate(-4deg);clip-path:polygon(0 0,3% 12%,0 25%,3% 38%,0 50%,3% 62%,0 75%,3% 88%,0 100%,100% 100%,97% 88%,100% 75%,97% 62%,100% 50%,97% 38%,100% 25%,97% 12%,100% 0);pointer-events:none}
+body[data-screen="M2-10"] .screen-body [data-name="Cartões"]>[data-name="Cartão fixo"]:nth-child(2)::before{transform:rotate(3deg);left:calc(50% - 30px)}
+@media (prefers-reduced-motion:reduce){body[data-screen="M2-10"] .screen-body [data-name="Cartões"]>[data-name="Cartão fixo"]{transition:none}}
+@media (max-width:700px){body[data-screen="M2-10"] .screen-body [data-name="Cartões"]{gap:34px}}

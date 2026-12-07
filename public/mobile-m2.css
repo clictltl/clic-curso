@@ -1,0 +1,14 @@
+.caramelo-mobile-note{display:none}
+@media(max-width:650px){
+  /* Módulo 2: sem o "x de x" dos carrosséis */
+  body[data-module="2"] .carousel-controls>span:not(.sr-only){display:none!important}
+  body[data-module="2"] .carousel-controls{justify-content:space-between}
+  /* Colher de chá deitada */
+  body.module-view .m2-12>img.m2-spoon{width:190px!important;max-width:190px!important;height:auto!important;rotate:60deg;margin:-30px auto -40px!important;align-self:center!important}
+  /* Foto de Piaget (e demais retratos) inteira, sem corte */
+  .papert-modal #modal-content .papert-portrait img{height:auto!important;aspect-ratio:auto!important;object-fit:contain!important}
+  dialog.caramelo-modal{max-height:96dvh!important;overflow:auto!important}
+  .caramelo-modal .caramelo-mobile-note{margin-bottom:4px}
+  /* Aviso no modal do Caramelo */
+  .caramelo-modal .caramelo-mobile-note{display:block;margin:14px 0 0;padding:10px 14px;border-radius:12px;background:#e9eaf8;font-size:15px;line-height:1.5}
+}

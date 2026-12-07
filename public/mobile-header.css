@@ -12,8 +12,8 @@
   .module-view .site-header .header-brands{display:flex;align-items:center;gap:12px}
   .module-view .site-header .header-brands>a{display:none}
   .module-view .site-header .header-partner{padding-left:0;border:0}
-  .module-view .site-header .header-brands .tltl-logo{width:112px}
-  .module-view .site-header .header-brands .columbia-logo{width:124px;height:auto;mix-blend-mode:multiply}
+  .module-view .site-header .header-brands .tltl-logo{width:108px}
+  .module-view .site-header .header-brands .tc-logo{width:140px;height:auto}
   .module-view .site-header .header-navigation{margin-left:auto}
   .module-view .site-header .header-navigation>a{display:none}
   .module-view .site-header .course-path-trigger{width:44px;height:44px}

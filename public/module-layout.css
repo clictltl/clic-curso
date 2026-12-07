@@ -10,9 +10,9 @@
   .module-view[data-module="4"]{--module-tint:#f8eac6;--module-surface:#fcf5e3;--module-border:#eed597}
   .module-view>.site-header{display:none}
   .module-view .module-rail{display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;z-index:20;width:var(--rail-width);height:100dvh;overflow-y:auto;padding:28px 24px 28px;background:var(--module-tint);gap:0}
-  .module-rail .header-brands{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 16px 28px}
+  .module-rail .header-brands{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 16px 12px}
   .module-rail .header-brands>a{flex-basis:100%}
-  .module-rail .header-brands .logo{width:96px;height:auto}
+  .module-rail .header-brands .logo{width:68px;height:auto}
   .module-rail .header-partner{padding:0;border:0}
   .module-rail .header-institution{display:block;object-fit:contain;height:auto;max-height:32px}
   .module-rail .tltl-logo{width:104px}

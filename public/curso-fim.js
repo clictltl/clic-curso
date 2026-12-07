@@ -208,7 +208,7 @@ function launchConfetti(body){
   };
   rafId=requestAnimationFrame(frame);
 }
-const route=(a,label)=>el('a',{class:'cfim-pill',href:a.href,'data-route':''},label);
+const route=(a,label)=>a.route?el('a',{class:'cfim-pill',href:a.href,'data-route':''},label):el('a',{class:'cfim-pill',href:a.href,target:'_blank',rel:'noopener noreferrer'},label);
 const column=(title,dot,tint,...kids)=>el('section',{class:'cfim-card',style:`--bg:${tint}`},
   el('h2',{class:'cfim-card-head'},bolota(dot,'m4p1-bolota cfim-card-dot'),title),...kids);
 
@@ -225,7 +225,7 @@ function composeFim(body,data){
   const cards=el('div',{class:'cfim-cards'},
     column('O que vimos',1,TINT[0],el('ul',{class:'cfim-list'},...seen.map(s=>el('li',{},s)))),
     column('O que fica',2,TINT[1],el('ul',{class:'cfim-list'},...stays.map(s=>el('li',{},s)))),
-    column(LIVING[0],4,TINT[2],el('p',{},LIVING[1]),el('div',{class:'cfim-actions'},route(living[0],'Ir ao fórum do Módulo 4'),route(living[1],'Ver os materiais'))));
+    column(LIVING[0],4,TINT[2],el('p',{},LIVING[1]),el('div',{class:'cfim-actions'},route(living[0],'Ir ao fórum do Módulo 4'),route(living[1],'Acessar os materiais no CLIC'))));
   body.classList.add('cfim-screen');
   body.replaceChildren(el('div',{class:'cfim-top'},badge,heading,lead),thread,cards);
   clearCursoFimConfetti();

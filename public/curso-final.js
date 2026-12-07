@@ -23,7 +23,7 @@ export const F2_LEAD='O CLIC é uma iniciativa do Transformative Learning Techno
 export const LIVING=['Uma sequência viva','O planejamento é um artefato aberto, que se reconstrói a cada nova turma.'];
 export const ACTIONS=[
   {title:'Fórum do Módulo 4',text:'Compartilhe suas ideias com os colegas de curso no fórum deste módulo.',href:'/modulo-4/forum/',route:true,label:'Ir ao fórum'},
-  {title:'Materiais para baixar',text:'Consulte os materiais da sequência, especialmente o Material do Professor e os Slides de Apoio.',href:'/modulo-4/materiais-para-baixar/',route:true,label:'Ver os materiais'},
+  {title:'Materiais da sequência',text:'Consulte os materiais da sequência no CLIC, especialmente o Material do Professor e os Slides de Apoio.',href:'https://clic.tltlab.org/unidades/linha-do-tempo-na-idade-media/',route:false,label:'Acessar os materiais no CLIC'},
   {title:'Novelo',text:'Abra a plataforma do Novelo e explore livremente a interface.',href:'https://clic.tltlab.org/app/novelo/editor',route:false,label:'Abrir o Novelo'}
 ];
 // M3-17.

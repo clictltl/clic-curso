@@ -410,6 +410,8 @@ pathDialog.addEventListener('click',event=>{
   if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)pathDialog.close();
 });
 function renderCredits(){
+  document.body.classList.add('intro-page');
+  const last=backFromSummary||current||byCode(readStore('ultima',null))||DATA.screens.at(-1);
   const wrap=E('div',{class:'summary-page'},E('h1',{},'Créditos das imagens'));
   const photos=[['Smartphone','Rahul Chakraborty','https://unsplash.com/photos/smartphone-and-laptop-workspace-xsGxhtAsfSA','Unsplash'],['Ábaco','Crissy Jarvis','https://unsplash.com/photos/multicolored-abacus-cHhbULJbPwM','Unsplash'],['Relógio de sol','Chris Kofoed','https://unsplash.com/photos/a-sundial-sitting-on-top-of-a-cement-block-CxJVLP2PsVk','Unsplash'],['Metrônomo','Henk Albert de Klerk','https://commons.wikimedia.org/wiki/File:Taktell_Piccolo_Metronoom.jpg','CC BY-SA 4.0'],['Seymour Papert','Matematicamente.it','https://commons.wikimedia.org/wiki/File:Seymour_Papert.jpg','CC BY-SA 3.0']];
   photos.push(['Paulo Freire','Slobodan Dimitro','https://commons.wikimedia.org/wiki/File:Paulo_Freire_1977.jpg','CC BY-SA 3.0']);
@@ -417,6 +419,7 @@ function renderCredits(){
   for(const[title,author,url,license]of photos)wrap.append(E('section',{class:'summary-module'},E('h2',{},title),E('p',{},'Foto de '+author+'. ',E('a',{href:url,target:'_blank',rel:'noopener noreferrer'},license))));
   wrap.append(E('p',{},'As fotos foram redimensionadas e convertidas para WebP. A captura do Novelo foi fornecida pela autora do curso.'));
   wrap.append(E('p',{},E('a',{href:'https://creativecommons.org/licenses/by-sa/4.0/',target:'_blank',rel:'noopener noreferrer'},'Licença CC BY-SA 4.0'),' · ',E('a',{href:'https://creativecommons.org/licenses/by-sa/3.0/',target:'_blank',rel:'noopener noreferrer'},'Licença CC BY-SA 3.0')));
+  wrap.append(E('nav',{class:'summary-return','aria-label':'Voltar ao curso'},routeLink(last,'Voltar ao curso')));
   main.replaceChildren(wrap);
 }
 function render(focus=true){
@@ -456,12 +459,13 @@ function render(focus=true){
   if(idx<DATA.screens.length-1){const next=DATA.screens[idx+1];nav.append(routeLink(next,opening?'Vamos lá':screen.code==='E1'?'Começar':next.code==='F-01'||(next.module===0&&screen.module>0)?'Concluir curso':next.module!==screen.module&&next.module>0?`Ir para o Módulo ${next.module}`:'Continuar'));}
   else if(screen.code==='F-02')nav.append(E('a',{href:'https://clic.tltlab.org/',target:'_blank',rel:'noopener noreferrer',class:'pill'},'Conhecer o CLIC'));
   else nav.append(E('button',{type:'button',class:'pill','data-open-path':'','aria-haspopup':'dialog','aria-controls':'course-path','aria-expanded':'false'},'Ver percurso'));
-  // Sem o menu de cima, o percurso e os créditos descem para a própria tela.
+  // Sem o menu de cima, o percurso desce para a própria tela e os créditos ficam no fim do curso (F-02).
   const pathButton=()=>E('button',{type:'button',class:'plain opening-path','data-open-path':'','aria-haspopup':'dialog','aria-controls':'course-path','aria-expanded':'false'},'Ver percurso completo');
-  if(clicHeaderMock&&screen.module===0){
+  if(screen.module===0){
     if(screen.code==='E1'){
       const link=pathButton();link.classList.add('mock-link');body.querySelector('.hero-copy')?.append(link);
-      body.querySelector('.hero-institutions>p')?.append(E('br'),E('a',{href:'/creditos/','data-route':''},'Créditos'));
+    }else if(screen.code==='F-02'){
+      nav.lastElementChild.before(E('a',{href:'/creditos/','data-route':'',class:'plain opening-path'},'Créditos'));
     }else if(idx<DATA.screens.length-1)nav.lastElementChild.before(pathButton());
   }
   if(opening)nav.lastElementChild.before(E('button',{type:'button',class:'plain opening-path','data-open-path':'','aria-haspopup':'dialog','aria-controls':'course-path','aria-expanded':'false'},'Ver percurso completo'));
@@ -479,7 +483,7 @@ function navigate(path,origin){
 document.addEventListener('click',e=>{
   const trigger=e.target.closest('[data-open-path]');if(trigger){openPath(trigger);return;}
   const a=e.target.closest('a[data-route]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
-  e.preventDefault();if(pathDialog.open){pathReturnFocus=false;pathDialog.close();}if(a.getAttribute('href')==='/sumario/')backFromSummary=current;navigate(a.getAttribute('href'),a);
+  e.preventDefault();if(pathDialog.open){pathReturnFocus=false;pathDialog.close();}if(a.getAttribute('href')==='/sumario/'||a.getAttribute('href')==='/creditos/')backFromSummary=current;navigate(a.getAttribute('href'),a);
 });
 addEventListener('popstate',()=>render());
 document.addEventListener('keydown',e=>{

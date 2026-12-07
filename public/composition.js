@@ -21,6 +21,7 @@ import {composeM4Passo4} from './m4-passo4.js';
 import {composeM4Passo5} from './m4-passo5.js';
 import {composeCursoFim} from './curso-fim.js';
 import {composeM4Viva,composeM4SuaVez,composeM4Bastidores,composeM4Levamos} from './m4-fecho.js';
+import {heroGraphArt} from './hero-graph.js';
 const ASSETS='/assets/composicao/';
 const AXIS_NAMES=['pensamento','mundo','cultura'];
 // As mesmas cores do menu lateral de cada módulo (module-layout.css).
@@ -48,7 +49,7 @@ function plain(node){
 function institutions(){
   return element('div',{class:'composition-institutions'},
     element('img',{src:'/assets/logos/tltl.png',alt:'Transformative Learning Technologies Lab',width:300,height:79,class:'composition-tltl'}),
-    image('columbia-oficial.webp','Columbia University in the City of New York',648,360,'composition-columbia'));
+    element('img',{src:'/assets/logos/tc-columbia.svg',alt:'Teachers College, Columbia University',width:270,height:43,class:'composition-tc'}));
 }
 
 export function moduleContext(screen,title,position,total){
@@ -61,6 +62,7 @@ export function moduleContext(screen,title,position,total){
 function home(data,resume){
   const next=data.screens.find(screen=>screen.code==='E2');
   const copy=element('div',{class:'hero-copy'},
+    element('img',{src:'/assets/logo-clic.svg',alt:'CLIC',width:76,height:46,class:'hero-clic-logo'}),
     element('h1',{},'Como integrar Computação ',element('br'),'ao Currículo'),
     element('h2',{},'Olá! Que bom ter você aqui.'),
     element('p',{},'Nosso objetivo é ajudar você a desmistificar a computação e a enxergá-la como uma aliada concreta da sua prática docente, oferecendo a você um caminho para planejar, adaptar e vivenciar sequências didáticas interdisciplinares alinhadas à BNCC Computação, no ritmo e no contexto da sua sala de aula.'),
@@ -72,10 +74,9 @@ function home(data,resume){
       element('a',{href:'https://tltlab.org/',target:'_blank',rel:'noopener noreferrer'},'Transformative Learning Technologies Lab'),element('br'),'Teachers College, Columbia University'),
     element('div',{class:'hero-institution-marks'},
       element('img',{src:'/assets/logos/tltl.png',alt:'Transformative Learning Technologies Lab',width:300,height:79,class:'hero-mark-tltl'}),
-      element('img',{src:'/assets/logos/tc-columbia.png',alt:'Teachers College, Columbia University',width:708,height:282,class:'hero-mark-tc'}),
-      image('columbia-oficial.webp','Columbia University in the City of New York',648,360,'hero-mark-columbia')));
+      element('img',{src:'/assets/logos/tc-columbia.svg',alt:'Teachers College, Columbia University',width:270,height:43,class:'hero-mark-tc'})));
   return element('div',{class:'composition-home'},
-    element('div',{class:'hero-main'},copy,image('abertura.png','Desenho em uma malha, blocos de contagem, lápis e cartões conectados.',600,500,'hero-art')),credits);
+    element('div',{class:'hero-main'},copy,heroGraphArt()),credits);
 }
 
 function introduction(){
@@ -140,11 +141,11 @@ function opening(screen){
       element('div',{class:'opening-copy'},
         element('h1',{},element('span',{class:'opening-eyebrow'},heading.slice(0,split)),element('span',{class:'sr-only'},': '),element('span',{class:'opening-title'},heading.slice(split+2))),
         ...paragraphs.map(node=>element('p',{},plain(node)))),
-      // Os módulos sem desenho próprio seguem com a ilustração provisória.
-      screen.code==='M2-00'?image('abertura-m2.svg','Uma figura sendo construída peça por peça.',680,580,'opening-art'):
+      // Aberturas dos módulos: numeral grande ao fundo acompanhando a composição de cada módulo.
+      screen.code==='M2-00'?element('div',{class:'opening-art-wrap opening-art-m2'},element('span',{class:'opening-numeral','aria-hidden':'true'},'2'),image('abertura-m2.svg','Uma figura sendo construída peça por peça.',680,580,'opening-art')):
         screen.code==='M3-00'?null:
         screen.code==='M4-00'?m4OpeningArt():
-        image('abertura.png','Desenho em uma malha, blocos de contagem, lápis e cartões conectados.',600,500,'opening-art'),
+        element('div',{class:'opening-art-wrap opening-art-m1'},element('span',{class:'opening-numeral','aria-hidden':'true'},'1'),image('abertura.png','Desenho em uma malha, blocos de contagem, lápis e cartões conectados.',600,500,'opening-art')),
       // Fileira de bolotas do celular (escondida no desktop): tamanhos e giros irregulares.
       element('div',{class:'opening-dots','aria-hidden':'true'},...['laranja','amarela','azul','lilas'].map(cor=>element('img',{src:`${ASSETS}bolota-${cor}.svg`,alt:'',width:40,height:36})))));
   // No Módulo 3 o desenho é o fundo da tela, fora da grade do texto.

@@ -1,13 +1,13 @@
 /* Composições selecionadas na revisão de 05/12/2026. */
 .composition-institutions{display:flex;align-items:center;gap:24px;flex:none}
-.composition-tltl{display:block;width:110px;height:auto}
-.composition-columbia{display:block;width:220px;height:48px;object-fit:cover}
+.composition-tltl{display:block;width:148px;height:auto}
+.composition-tc{display:block;width:186px;height:auto}
 .composition-heading{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:22px}
 .composition-module-name{min-width:0}
 .composition-module-name>p{font-size:15px;margin:0 0 4px}
 .composition-module-name>h2{font-size:20px;line-height:1.3;font-weight:500}
 .composition-position progress{height:3px;margin:0}
-.header-brands .columbia-logo{width:160px;height:35px;object-fit:cover}
+.header-brands .tc-logo{width:172px;height:auto}
 .intro-header-link{display:none;color:var(--cor-titulo);font-size:15px;text-decoration:none}
 .header-navigation{display:flex;align-items:center;gap:24px}
 .module-rail-course{margin:0 16px 20px}
@@ -15,20 +15,19 @@
 .module-rail-course p{margin-top:56px;font-size:15px;color:var(--cor-texto-suave)}
 dialog.course-path-dialog{inset:0 auto 0 0}
 
-.intro-page>.site-header .header-partner{display:none}
-.intro-page .intro-header-link{display:inline}
-.intro-page>.site-header{position:static;width:100%;max-width:1440px;margin:auto;border:0;padding:32px 64px}
-.intro-page>.site-header .logo{width:140px;height:84px}
-.intro-page main{padding:24px 64px 130px}
+body.intro-page>.site-header{display:none}
+.intro-page main{padding:40px 64px 130px}
 .intro-page .layout.no-aside{max-width:1312px}
-.intro-page .reading{min-height:calc(100dvh - 300px)}
+.intro-page .reading{min-height:calc(100dvh - 170px)}
 .intro-page .page-nav{max-width:1312px;width:calc(100% - 128px)}
+.intro-page .page-nav .opening-path,.mock-link{border:0;background:transparent;padding:0;min-height:44px;color:var(--cor-titulo);font:inherit;font-size:16px;font-weight:500;text-decoration:underline;text-underline-offset:4px;cursor:pointer;display:inline-flex;align-items:center}
 body.intro-page:has(.page-nav){padding-bottom:0}
 .intro-page .page-nav::before{width:100%;left:0;transform:none}
 .intro-page[data-screen="E1"]{padding-bottom:0}
-.intro-page[data-screen="E1"] main{padding-top:0;padding-bottom:32px;min-height:calc(100dvh - 148px)}
+.intro-page[data-screen="E1"] main{padding-top:32px;padding-bottom:32px;min-height:100dvh}
 .intro-page[data-screen="E1"] .reading{min-height:0}
-.composition-home{display:flex;flex-direction:column;gap:24px;min-height:calc(100dvh - 180px)}
+.composition-home{display:flex;flex-direction:column;gap:24px;min-height:calc(100dvh - 64px)}
+.hero-clic-logo{display:block;width:76px;height:auto;margin-bottom:-4px}
 .hero-main{display:grid;grid-template-columns:minmax(0,1.07fr) minmax(0,1fr);gap:64px;align-items:center;flex:1}
 .hero-copy{display:flex;flex-direction:column;gap:24px;align-items:flex-start}
 .hero-copy h1,.introduction-lead h1,.composition-overview>h1{font-size:56px;line-height:1.15}
@@ -43,9 +42,8 @@ body.intro-page:has(.page-nav){padding-bottom:0}
 .hero-institutions a{color:inherit;text-decoration:none}
 .hero-institution-marks{display:flex;align-items:center;gap:32px;flex:none}
 .hero-institution-marks img{display:block;height:auto}
-.hero-mark-tltl{width:168px}
-.hero-mark-tc{width:130px}
-.hero-mark-columbia{width:184px;height:40px!important;object-fit:cover}
+.hero-mark-tltl{width:192px}
+.hero-mark-tc{width:222px;height:auto}
 .composition-introduction{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.077fr);gap:clamp(48px,7vw,104px);width:min(1184px,100%);align-items:center;min-height:calc(100dvh - 310px)}
 .introduction-lead{display:flex;flex-direction:column;gap:32px}
 .introduction-lead h2{font-size:30px;line-height:1.2}
@@ -123,7 +121,7 @@ body.intro-page:has(.page-nav){padding-bottom:0}
 @media(min-width:1100px){
   .module-view{--rail-width:332px;--reading-gutter:clamp(40px,4.4445vw,64px)}
   .module-view .module-rail{padding-inline:32px}
-  .module-view .module-rail .header-brands{margin-bottom:24px}
+  .module-view .module-rail .header-brands{margin-bottom:12px}
   .module-view main,body.module-view:has(.page-nav) main{padding-top:24px}
   body.module-view .layout.no-aside{max-width:1012px}
   body.module-view .reflection-followup-layout .screen-body{justify-content:flex-start;padding:0}
@@ -166,7 +164,8 @@ body.intro-page:has(.page-nav){padding-bottom:0}
   .closing-art{max-width:360px;justify-self:center}
   .hero-main{gap:32px}
   .hero-copy h1,.introduction-lead h1,.composition-overview>h1{font-size:42px}
-  .hero-institution-marks img{width:150px}
+  .hero-institution-marks .hero-mark-tltl{width:164px}
+  .hero-institution-marks .hero-mark-tc{width:194px}
   .hero-institution-marks{gap:20px}
   .hero-institutions p{font-size:15px}
   .composition-introduction{gap:40px}
@@ -187,7 +186,8 @@ body.intro-page:has(.page-nav){padding-bottom:0}
   .hero-copy p,.introduction-copy p{font-size:18px}
   .hero-institutions{flex-direction:column;align-items:flex-start;gap:24px}
   .hero-institution-marks{width:100%;justify-content:space-between;flex-wrap:wrap;gap:20px}
-  .hero-institution-marks img{width:min(44%,160px)}
+  .hero-institution-marks .hero-mark-tltl{width:min(44%,156px)}
+  .hero-institution-marks .hero-mark-tc{width:min(50%,184px)}
   .composition-introduction{grid-template-columns:1fr;gap:32px;min-height:0}
   .introduction-lead h2{font-size:26px}
   .overview-modules{grid-template-columns:1fr}
@@ -201,7 +201,7 @@ body.intro-page:has(.page-nav){padding-bottom:0}
   .adaptation-art{width:180px;justify-self:center}
   .adaptation-controls{gap:8px;font-size:13px}
   .adaptation-controls button,.adaptation-count{font-size:13px}
-  .header-brands .columbia-logo{width:120px;height:26px}
+  .header-brands .tc-logo{width:140px;height:auto}
 }
 @media(min-width:1100px) and (max-height:500px){
   .module-view .reading{min-height:0}
@@ -248,15 +248,24 @@ body.module-opening:has(.page-nav) main{padding-bottom:24px}
 .opening-eyebrow{font-size:20px;font-weight:500;color:var(--cor-texto-suave)}
 .opening-title{font-size:clamp(34px,2.6vw,48px);line-height:1.2;max-width:15em}
 .module-opening .opening-copy p{font-size:18px;line-height:1.55}
-.opening-art{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+.opening-art-wrap{position:relative;display:grid;place-items:center;width:100%;max-width:540px;justify-self:end}
+.opening-numeral{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--fonte-sans);font-weight:700;font-size:clamp(320px,34vw,520px);line-height:.85;color:#d4d5ee;user-select:none;pointer-events:none;z-index:0}
+.module-opening[data-module="2"] .opening-numeral{color:#fcc7c2}
+.opening-art{position:relative;z-index:1;display:block;width:100%;height:auto;mix-blend-mode:multiply}
+.opening-art-m2 .opening-art{mix-blend-mode:normal}
 .module-opening .page-nav{position:static;transform:none;width:100%;max-width:none;padding:16px 0 0;background:transparent;border:0;align-items:center;justify-content:space-between}
 .module-opening .page-nav::before{display:none}
 .opening-path{border:0;background:transparent;min-height:44px;color:var(--cor-titulo);font:inherit;font-size:16px;font-weight:500;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:900px){
   .module-opening main{padding:24px 20px}
   .opening-main{grid-template-columns:1fr;gap:32px}
+  .opening-art-wrap{max-width:360px;justify-self:center}
+  .opening-numeral{font-size:320px}
   .opening-art{max-width:360px;justify-self:center}
   .opening-brands .composition-institutions{flex-wrap:wrap}
+}
+@media(max-width:650px){
+  .opening-art-wrap{display:none}
 }
 @media(min-width:1100px) and (max-height:800px){
   .module-opening .opening-logo{width:100px;height:60px}

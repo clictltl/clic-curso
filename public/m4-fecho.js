@@ -82,22 +82,22 @@ function forumPart(heading,card){
 
 export function composeM4SuaVez(body,screen){
   if(screen.code!=='M4-25'||body.classList.contains('m4-passo1-screen'))return false;
-  const kids=[...body.children];
-  const eyebrow=kids.find(n=>n.classList?.contains('activity-eyebrow'));
   const groups=groupsByH1(body);
-  if(groups.length!==4)return false;
-  const [g1,g2,g3,g4]=groups;
+  if(groups.length<3)return false;
+  const [g1,g2,g3]=groups;
   const steps=[...(g1.rest.find(n=>n.tagName==='OL')?.querySelectorAll('li')||[])].map(li=>[text(li.querySelector('h2')),text(li.querySelector('p'))]);
   const insp=g1.rest.find(n=>n.classList?.contains('activity-inspiration'));
   const ideas=insp?[...insp.querySelectorAll(':scope > div')].map(d=>[text(d.querySelector('h3')),text(d.querySelector('p'))]):[];
   const inspTitle=insp?text(insp.querySelector('h2')):'';
   const p2=g2.rest.find(n=>n.tagName==='P'),q2=g2.rest.find(n=>n.tagName==='BLOCKQUOTE'),btn=g2.rest.find(n=>n.tagName==='A');
   const card=g3.rest.find(n=>n.tagName==='DIV'||n.tagName==='ARTICLE'||n.tagName==='SECTION')||g3.rest[0];
-  const p4=g4.rest.filter(n=>n.tagName==='P'),list=g4.rest.find(n=>n.tagName==='UL');
-  if(steps.length!==3||ideas.length!==3||!p2||!q2||!btn||!card||p4.length!==2||!list)return false;
+  if(steps.length!==3||ideas.length!==3||!p2||!q2||!btn||!card)return false;
   const h1Text=text(g1.h).replace(/^\d+\s*/,'');
-  const names=['Parte 1: remix','Parte 2: Novelo','Compartilhe no fórum','Materiais para baixar'];
-  const stepCards=steps.map(([h,t],i)=>el('li',{class:'m4f-step'},el('div',{class:'m4f-step-head'},el('span',{class:'m4f-num','aria-hidden':'true'},String(i+1)),el('h3',{},h)),el('p',{},t)));
+  const names=['Parte 1: remix','Parte 2: Novelo','Compartilhe no fórum'];
+  const stepCards=steps.map(([h,t],i)=>el('li',{class:'m4f-step'},
+    el('div',{class:'m4f-step-head'},el('span',{class:'m4f-num','aria-hidden':'true'},String(i+1)),el('h3',{},h)),
+    el('p',{},t),
+    i===0?el('a',{class:'m4f-step-link',href:'https://clic.tltlab.org/unidades/linha-do-tempo-na-idade-media/',target:'_blank',rel:'noopener noreferrer'},'Acessar os materiais no CLIC',el('span',{'aria-hidden':'true'},' →')):null));
   const ideaCards=ideas.map(([h,t],i)=>el('li',{class:'m4f-idea',style:`--c:${['#dfe6f5','#e3f1e4','#fdf3cf'][i]}`},el('h3',{},h),el('p',{},t)));
   const parts=[
     part('m4f-s1',0,el('h2',{class:'m4p1-sub'},h1Text),
@@ -108,13 +108,10 @@ export function composeM4SuaVez(body,screen){
         el('div',{class:'m4p1-pull m4f-novelo-q'},el('span',{class:'m4p1-pull-bar','aria-hidden':'true'}),el('p',{class:'m4p1-pull-text m4f-q'},text(q2))),
         el('div',{class:'m4f-novelo-go'},btn),
         el('img',{class:'m4f-novelo-img',src:'/assets/novelo-editor.webp',alt:'Editor do Novelo, com a área de mensagens e as conexões entre elas',loading:'lazy'}))),
-    forumPart(g3.h,card),
-    part('m4f-s4',3,el('h2',{class:'m4p1-sub'},text(g4.h)),el('p',{},text(p4[0])),
-      el('ul',{class:'m4f-materials'},...[...list.querySelectorAll('li')].map((li,i)=>el('li',{class:'m4f-material',style:`--c:${['#dfe6f5','#fdf3cf'][i%2]}`},text(li)))),
-      el('p',{class:'m4f-note m4p5-label'},text(p4[1])))
+    forumPart(g3.h,card)
   ];
   const title=el('h1',{},'Sua vez: atividade prática');
-  return mountStepScreen(body,title,{names,parts,label:'Sua vez',total:'quatro',modifier:'m4f'});
+  return mountStepScreen(body,title,{names,parts,label:'Sua vez',total:'três',modifier:'m4f'});
 }
 
 /* ---------- M4-30: Bastidores ---------- */

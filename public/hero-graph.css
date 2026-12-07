@@ -1,0 +1,68 @@
+/* Grafo animado da abertura do curso (E1), a partir do quadro 666:158 do Figma. */
+.hero-graph{width:100%;max-width:560px;justify-self:end}
+.hero-graph svg{display:block;width:100%;height:auto;overflow:visible}
+
+.hero-graph-edge{
+  fill:none;
+  stroke:#2b2b2b;
+  stroke-width:2.5;
+  stroke-linecap:round;
+  stroke-dasharray:var(--len);
+  stroke-dashoffset:var(--len);
+  animation:hg-draw .58s cubic-bezier(.35,0,.2,1) var(--delay) forwards;
+}
+
+.hero-graph-pulse{
+  fill:none;
+  stroke:var(--pulse-color,#d75930);
+  stroke-width:3.2;
+  stroke-linecap:round;
+  stroke-dasharray:26 calc(var(--len) + 60);
+  stroke-dashoffset:calc(var(--len) + 26);
+  opacity:0;
+  animation:hg-pulse 4.8s ease-in-out calc(1.7s + var(--pulse-delay)) infinite;
+}
+
+.hero-graph-node{
+  transform-box:view-box;
+  transform-origin:var(--cx) var(--cy);
+  opacity:0;
+  animation:hg-pop .48s cubic-bezier(.22,1.25,.36,1) var(--delay) forwards;
+}
+
+.hero-graph-node image{
+  transform-box:fill-box;
+  transform-origin:center;
+  transition:transform .25s ease;
+}
+
+.hero-graph-node:hover image{transform:scale(1.06)}
+
+@keyframes hg-draw{
+  from{stroke-dashoffset:var(--len)}
+  to{stroke-dashoffset:0}
+}
+
+@keyframes hg-pop{
+  0%{opacity:0;transform:scale(.62)}
+  100%{opacity:1;transform:scale(1)}
+}
+
+@keyframes hg-pulse{
+  0%{stroke-dashoffset:calc(var(--len) + 26);opacity:0}
+  12%{opacity:.85}
+  42%{stroke-dashoffset:-26;opacity:.85}
+  52%,100%{stroke-dashoffset:-26;opacity:0}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .hero-graph-edge{animation:none;stroke-dashoffset:0}
+  .hero-graph-node{animation:none;opacity:1;transform:none}
+  .hero-graph-pulse{display:none}
+  .hero-graph-node image{transition:none}
+  .hero-graph-node:hover image{transform:none}
+}
+
+@media(max-width:650px){
+  .hero-graph{max-width:340px;justify-self:center}
+}

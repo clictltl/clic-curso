@@ -24,6 +24,7 @@ function blob(cx,cy,width,fill){
 
 export function m3OpeningArt(){
   const svg=`<svg viewBox="560 0 720 720" preserveAspectRatio="xMaxYMid meet" aria-hidden="true" focusable="false">
+<text x="955" y="555" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="700" font-size="600" fill="#bddeea">3</text>
 <path d="${LINE}" fill="none" stroke="#2B2B2B" stroke-width="2" stroke-linecap="round"/>
 ${blob(662.6,120.5,92,'#e9bf49')}
 ${blob(797.4,306.6,92,'#2b4586')}

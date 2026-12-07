@@ -8,10 +8,9 @@ body.clic-mock{--clic-header:76px;padding-top:var(--clic-header)}
 .clic-mock-language{text-transform:none;font-weight:400;font-size:13px}
 @media(max-width:900px){.clic-mock-items{display:none}}
 
-/* Um só logo: o do cabeçalho. */
-body.clic-mock .module-rail .header-brands,body.clic-mock .opening-brands>a{display:none}
+/* Na abertura em tela cheia evita repetir o logo do cabeçalho simulado; na barra lateral o logo pequeno fica acima do título. */
+body.clic-mock .opening-brands>a{display:none}
 body.clic-mock .opening-brands{justify-content:flex-end}
-body.clic-mock.intro-page>.site-header{display:none}
 body.clic-mock .module-sheet{top:var(--clic-header)}
 
 /* Altura disponível abaixo do cabeçalho. */

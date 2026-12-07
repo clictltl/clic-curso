@@ -1,5 +1,5 @@
-/* M4-12: tela-passo do Passo 3, em três partes. Reaproveita o esqueleto de m4-passo1.css (título, índice à direita,
-   espaçamento --g e "Parte N de 3" no celular); aqui ficam as partes, o mural e o ponto verde do índice. */
+/* M4-12: tela-passo do Passo 3, em duas partes. Reaproveita o esqueleto de m4-passo1.css (título, índice à direita,
+   espaçamento --g e "Parte N de 2" no celular); aqui ficam as partes, o mural e o ponto verde do índice. */
 .m4p3 .m4p1-index-item.on .m4p1-dot{background:#50a554;border-color:#50a554}
 .m4p3-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .m4p3 .m4p3-em{font-weight:700;color:inherit}
@@ -21,7 +21,7 @@
   left:calc(var(--padx) + var(--lab) + 8px + (100% - 2 * var(--padx) - var(--lab) - 8px) * var(--o-start));
   width:calc((100% - 2 * var(--padx) - var(--lab) - 8px) * var(--o-width))}
 
-/* Parte 3: link do modal, abas e cartão */
+/* Parte 2: link do modal, abas e cartão */
 .screen-body .m4p3 .m4p3-link{padding:0;border:0;background:none;display:inline;font:inherit;font-weight:600;color:#9b3c1e!important;text-decoration:underline!important;text-underline-offset:3px;cursor:pointer;border-radius:4px}
 .m4p3 .m4p3-link:focus-visible,.m4p3 .m4p3-tab:focus-visible{outline:3px solid var(--cor-foco,#2a4687);outline-offset:4px}
 .m4p3-tabs{display:flex;flex-wrap:wrap;gap:16px}
@@ -31,7 +31,7 @@
 .m4p3-cards{display:grid;max-width:860px;margin-top:0}
 .m4p3-card{grid-area:1/1;box-sizing:border-box;padding:18px 26px;border:1.5px solid #eed597;border-radius:16px;background:#fcf5e3}
 .m4p3-card:not(.on){visibility:hidden}
-.m4p3-part-1,.m4p3-part-2,.m4p3-part-3{max-width:860px}
+.m4p3-part-1,.m4p3-part-2{max-width:860px}
 
 @media(min-width:801px) and (max-width:1400px){
   .m4p3-card{padding:14px 24px}
@@ -41,7 +41,7 @@
 /* Abaixo de 800 px: partes empilhadas, sem índice lateral */
 @media(max-width:800px){
   .screen-body.m4p3-screen .m4p1-heading{font-size:clamp(20px,5.6vw,26px)!important}
-  .m4p1-part.m4p3-part-1,.m4p1-part.m4p3-part-2,.m4p1-part.m4p3-part-3{gap:20px}
+  .m4p1-part.m4p3-part-1,.m4p1-part.m4p3-part-2{gap:20px}
   .m4p3-mural{--lab:124px;--padx:12px;--bar:22px;--gap:12px}
   .m4p3-mural-small{--bar:18px;--gap:8px}
   .m4p3-row{column-gap:6px}
@@ -52,4 +52,11 @@
 }
 
 /* Mais ar entre o texto, o mural e as abas (pedido da autora, 07/12) */
-@media(min-width:801px){.m4p1-part.m4p3-part-2{gap:clamp(24px,4.6vh,44px)}.m4p1-part.m4p3-part-3{gap:clamp(14px,1.9vh,30px)}.screen-body .m4p3-tab{min-height:40px;padding-block:6px}.m4p3-mural-small{--bar:calc(13px + var(--x) * .03);--gap:calc(5px + var(--x) * .02);--pady:calc(7px + var(--x) * .015)}.m4p3-card{padding:12px 24px}}
+@media(min-width:801px){
+  .m4p1-part.m4p3-part-1{gap:clamp(14px,2.2vh,24px)}
+  .m4p3-part-1 .m4p3-mural-large{margin-top:clamp(4px,1vh,14px);--bar:calc(16px + var(--x) * .055);--gap:calc(7px + var(--x) * .05);--pady:calc(10px + var(--x) * .025)}
+  .m4p1-part.m4p3-part-2{gap:clamp(14px,1.9vh,30px)}
+  .screen-body .m4p3-tab{min-height:40px;padding-block:6px}
+  .m4p3-mural-small{--bar:calc(13px + var(--x) * .03);--gap:calc(5px + var(--x) * .02);--pady:calc(7px + var(--x) * .015)}
+  .m4p3-card{padding:12px 24px}
+}

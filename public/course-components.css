@@ -39,7 +39,7 @@ dialog.papert-modal{width:880px;max-width:calc(100vw - 40px);padding:32px;border
 .papert-copy figcaption{font-size:13px;line-height:1.6;color:var(--cor-texto-suave)}
 .papert-copy figcaption a{color:inherit;text-underline-offset:3px}
 #modal-content .papert-portrait{width:220px;max-width:220px;float:none;margin:0}
-#modal-content .papert-portrait img{display:block;width:220px;height:300px;max-height:300px;object-fit:cover;border-radius:14px}
+#modal-content .papert-portrait img{display:block;width:220px;height:300px;max-height:300px;object-fit:cover;object-position:center top;border-radius:14px}
 .papert-modal .modal-top #close-modal{background:#fff;color:var(--cor-titulo)}
 .papert-confetti{position:fixed;inset:0;width:100vw;height:100dvh;z-index:80;pointer-events:none;overflow:hidden}
 .confetti-piece{position:absolute;left:0;top:0;display:block;will-change:transform,opacity;pointer-events:none}
@@ -178,29 +178,31 @@ textarea{border-color:var(--cor-borda-forte)}
 .comprehension-front[hidden],.comprehension-back[hidden]{display:flex;visibility:hidden;pointer-events:none}
 @media(max-width:800px){.comprehension-card{height:auto;min-height:188px}}
 
-/* O percurso reúne os destinos sem alterar os componentes de leitura. */
+/* O percurso reúne os destinos no mesmo padrão visual do menu lateral. */
 .course-path-trigger{border:0;background:transparent;cursor:pointer;font-family:inherit}
 .course-path-trigger:focus-visible{outline:3px solid var(--cor-foco);outline-offset:4px}
-dialog.course-path-dialog{position:fixed;inset:0 0 0 auto;margin:0;width:440px;max-width:100%;height:100dvh;max-height:100dvh;padding:28px;border-radius:0;background:var(--cor-fundo);overflow-y:auto;overscroll-behavior:contain}
-.course-path-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
-.course-path-top h2{font-size:24px;line-height:1.25}
-.course-path-top button{flex-shrink:0;font-size:15px}
-.course-path-groups{display:flex;flex-direction:column;gap:12px}
-.course-path-groups>.pill{align-self:flex-start;margin-bottom:8px}
-.course-path-module{border:0;border-bottom:1px solid var(--cor-borda);border-radius:0;padding:0 0 12px;background:transparent;box-shadow:none}
-.course-path-module>summary{display:flex;align-items:flex-start;gap:12px;padding:12px 0;font-size:17px;font-weight:500;line-height:1.5;list-style:none;cursor:pointer;color:var(--cor-titulo)}
+dialog.course-path-dialog{position:fixed;inset:0 auto 0 0;margin:0;width:332px;max-width:100%;height:100dvh;max-height:100dvh;padding:24px 24px 28px;border-radius:0;background:var(--path-tint,#f8f1e4);overflow-y:auto;overscroll-behavior:contain}
+.course-path-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.course-path-top h2{font-size:21px;line-height:1.25;font-weight:500;color:var(--cor-titulo)}
+.course-path-top button{flex-shrink:0;font-size:14px;min-height:38px;padding:6px 16px}
+.course-path-groups{display:flex;flex-direction:column;gap:8px}
+.course-path-groups>.pill{align-self:flex-start;margin-bottom:8px;min-height:40px;padding:8px 18px;font-size:15px}
+.course-path-module{border:0;border-top:1px solid rgb(45 45 46 / .12);border-radius:0;padding:4px 0 8px;background:transparent;box-shadow:none}
+.course-path-module>summary{display:flex;align-items:center;gap:10px;padding:10px 4px;font-size:15.5px;font-weight:500;line-height:1.35;list-style:none;cursor:pointer;color:var(--cor-titulo);border-radius:10px;transition:background-color .16s ease}
+@media(hover:hover){.course-path-module>summary:hover{background:rgb(255 255 255 / .45)}}
 .course-path-module>summary::-webkit-details-marker{display:none}
-.course-path-module>summary::after{content:'+';margin-left:auto;font-size:22px;line-height:1.2}
+.course-path-module>summary::after{content:'+';margin-left:auto;font-size:20px;line-height:1;color:var(--cor-texto-suave)}
 .course-path-module[open]>summary::after{content:'−'}
-.course-path-module .summary-number{width:32px;height:32px;flex:0 0 32px;font-size:17px}
+.course-path-module .summary-number{width:26px;height:26px;flex:0 0 26px;font-size:14px}
 .course-path-module-name{flex:1;min-width:0}
-.course-path-module-current{display:block;font-size:13px;font-weight:400;color:var(--cor-link);margin-top:4px}
-.course-path-module .summary-topics{display:flex;flex-direction:column;gap:4px;padding:4px 0 0 16px}
-.course-path-module .summary-topics a{padding:10px 8px;border-radius:8px;min-height:44px}
-.course-path-module .summary-topics a:hover,.course-path-module .summary-topics a[aria-current]{background:var(--cor-superficie)}
-.course-path-module .summary-topics a[aria-current]{font-weight:500}
-.course-path-status{display:block;font-size:13px;line-height:1.5;font-weight:400;color:var(--cor-texto-suave);margin-top:4px}
-@media(max-width:480px){dialog.course-path-dialog{width:100%;padding:24px}.course-path-top h2{font-size:22px}}
+.course-path-module-current{display:block;font-size:12px;font-weight:600;color:var(--cor-link);margin-top:2px}
+.course-path-module .summary-topics{display:flex;flex-direction:column;gap:4px;padding:4px 0 4px 4px}
+.course-path-module .summary-topics a{display:flex;align-items:flex-start;gap:12px;padding:10px 12px;border-radius:14px;min-height:44px;color:var(--cor-titulo);font-size:14.5px;line-height:1.4;text-decoration:none;transition:background-color .16s ease,transform .12s ease}
+@media(hover:hover){.course-path-module .summary-topics a:hover{background:rgb(255 255 255 / .62)}}
+.course-path-module .summary-topics a:active{transform:scale(.99)}
+.course-path-module .summary-topics a[aria-current]{background:#fff;font-weight:600;box-shadow:0 2px 6px rgb(45 45 46 / .06)}
+.course-path-status{display:block;font-size:12px;line-height:1.35;font-weight:400;color:var(--cor-texto-suave);margin-top:2px}
+@media(max-width:480px){dialog.course-path-dialog{width:100%;padding:24px}.course-path-top h2{font-size:20px}}
 
 body:has(#course-path[open]){overflow:hidden}
 
@@ -248,6 +250,28 @@ body:has(#course-path[open]){overflow:hidden}
 .caramelo-controls{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .caramelo-controls button,.caramelo-experiment,.caramelo-playback{border:1px solid var(--cor-borda-forte);border-radius:999px;padding:10px 20px;min-height:44px;font:inherit;font-size:17px;line-height:1.4;text-decoration:none}
 .caramelo-previous,.caramelo-playback{background:#fff;color:var(--cor-titulo)}
+
+/* Resposta visual consistente em hover e clique para botões e controles clicáveis (parecer 07/12). */
+.pill,button:not(.term):not(.plain),[data-kind="button"],.caramelo-activity,.caramelo-next,.caramelo-experiment,.caramelo-previous,.caramelo-playback,.screen-body .modal-link,.coloring-tab,.m4p1-index-item,.m3s-index-item,.m4p4-toggle,.understanding-toggle,.banking-toggle,.cfim-pill,.cfim-tool-btn{transition:background-color .16s ease,border-color .16s ease,color .16s ease,box-shadow .18s ease,transform .12s ease}
+@media(hover:hover){
+  .page-nav>.pill:not(.secondary):hover,.page-nav>button.pill:hover,.hero-start:hover,.screen-body [data-kind="button"]:not(.secondary):hover,.caramelo-next:hover,.caramelo-experiment:hover,.caramelo-activity:hover{background:#2d6e34;border-color:#2d6e34;color:#fff;transform:translateY(-1px);box-shadow:0 6px 14px rgb(45 110 52 / .26)}
+  .pill:not(.secondary):not(.hero-start):hover,.summary-return .pill:hover,.course-path-groups>.pill:hover{background:#1d1d1e;border-color:#1d1d1e;transform:translateY(-1px);box-shadow:0 6px 14px rgb(45 45 46 / .22)}
+  .pill.secondary:hover,button.secondary:not([aria-disabled="true"]):hover,.caramelo-previous:hover,.caramelo-playback:hover,.carousel-controls button:not([aria-disabled="true"]):hover,.m3s-carousel button:not([aria-disabled="true"]):hover{background:#f2f2f5!important;border-color:#2b2b2b;transform:translateY(-1px);box-shadow:0 4px 10px rgb(45 45 46 / .12)}
+  .screen-body .modal-link:hover,.screen-body a[href^="#"]:hover{background:#eeb095;box-shadow:0 2px 6px rgb(198 79 40 / .18)}
+  .coloring-tab[aria-pressed="false"]:hover{background:#f2f2f5}
+  .m4p1-index-item:hover,.m3s-index-item:hover{color:var(--cor-titulo)}
+  .m4p4-toggle:hover,.banking-toggle:hover{background:rgb(45 45 46 / .04)}
+  .cfim-tool-btn:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgb(155 60 30 / .24)}
+  .cfim-pill:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgb(45 45 46 / .14)}
+}
+.page-nav>.pill:not(.secondary):active,.page-nav>button.pill:active,.hero-start:active,.screen-body [data-kind="button"]:not(.secondary):active,.caramelo-next:active,.caramelo-experiment:active,.caramelo-activity:active{background:#24592a;border-color:#24592a;transform:translateY(1px) scale(.98);box-shadow:none}
+.pill.secondary:active,button.secondary:not([aria-disabled="true"]):active,.caramelo-previous:active,.caramelo-playback:active,.carousel-controls button:not([aria-disabled="true"]):active,.m3s-carousel button:not([aria-disabled="true"]):active{background:#e7e8ec!important;transform:translateY(1px) scale(.98);box-shadow:none}
+.pill:not(.secondary):not(.hero-start):active,.cfim-tool-btn:active,.cfim-pill:active,.m4w-pill:active{transform:translateY(1px) scale(.98);box-shadow:none}
+.screen-body .modal-link:active,.m4p1-index-item:active,.m3s-index-item:active,.m4p4-toggle:active,.understanding-toggle:active,.banking-toggle:active,.coloring-tab:active{transform:scale(.98)}
+@media(prefers-reduced-motion:reduce){
+  .pill,button:not(.term):not(.plain),[data-kind="button"],.caramelo-activity,.caramelo-next,.caramelo-experiment,.caramelo-previous,.caramelo-playback,.screen-body .modal-link,.coloring-tab,.m4p1-index-item,.m3s-index-item,.m4p4-toggle,.understanding-toggle,.banking-toggle,.cfim-pill,.cfim-tool-btn{transition:none}
+  .pill:hover,.pill:active,button:hover,button:active,[data-kind="button"]:hover,[data-kind="button"]:active,.cfim-tool-btn:hover,.cfim-tool-btn:active,.cfim-pill:hover,.cfim-pill:active,.m4w-pill:active,.m4p1-index-item:active,.m3s-index-item:active,.m4p4-toggle:active,.understanding-toggle:active,.banking-toggle:active,.coloring-tab:active,.m3i-tab:active,.m3f-layer:hover,.m3f-layer:active{transform:none!important;translate:none!important}
+}
 .caramelo-next,.caramelo-experiment{background:var(--clic-grafite);color:#fff}
 .caramelo-playback{align-self:flex-start}
 .caramelo-count{font-size:15px;color:var(--cor-texto-suave);white-space:nowrap}
@@ -267,17 +291,29 @@ body:has(#course-path[open]){overflow:hidden}
 .caramelo-steps p{font-size:18px;line-height:1.6;margin:4px 0 0}
 
 
-/* Fórum do Módulo 3: passos numerados e campos proporcionais à resposta esperada */
+/* Fórum do Módulo 3: passos numerados e campos alinhados à largura do cartão */
 .forum-steps{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:8px;font-size:17px;line-height:1.6;width:100%}
 .forum-steps strong{font-weight:600}
-[data-name="Cartão de fórum com três campos"] [data-name="Campo 1"] textarea{width:min(100%,220px)!important;min-height:0!important;height:48px!important;resize:none;overflow:hidden;padding:10px 14px}
-[data-name="Cartão de fórum com três campos"] [data-name="Campo 2"] textarea{width:min(100%,420px)!important;min-height:0!important;height:48px!important;resize:none;overflow:hidden;padding:10px 14px}
+[data-name="Cartão de fórum com três campos"] [data-name="Campo 1"] textarea,[data-name="Cartão de fórum com três campos"] [data-name="Campo 2"] textarea{width:100%!important;min-height:0!important;height:48px!important;resize:none;overflow:hidden;padding:10px 14px}
 [data-name="Cartão de fórum com três campos"] [data-name="Campo 3"] textarea{width:100%!important;min-height:200px!important;height:200px}
-/* Ano escolar e habilidades lado a lado; o artefato ocupa a largura toda */
+/* Ano escolar e habilidades dividem a linha em duas colunas iguais; o artefato ocupa a largura toda */
 @media(min-width:700px){
-  [data-name="Cartão de fórum com três campos"]{display:grid!important;grid-template-columns:220px minmax(0,420px) 1fr;column-gap:24px;align-items:start}
+  [data-name="Cartão de fórum com três campos"]{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;align-items:start}
   [data-name="Cartão de fórum com três campos"]>*{grid-column:1/-1}
-  [data-name="Cartão de fórum com três campos"]>[data-name="Campo 1"]{grid-column:1}
-  [data-name="Cartão de fórum com três campos"]>[data-name="Campo 2"]{grid-column:2}
-  [data-name="Cartão de fórum com três campos"] [data-name="Campo 2"] textarea{width:100%!important}
+  [data-name="Cartão de fórum com três campos"]>[data-name="Campo 1"]{grid-column:1;min-width:0}
+  [data-name="Cartão de fórum com três campos"]>[data-name="Campo 2"]{grid-column:2;min-width:0}
 }
+
+/* Fóruns (M1-14, M2-17, M3-18, M4-25): bolotas reais do CLIC no canto superior direito, saindo discretamente do quadro; botão menor à direita */
+.forum-card{overflow:visible!important;margin-top:22px}
+.forum-card .forum-dots{position:absolute;top:-20px;right:28px;display:flex;align-items:flex-start;gap:6px;pointer-events:none}
+.forum-card .forum-dots img{display:block;object-fit:contain}
+.forum-card .forum-dots img+img{margin-top:6px}
+.forum-card>[data-name="topo"]>div:first-child{display:none}
+.forum-card .note-info{align-self:flex-start}
+.forum-card [data-copy],.screen-body [data-copy]{align-self:flex-end!important;width:auto!important;min-height:38px!important;padding:6px 18px!important;font-size:15px!important}
+@media(max-width:650px){.forum-card{margin-top:26px}.forum-card .forum-dots{right:18px}}
+
+.brand-link{display:inline-flex;align-items:center;border-radius:6px;text-decoration:none;transition:opacity .15s}
+@media(hover:hover){.brand-link:hover{opacity:.78}}
+.brand-link:focus-visible{outline:3px solid var(--cor-foco,#2a4687);outline-offset:4px}

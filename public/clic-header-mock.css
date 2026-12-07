@@ -15,7 +15,8 @@ body.clic-mock .module-sheet{top:var(--clic-header)}
 
 /* Altura disponível abaixo do cabeçalho. */
 @media(min-width:1100px){
-  body.clic-mock .module-rail{top:var(--clic-header);height:calc(100dvh - var(--clic-header));padding-top:40px}
+  body.clic-mock .module-rail{top:var(--clic-header);height:calc(100dvh - var(--clic-header));padding-top:24px}
+  body.clic-mock.module-view.rail-collapsed .rail-expand{top:calc(var(--clic-header) + 16px)}
   body.clic-mock.module-view main{min-height:calc(100dvh - var(--clic-header))}
   body.clic-mock.module-view .reading{min-height:calc(100dvh - var(--clic-header) - 154px)}
 }

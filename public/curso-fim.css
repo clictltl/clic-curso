@@ -64,3 +64,15 @@
   .cfim-tool,.cfim-tool-logo img,.cfim-tool-btn,.cfim-tool-more{transition:none}
   .cfim-tool:hover .cfim-tool-logo img{transform:none}
 }
+
+/* Botões da coluna "Uma sequência viva" com a mesma largura (a do maior) */
+.cfim-actions{display:grid;grid-template-columns:max-content;justify-items:stretch}
+.cfim-actions .cfim-pill{justify-content:center;white-space:nowrap}
+
+/* F-01: mais respiro entre os elementos (a F-02 mantém o espaçamento próprio) */
+.cfim-screen:not(.cfim-clic) .cfim-top{gap:20px;margin-top:clamp(14px,3.6vh,40px)}
+.cfim-screen:not(.cfim-clic) .cfim-fio{margin:clamp(26px,4.6vh,52px) auto clamp(26px,4.2vh,44px)}
+.cfim-screen:not(.cfim-clic) .cfim-cards{gap:32px}
+.cfim-screen:not(.cfim-clic) .cfim-card{gap:18px;padding:clamp(22px,3.2vh,30px) clamp(24px,2.2vw,32px)}
+.cfim-screen:not(.cfim-clic) .cfim-list{gap:14px}
+.cfim-screen:not(.cfim-clic) .cfim-actions{gap:12px;margin-top:8px}

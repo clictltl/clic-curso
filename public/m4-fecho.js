@@ -13,19 +13,6 @@ const groupsByH1=body=>{
 const chips=(items,cls='')=>el('ul',{class:`m4f-chips ${cls}`},...items.map((item,i)=>el('li',{class:'m4f-chip',style:`--c:${['#d75930','#2a4687','#50a554','#e9bf49','#a53237','#8e86c6'][i%6]}`},item)));
 
 /* ---------- M4-23 e M4-24: a sequência viva ---------- */
-const BONES=[['O incômodo inicial','#a53237'],['As tabelas','#2a4687'],['As ramificações','#50a554'],['A depuração','#e9bf49']];
-function spineDrawing(){
-  const leaf=(x,y,r,c)=>svg('path',{d:'M0,0 C10,-14 30,-14 40,0 C30,14 10,14 0,0Z',transform:`translate(${x} ${y}) rotate(${r})`,fill:c,opacity:'.9'});
-  const leaves=[[70,34,-24,'#dfe6f5'],[190,24,10,'#e3f1e4'],[310,34,-16,'#fdf3cf'],[430,24,14,'#f8e0d6'],[130,106,24,'#f8e0d6'],[250,112,-12,'#dfe6f5'],[370,108,20,'#e3f1e4']];
-  const art=svg('svg',{viewBox:'0 0 520 140',class:'m4f-spine-svg',focusable:'false'},
-    svg('path',{d:'M20,70 H500',stroke:'#2b2b2b','stroke-width':'3','stroke-linecap':'round',fill:'none'}),
-    ...leaves.map(l=>leaf(...l)),
-    ...BONES.map(([,color],i)=>svg('circle',{cx:70+i*120,cy:70,r:10,fill:color})));
-  return el('div',{class:'m4f-spine',role:'img','aria-label':'Uma espinha com quatro nós, cercada de folhas que mudam'},
-    art,el('div',{class:'m4f-bones'},...BONES.map(([name])=>el('span',{class:'m4p5-label'},name))),
-    el('p',{class:'m4f-cap m4p5-label'},'a espinha fica; as folhas mudam a cada turma'));
-}
-
 export function composeM4Viva(body,screen){
   if(screen.code!=='M4-23'||body.classList.contains('m4-passo1-screen'))return false;
   const [a,b]=groupsByH1(body);
@@ -33,9 +20,11 @@ export function composeM4Viva(body,screen){
   const paras=g=>g.rest.filter(n=>n.tagName==='P').map(text);
   const pa=paras(a),pb=paras(b),quote=b.rest.find(n=>n.tagName==='BLOCKQUOTE');
   if(pa.length!==1||pb.length!==3||!quote)return false;
+  // Dois parágrafos: o segundo começa em "A espinha dorsal"; só "organismo vivo" fica em negrito.
+  const splitSpine=full=>{const at=full.indexOf('A espinha dorsal');const cut=at>0?[full.slice(0,at).trim(),full.slice(at).trim()]:[full];return cut.map((t,i)=>el('p',{},...(i===0?emphasize(t,['organismo vivo'],'m4p1-em'):[t])));};
   const names=['A espinha dorsal','Turma e repertório','Ferramentas e mediação','Autoria'];
   const parts=[
-    part('m4f-p1',0,el('p',{},...emphasize(pa[0],['organismo vivo','A espinha dorsal metodológica permanece sólida'],'m4p1-em')),spineDrawing()),
+    part('m4f-p1',0,...splitSpine(pa[0])),
     part('m4f-p2',1,el('h2',{class:'m4p1-sub'},text(b.h)),el('p',{},pb[0]),
       chips(['filme recente','série histórica','descoberta arqueológica na África','dúvida de um estudante','rotas do Oceano Índico','astronomia dos maias'])),
     part('m4f-p3',2,el('p',{},pb[1]),
@@ -46,38 +35,19 @@ export function composeM4Viva(body,screen){
 }
 
 /* ---------- M4-25 a M4-29: Sua vez ---------- */
-// Cartão do fórum refeito em partes: as três perguntas viram lista; o campo de resposta e o botão Copiar são os do cartão original.
-// Perguntas do fórum no mesmo desenho do acordeão do Passo 4 (fio, bolotas numeradas, linhas coloridas com +), todas abertas.
-// Os rótulos "Pergunta 1", "Pergunta 2" e "Navegue pelas postagens" são novos (a revisar).
-function questionsAccordion(items){
-  const labels=['Pergunta 1','Pergunta 2','Navegue pelas postagens'];
-  const kinds=['usar','editar','criar'],nums=['#50a554','#e9bf49','#d75930'],bds=['#e3f1e4','#fdf3cf','#fbe3d9'];
-  const rows=items.map((text,i)=>{
-    const id=`m4f-q-${i}`;
-    const button=el('button',{type:'button',class:'plain m4p4-toggle',id:`${id}-btn`,'aria-expanded':'true','aria-controls':`${id}-panel`},
-      el('span',{class:'m4p4-card-title'},labels[i]||`Pergunta ${i+1}`),el('span',{class:'m4p4-plus','aria-hidden':'true'}));
-    const panel=el('div',{class:'m4p4-panel',id:`${id}-panel`,role:'region','aria-labelledby':`${id}-btn`},el('p',{},text));
-    const card=el('div',{class:`m4p4-card m4p4-card-${kinds[i%3]} open`,style:`--bd:${bds[i%3]}`},el('h3',{class:'m4p4-card-head'},button),panel);
-    button.addEventListener('click',()=>{
-      const open=button.getAttribute('aria-expanded')!=='true';
-      button.setAttribute('aria-expanded',String(open));panel.hidden=!open;card.classList.toggle('open',open);
-    });
-    return el('li',{class:'m4p4-item'},el('span',{class:'m4p4-num','aria-hidden':'true',style:`--c:${nums[i%3]}`},String(i+1)),card);
-  });
-  return el('ol',{class:'m4p4-acc m4f-acc'},...rows);
-}
+// Fórum: o cartão original (mesmo dos módulos 1 a 3) com as três perguntas em lista; o campo de resposta e o botão ficam embaixo.
 function forumPart(heading,card){
   const ps=[...card.querySelectorAll(':scope > p')];
-  const field=card.querySelector('textarea'),info=card.querySelector('.note-info'),copy=card.querySelector('[data-copy]');
+  const field=card.querySelector('textarea'),copy=card.querySelector('[data-copy]');
   const lead=ps.find(p=>/^Depois de analisar/.test(text(p)));
   if(!lead||!field||!copy)return part('m4f-s3',2,el('h2',{class:'m4p1-sub'},text(heading)),card);
   const [intro,...rest]=lead.textContent.split(/\n+(?=\d\.\s)/).map(s=>s.trim()).filter(Boolean);
   const items=rest.map(s=>s.replace(/^\d\.\s*/,''));
-  const sub=ps.find(p=>/^Compartilhando/.test(text(p)));
-  return part('m4f-s3',2,el('h2',{class:'m4p1-sub'},text(heading)),
-    sub?el('h3',{class:'m4p5-sr'},text(sub)):null,el('p',{},intro),
-    questionsAccordion(items),
-    el('div',{class:'m4f-answer'},field,el('div',{class:'m4f-answer-row'},info,copy)));
+  const labels=['Pergunta 1.','Pergunta 2.','Navegue pelas postagens.'];
+  // Mesmo cartão dos fóruns dos outros módulos: rótulo, título, enunciado, lista de perguntas, campo e botão.
+  const list=el('ul',{class:'forum-steps'},...items.map((t,i)=>el('li',{},el('strong',{},labels[i]||`Pergunta ${i+1}.`),' '+t)));
+  lead.replaceWith(el('p',{style:lead.getAttribute('style')||''},intro),list);
+  return part('m4f-s3',2,el('h2',{class:'m4p1-sub'},text(heading)),card);
 }
 
 export function composeM4SuaVez(body,screen){
@@ -97,7 +67,7 @@ export function composeM4SuaVez(body,screen){
   const stepCards=steps.map(([h,t],i)=>el('li',{class:'m4f-step'},
     el('div',{class:'m4f-step-head'},el('span',{class:'m4f-num','aria-hidden':'true'},String(i+1)),el('h3',{},h)),
     el('p',{},t),
-    i===0?el('a',{class:'m4f-step-link',href:'https://clic.tltlab.org/unidades/linha-do-tempo-na-idade-media/',target:'_blank',rel:'noopener noreferrer'},'Acessar os materiais no CLIC',el('span',{'aria-hidden':'true'},' →')):null));
+    i===0?el('a',{class:'m4f-step-link',href:'https://clic.tltlab.org/unidades/linha-do-tempo-na-idade-media/',target:'_blank',rel:'noopener noreferrer'},'Acessar material',el('span',{'aria-hidden':'true'},' →')):null));
   const ideaCards=ideas.map(([h,t],i)=>el('li',{class:'m4f-idea',style:`--c:${['#dfe6f5','#e3f1e4','#fdf3cf'][i]}`},el('h3',{},h),el('p',{},t)));
   const parts=[
     part('m4f-s1',0,el('h2',{class:'m4p1-sub'},h1Text),
@@ -125,12 +95,42 @@ export function composeM4Bastidores(body,screen,data){
     return h&&p?[flat(h),flat(p)]:null;
   }).filter(Boolean);
   if(!heading||slides.length!==4)return false;
-  const names=['Do Landbot às revoltas','Linhas do tempo não tão lineares','Daí surge o Novelo','A sequência segue viva'];
-  const thread=at=>el('div',{class:'m4f-thread','aria-hidden':'true'},el('span',{class:'m4p1-thread'}),...[0,1,2,3].map(i=>{
-    const b=bolota(i,'m4p1-bolota m4f-station');if(i!==at)b.classList.add('m4f-off');return b;
-  }));
-  const parts=slides.map(([title,paragraph],i)=>part('m4f-b',i,thread(i),el('h2',{class:'m4p1-sub'},title),el('p',{class:'m4f-body'},paragraph)));
-  return mountStepScreen(body,heading,{names,parts,label:'Bastidores',total:'quatro',modifier:'m4f'});
+  // Quatro cartões grandes empilhados, um aberto por vez (o ativo mostra o texto inteiro). Continuar e Voltar percorrem os cartões,
+  // como nas demais telas-passo, e só saem da tela depois do último ou antes do primeiro.
+  const tones=[['#e6e7f2','#a5a7ce'],['#dcecf1','#6ea4b7'],['#fdf3cf','#e9bf49'],['#f8e0d6','#d75930']];
+  let current=-1,progress=null,base=0;
+  const cards=slides.map(([title,paragraph],i)=>{
+    const button=el('button',{type:'button',class:'plain m4f-bcard-toggle',id:`m4f-b-${i}-btn`,'aria-expanded':'false','aria-controls':`m4f-b-${i}-panel`},
+      el('span',{class:'m4f-num','aria-hidden':'true'},String(i+1)),el('span',{class:'m4f-bcard-title'},title),el('span',{class:'m4p4-plus','aria-hidden':'true'}));
+    const panel=el('div',{class:'m4f-bcard-panel',id:`m4f-b-${i}-panel`,role:'region','aria-labelledby':`m4f-b-${i}-btn`,hidden:''},el('p',{},paragraph));
+    const card=el('li',{class:'m4f-bcard',style:`--bg:${tones[i][0]};--ac:${tones[i][1]}`},el('h2',{class:'m4f-bcard-head'},button),panel);
+    button.addEventListener('click',()=>go(i));
+    return {card,button,panel};
+  });
+  const list=el('ol',{class:'m4f-bacc','aria-label':'Quatro estações dos bastidores da sequência'},...cards.map(c=>c.card));
+  const root=el('section',{class:'m4p1 m4f m4f-bast','aria-label':'Bastidores da sequência, em quatro estações'},list);
+  function go(next,animate=true){
+    if(next<0||next>=cards.length||next===current)return;
+    current=next;
+    cards.forEach((c,i)=>{
+      const on=i===next;
+      c.button.setAttribute('aria-expanded',String(on));
+      if(on)c.button.setAttribute('aria-current','step');else c.button.removeAttribute('aria-current');
+      c.panel.hidden=!on;c.card.classList.toggle('open',on);
+    });
+    if(!progress){progress=root.closest('.reading')?.querySelector('.composition-position progress')||null;if(progress)base=Number(progress.getAttribute('value'));}
+    if(progress)progress.value=base-1+(current+1)/cards.length;
+    if(animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)cards[next].panel.animate([{opacity:0},{opacity:1}],{duration:220,easing:'ease-out'});
+  }
+  root.goPart=go;root.partIndex=()=>current;root.partCount=cards.length;
+  let cameBack=false;
+  try{cameBack=Date.now()-Number(sessionStorage.getItem('clic-avamec:m4-voltou')||0)<4000;sessionStorage.removeItem('clic-avamec:m4-voltou');}catch{}
+  go(cameBack?cards.length-1:0,false);
+  queueMicrotask(()=>{if(!progress){progress=root.closest('.reading')?.querySelector('.composition-position progress')||null;if(progress)base=Number(progress.getAttribute('value'));}if(progress)progress.value=base-1+(current+1)/cards.length;});
+  heading.classList.add('m4p1-heading');
+  body.classList.add('m4-passo1-screen','m4f-bastidores-screen');
+  body.replaceChildren(el('div',{class:'m4p1-head'},heading),root);
+  return true;
 }
 
 /* ---------- M4-31: O que levamos ---------- */

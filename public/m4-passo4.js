@@ -62,14 +62,25 @@ function flow(){
   const links=svg('svg',{class:'m4p4-links',viewBox:'0 0 860 238',preserveAspectRatio:'none',focusable:'false'},
     ['M194,138 C222,138 222,105 250,105','M440,72 H500','M690,72 H755.5 V140'].map(d=>
       svg('path',{d,fill:'none',stroke:'#9ca3af','stroke-width':'2','vector-effect':'non-scaling-stroke'})));
-  const art=el('div',{class:'m4p4-flow-art','aria-hidden':'true'},links,
+  const art=el('div',{class:'m4p4-flow-art m4p4-flow-h','aria-hidden':'true'},links,
     block({x:24,y:70,w:170,h:70,color:'#10b981',label:'Início',lines:[[42,120]]}),
     block({x:250,y:30,w:190,h:84,color:'#3b82f6',label:'Mensagem',lines:[[42,140],[58,110]]}),
     block({x:500,y:30,w:190,h:84,color:'#fb923c',label:'Pergunta aberta',lines:[[42,140],[58,110]]}),
     block({x:643,y:140,w:190,h:70,color:'#3b82f6',label:'Mensagem',lines:[[42,140]],fresh:true}),
     el('span',{class:'m4p4-flow-note',style:`left:${pct(24,860)};top:${pct(148,238)}`},'projeto-base funcional'),
     el('span',{class:'m4p4-flow-tag',style:`left:${pct(250,860)};top:${pct(198,238)}`},'blocos acrescentados pela turma'));
-  return el('figure',{class:'m4p4-flow'},art,el('figcaption',{class:'m4p4-sr'},NOVELO_FIG_ALT));
+  return el('figure',{class:'m4p4-flow'},art,flowVertical(),el('figcaption',{class:'m4p4-sr'},NOVELO_FIG_ALT));
+}
+// Versão vertical do mesmo fluxo, exibida só no celular (mobile-m4.css); no desktop fica escondida.
+function flowVertical(){
+  const node=(color,label,fresh)=>el('div',{class:`m4p4-vblk ${fresh?'m4p4-vblk-new':''}`,style:`--hc:${color}`},
+    el('span',{class:'m4p4-vblk-head'},label),el('span',{class:'m4p4-vblk-line'}),el('span',{class:'m4p4-vblk-line m4p4-vblk-short'}));
+  const join=()=>el('span',{class:'m4p4-vjoin'});
+  return el('div',{class:'m4p4-flow-v','aria-hidden':'true'},
+    el('div',{class:'m4p4-vgroup'},node('#10b981','Início'),join(),node('#3b82f6','Mensagem'),join(),node('#fb923c','Pergunta aberta'),
+      el('span',{class:'m4p4-flow-note'},'projeto-base funcional')),
+    el('span',{class:'m4p4-vjoin m4p4-vjoin-long'}),node('#3b82f6','Mensagem',true),
+    el('span',{class:'m4p4-flow-tag m4p4-vtag'},'blocos acrescentados pela turma'));
 }
 function partTwo(title,first,second){
   return el('div',{class:'m4p1-part m4p4-part-2','data-part':'1',hidden:''},

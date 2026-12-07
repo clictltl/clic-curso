@@ -1,65 +1,71 @@
-/* M3-09: exemplo em três passos, lista à esquerda e texto à direita */
-.m3s{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px 48px;align-items:start;width:100%;margin-top:6px}
-.m3s-stack{position:relative;width:100%;max-width:220px;aspect-ratio:300/405;margin-top:44px}
-.m3s .m3s-item{position:absolute;left:0;top:calc(var(--i)*21.2%);width:100%;padding:0;border:0;background:none!important;cursor:pointer;opacity:1;filter:grayscale(1) contrast(.3) brightness(1.6);z-index:calc(10 - var(--i));transition:translate .4s cubic-bezier(.34,1.3,.64,1),filter .3s}
-.m3s-shape{display:block}
-.m3s-shape svg{display:block;width:100%;height:auto}
-.m3s-num{position:absolute;left:-4px;top:30%;z-index:2;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#e6e6e6;color:#555;font-size:16px;font-weight:600}
-.m3s .m3s-item[aria-pressed="true"]{opacity:1;translate:8px -14px;filter:drop-shadow(0 12px 10px rgb(0 0 0 / .16));z-index:20}
-.m3s-art{position:absolute;left:28%;top:calc(var(--i)*21.2% - 14.4%);width:44%;aspect-ratio:132/143;z-index:40;pointer-events:none;opacity:1;filter:grayscale(1) contrast(.3) brightness(1.6);transition:translate .4s cubic-bezier(.34,1.3,.64,1),filter .3s}
-.m3s-art svg{display:block;width:100%;height:100%}
-.m3s-art.on{filter:none;translate:8px -14px}
-.m3s .m3s-item[aria-pressed="true"] .m3s-num{background:#d75930;color:#fff}
+/* M3-09: exemplo prático no padrão de tela-passo (conteúdo à esquerda e submenu vertical à direita). */
+.m3s{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:40px;align-items:start;width:100%;margin-top:8px}
+.m3s-main{min-width:0}
+.m3s-count{display:none}
+.m3s-panel{min-width:0}
 
-.m3s .m3s-item:focus-visible{outline:3px solid #2a4687;outline-offset:4px;border-radius:6px}
-.m3s .m3s-item[data-invite]{animation-name:invite-glow;animation-duration:2.6s}
-.m3s-panel{min-width:0;padding-top:0}
-.m3s-copy [data-name="Lista com bolotas"]{gap:8px!important}
-.m3s-copy [data-name="Lista com bolotas"] p{font-size:16px!important;line-height:1.4!important}
-.m3s-copy{display:flex;flex-direction:column;gap:10px}
-.m3s-copy h2{margin:0;font-size:24px;font-weight:500;line-height:1.2}
-.m3s-copy .m3s-sub{margin:4px 0 -2px;font-size:19px;font-weight:600;color:var(--cor-titulo,#2b2b2b)}
-.m3s-copy>*{max-width:720px}
-.m3s-copy p{margin:0;font-size:17px;line-height:1.5}
-/* Habilidade em cartão, sem espaço sobrando */
-.m3s-copy [data-name="Citação em destaque"]{padding:14px 22px!important;gap:4px!important;border-radius:20px!important;width:100%!important}
+/* Submenu vertical das partes à direita (mesmo padrão das telas-passo do Módulo 4) */
+.m3s-index ol{position:relative;list-style:none;margin:0;padding:0}
+.m3s-index ol::before{content:"";position:absolute;left:7px;top:14px;bottom:14px;width:2px;background:#d6e4ea}
+.m3s-index li{margin:0;padding:0}
+.m3s-index .m3s-index-item{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:48px;padding:6px 0;border:0;background:none;color:#57575a;font:inherit;font-size:15.5px;line-height:1.35;text-align:left;cursor:pointer;border-radius:8px}
+.m3s-index .m3s-index-item:hover .m3s-index-label{color:var(--cor-titulo,#2b2b2b)}
+.m3s-index .m3s-index-item:focus-visible{outline:3px solid #2a4687;outline-offset:3px}
+.m3s-dot{position:relative;flex:none;display:block;box-sizing:border-box;width:12px;height:12px;margin:0 2px;border-radius:50%;background:#fff;border:1.5px solid #9ab9c6}
+.m3s-index-item.on .m3s-dot{width:16px;height:16px;margin:0;background:#2a4687;border-color:#2a4687}
+.m3s-index-item.on .m3s-index-label{font-weight:700;color:var(--cor-titulo,#2b2b2b)}
+
+/* Conteúdo à esquerda, alinhado ao título com respiro vertical confortável */
+.m3s-copy{display:flex;flex-direction:column;gap:clamp(16px,2.8vh,28px)}
+.m3s-copy>*{max-width:740px}
+.m3s-copy h2{margin:0;font-size:24px;font-weight:500;line-height:1.25;color:var(--cor-titulo,#2b2b2b)}
+.m3s-copy .m3s-sub{margin:4px 0 -6px;font-size:19px;font-weight:600;color:var(--cor-titulo,#2b2b2b)}
+.m3s-copy p{margin:0;font-size:18px!important;line-height:1.6!important;color:var(--cor-texto,#3a3a3b)}
+.m3s-copy [data-name="Lista com bolotas"]{gap:12px!important}
+.m3s-copy [data-name="Lista com bolotas"] p{font-size:17px!important;line-height:1.55!important}
+
+/* Habilidade em cartão */
+.m3s-copy [data-name="Citação em destaque"]{padding:20px 24px!important;gap:6px!important;border-radius:20px!important;width:100%!important}
 .m3s-copy [data-name="Citação em destaque"] p{width:auto!important}
-.m3s-copy [data-name="Citação em destaque"] p:last-of-type{font-size:18px!important;line-height:1.4!important;font-weight:400!important}
+.m3s-copy [data-name="Citação em destaque"] p:first-of-type{font-size:17px!important;font-weight:600!important}
+.m3s-copy [data-name="Citação em destaque"] p:last-of-type{font-size:18px!important;line-height:1.5!important;font-weight:400!important}
 .m3s-copy [data-name="Citação em destaque"] [data-name="bolinha de canto"],.m3s-copy [data-name="Citação em destaque"] img{display:none!important}
-.m3s-copy [data-name="Frase em destaque (compacta)"],.m3s-copy [data-name="Frase em destaque (compacta)"]>*{background:none!important;padding:0!important;border-radius:0!important}
-.m3s-copy [data-name="Frase em destaque (compacta)"]{border:0!important;padding:0!important}
-.m3s-copy [data-name="Frase em destaque (compacta)"] [data-name="barra"]{display:none!important}
-.m3s-copy [data-name="Frase em destaque (compacta)"] p{font-size:17px!important;line-height:1.5!important;font-weight:400!important}
-@media(max-width:900px){
-  .m3s{grid-template-columns:1fr;gap:16px;margin-top:8px}
-  .m3s-art{display:none}
-  .m3s-stack{display:flex;gap:6px;max-width:none;aspect-ratio:auto;padding:14px 0 6px;margin-top:0}
-  .m3s .m3s-item{position:relative;top:auto;flex:1;min-width:0}
-  .m3s .m3s-item[aria-pressed="true"]{translate:0 -8px}
-  .m3s-num{left:50%;top:22%;translate:-50% 0;width:22px;height:22px;font-size:13px}
-  .m3s-copy h2{font-size:22px}
-  .m3s-copy p{font-size:17px}
-}
 
+/* Ponte pedagógica e frase de fechamento: limpos e alinhados à esquerda */
+.module-view .screen-body .m3s-copy [data-name="Frase em destaque (compacta)"],.module-view .screen-body .m3s-copy [data-name="Frase em destaque (compacta)"]>*{background:none!important;padding:0!important;border-radius:0!important}
+.module-view .screen-body .m3s-copy [data-name="Frase em destaque (compacta)"]{border:0!important;padding:0!important;margin:0!important;gap:0!important}
+.module-view .screen-body .m3s-copy [data-name="Frase em destaque (compacta)"]>[data-name="barra"]{display:none!important}
+.module-view .screen-body .m3s-copy [data-name="Frase em destaque (compacta)"] p{font-size:18px!important;line-height:1.6!important;font-weight:400!important;text-align:left!important;color:var(--cor-texto,#3a3a3b)!important;margin:0!important;padding:0!important}
+.m3s-closing{padding-top:4px;border-left:4px solid #5c9bb0;padding-left:18px}
+.m3s-closing p{font-weight:500!important;color:var(--cor-titulo,#2b2b2b)!important}
 
 /* Passo 4: três jeitos de fechar, em carrossel */
-.m3s-way{display:flex;gap:14px;align-items:flex-start;padding:14px 20px;border-radius:16px;background:#eef6f9;border:1px solid #cfe3ea;min-height:172px}
+.m3s-copy>.m3s-carousel,.m3s-copy>.m3s-closing{max-width:none}
+.m3s-carousel{position:relative;display:block}
+.m3s-way{display:flex;gap:16px;align-items:flex-start;padding:18px 28px 38px;border-radius:18px;background:#eef6f9;border:1px solid #cfe3ea;min-height:150px}
 .m3s-way img{flex:none;width:30px;height:30px;margin-top:2px}
-.m3s-way strong{display:block;margin-bottom:4px;font-size:18px;font-weight:600}
-.m3s-way p{font-size:16px!important;line-height:1.45!important}
-.m3s-carousel{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;gap:10px;align-items:center}
-.m3s-carousel .m3s-dots{grid-column:2;justify-content:center;margin-top:-2px}
-.m3s-carousel button{width:40px;height:40px;padding:0;border:1.5px solid #2b2b2b;border-radius:50%;background:#fff!important;font:inherit;font-size:24px;line-height:1;font-weight:600;cursor:pointer}
+.m3s-way strong{display:block;margin-bottom:6px;font-size:18px;font-weight:600;color:var(--cor-titulo,#2b2b2b)}
+.m3s-way p{font-size:16.5px!important;line-height:1.5!important}
+.m3s-carousel button{position:absolute;top:50%;z-index:3;box-sizing:border-box;width:34px!important;height:34px!important;min-width:0!important;min-height:0!important;margin-top:-17px;padding:0!important;border:1.5px solid #2b2b2b;border-radius:50%;background:#fff!important;font:inherit;font-size:20px;line-height:1;font-weight:600;cursor:pointer}
 .m3s-carousel button[aria-disabled="true"]{opacity:.35;cursor:default}
+.m3s[data-part="5"] .m3s-copy{gap:18px}
+.m3s[data-part="5"] .m3s-copy .m3s-sub{margin-bottom:-4px}
+.m3s-carousel .m3s-prev{left:-17px}
+.m3s-carousel .m3s-next{right:-17px}
+.m3s-carousel .m3s-dots{position:absolute;left:0;right:0;bottom:12px;justify-content:center;margin:0;z-index:2}
 .m3s-dots{display:flex;gap:8px}
 .m3s-dots i{width:10px;height:10px;border-radius:50%;background:#cfcfcf;transition:background .25s,scale .25s}
 .m3s-dots i.on{background:#d75930;scale:1.25}
 
-/* Passo 4 com intro e carrossel na mesma parte: texto um pouco mais justo para caber sem rolagem */
-@media(min-width:901px){.m3s[data-part="5"] .m3s-copy p:not(.m3s-way p){font-size:16px!important;line-height:1.4!important;margin-bottom:4px!important}.m3s[data-part="5"] .m3s-way{min-height:150px;padding:12px 18px}}
+@media(min-width:801px) and (max-width:1360px){
+  .m3s{grid-template-columns:minmax(0,1fr) 168px;gap:28px}
+}
 
-/* Ponte pedagógica: texto normal, alinhado à esquerda com o título */
-.m3s .m3s-copy [data-name="Frase em destaque (compacta)"]{padding-left:0!important;margin-left:0!important;border-left:0!important}
-.m3s .m3s-copy [data-name="Frase em destaque (compacta)"] p{font-size:17px!important;line-height:1.5!important;margin:0!important;padding:0!important}
-@media(min-width:901px){.m3s[data-part="5"] .m3s-carousel .m3s-dots{grid-row:1;align-self:end;margin:0 0 8px}.m3s[data-part="5"] .m3s-way{padding-bottom:28px;min-height:140px}.m3s[data-part="5"] .m3s-copy h2{margin-bottom:6px}}
-@media(min-width:901px){.m3s[data-part="5"] .m3s-carousel .m3s-prev{grid-column:1;grid-row:1}.m3s[data-part="5"] .m3s-carousel .m3s-slide{grid-column:2;grid-row:1}.m3s[data-part="5"] .m3s-carousel .m3s-next{grid-column:3;grid-row:1}.m3s[data-part="5"] .m3s-carousel .m3s-dots{grid-column:2;grid-row:1;z-index:2}}
+@media(max-width:800px){
+  .m3s{display:block;margin-top:0}
+  .m3s-index{display:none}
+  .m3s-count{display:block;margin:0 0 12px;font-size:14px!important;font-weight:600;color:#57575a}
+  .m3s-copy h2{font-size:22px}
+  .m3s-copy p{font-size:17px!important}
+}
+.module-view .screen-body .m3s-copy .m3s-closing p{font-weight:500!important;color:var(--cor-titulo,#2b2b2b)!important}

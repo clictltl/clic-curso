@@ -36,7 +36,12 @@ function partTwo(title,first,second){
   const track=el('div',{class:'m4p5-track'},el('span',{class:'m4p5-band'}),...cols);
   const legend=el('div',{class:'m4p5-legend'},...TRACE_NAMES.map((name,i)=>el('span',{class:'m4p5-label m4p5-key'},el('span',{class:'m4p5-swatch',style:`background:${TRACE[i]}`}),name)));
   const art=el('div',{class:'m4p5-panel m4p5-panel-track',role:'img','aria-label':ALT_TRACK},track,legend);
-  return part(1,[sr(title),el('p',{},first),el('p',{},second),art]);
+  // Versão vertical para o celular (mobile-m4.css): uma linha por aula, com a faixa à esquerda.
+  const rows=[1,2,3,4,5,6].map(n=>el('li',{class:'m4p5-vrow'},el('span',{class:'m4p5-vtick'}),el('span',{class:'m4p5-label m4p5-vname'},`Aula ${n}`),
+    el('span',{class:'m4p5-traces'},...TRACE.map(color=>el('span',{class:'m4p5-trace',style:`background:${color}`})))));
+  const vlegend=el('div',{class:'m4p5-legend'},...TRACE_NAMES.map((name,i)=>el('span',{class:'m4p5-label m4p5-key'},el('span',{class:'m4p5-swatch',style:`background:${TRACE[i]}`}),name)));
+  const vertical=el('div',{class:'m4p5-panel m4p5-panel-vtrack','aria-hidden':'true'},el('ol',{class:'m4p5-vlist'},...rows),vlegend);
+  return part(1,[sr(title),el('p',{},first),el('p',{},second),art,vertical]);
 }
 
 // Parte 3: dois cartões de depuração e a linha do autor com as duas perguntas.
@@ -91,7 +96,16 @@ function partFive(title,first,last){
   const labels=RINGS.map((text,i)=>el('span',{class:'m4p5-label m4p5-ring-label',style:`left:${pct(393,BOX[0])};top:${pct(ys[i],BOX[1])}`},text));
   const panel=el('div',{class:'m4p5-panel m4p5-panel-rings',role:'img','aria-label':ALT_RINGS},
     el('div',{class:'m4p5-rings-box'},art,...labels),el('span',{class:'m4p5-label m4p5-dark m4p5-dark-corner'},'Aula 6'));
-  return part(4,[sr(title),el('p',{},first),panel,el('p',{},last)]);
+  // Versão vertical para o celular (mobile-m4.css): três linhas, cada uma com os anéis e o anel da linha em destaque.
+  const ringIcon=i=>{
+    const fills=[['#fdf3cf','#e9bf49'],['#e3f1e4','#50a554'],['#e8e8f7','#a8a4d8']],radii=[8,15,22];
+    return svg('svg',{class:'m4p5-vring-icon',viewBox:'0 0 48 48',focusable:'false','aria-hidden':'true'},
+      ...[2,1,0].map(k=>svg('circle',{cx:24,cy:24,r:radii[k],fill:k===i?fills[k][0]:'#fff',stroke:k===i?fills[k][1]:'#d9d9de','stroke-width':k===i?2.5:1.5})));
+  };
+  const vertical=el('div',{class:'m4p5-panel m4p5-panel-vrings','aria-hidden':'true'},
+    el('span',{class:'m4p5-label m4p5-dark'},'Aula 6'),
+    ...RINGS.map((text,i)=>el('div',{class:'m4p5-vring'},ringIcon(i),el('span',{class:'m4p5-label m4p5-vring-label'},text))));
+  return part(4,[sr(title),el('p',{},first),panel,vertical,el('p',{},last)]);
 }
 
 const text=node=>node.textContent.trim();

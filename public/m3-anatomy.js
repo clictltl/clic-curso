@@ -30,7 +30,7 @@ export function composeM3Anatomy(body,screen,data){
   if(!heading||!intro||!subtitle||!lead||!carousel||cards.length!==4||cards.some(c=>!c.title||!c.body))return false;
   for(const node of [intro,subtitle,lead])node.removeAttribute('style');
   carousel.remove();
-  const hint=el('p',{class:'m3a-hint'},'Clique em uma lâmina para ver cada componente.');
+  const hint=el('p',{class:'m3a-hint'},'Clique em uma camada.');
   const introBlock=el('div',{class:'m3a-intro'},intro,subtitle,lead);
   const k=el('p',{class:'m3a-kicker'}),title=el('h3',{class:'m3a-title'}),text=el('p',{class:'m3a-body'});
   const card=el('div',{class:'m3a-card','aria-live':'polite'},k,title,text);

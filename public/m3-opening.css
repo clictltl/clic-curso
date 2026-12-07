@@ -1,15 +1,15 @@
-/* Abertura do Módulo 3: desenho como fundo, à direita, sem cobrir o texto */
+/* Abertura do Módulo 3: desenho como fundo, à direita, sem cobrir o texto nem os botões */
 .module-opening[data-module="3"] main{position:relative;overflow:hidden}
 .module-opening[data-module="3"] .composition-opening{position:static}
 .module-opening[data-module="3"] .opening-brands,.module-opening[data-module="3"] .opening-main,.module-opening[data-module="3"] .page-nav{position:relative;z-index:1}
 .module-opening[data-module="3"] .opening-main{grid-template-columns:minmax(0,540px);justify-content:start}
-.m3-open-art{position:absolute;right:0;top:0;height:100%;aspect-ratio:1/1;max-width:62%;pointer-events:none;z-index:0}
+.module-opening[data-module="3"] .m3-open-art{position:absolute;right:0;top:50%;transform:translateY(-50%);height:min(calc(100% - 168px),46vw,680px);width:auto;aspect-ratio:1/1;pointer-events:none;z-index:0}
 .m3-open-art svg{display:block;width:100%;height:100%;overflow:hidden}
 @media (max-width:900px){
-  .m3-open-art{position:relative;right:auto;top:auto;height:auto;width:100%;max-width:380px;margin:0 auto;z-index:0}
+  .module-opening[data-module="3"] .m3-open-art{position:relative;right:auto;top:auto;transform:none;height:auto;width:100%;max-width:380px;margin:0 auto;z-index:0}
   .module-opening[data-module="3"] .opening-main{grid-template-columns:1fr}
 }
-.module-opening[data-module="3"] .page-nav{justify-content:space-between;gap:20px;max-width:540px;margin:0;left:0;right:auto;align-self:flex-start}
-@media (max-width:900px){.module-opening[data-module="3"] .page-nav{max-width:none}}
-.module-opening[data-module="3"] .opening-brands{background:transparent;width:min(100%,1284px)}
+.module-opening[data-module="3"] .opening-brands{background:transparent;width:100%}
 .module-opening[data-module="3"] .reading,.module-opening[data-module="3"] .screen-body,.module-opening[data-module="3"] .composition-opening{width:100%;align-self:stretch}
+/* Nav em position:relative herdava left:50% do .page-nav fixo e empurrava "Vamos lá" para fora da tela */
+.module-opening[data-module="3"] .page-nav{left:auto;bottom:auto;right:auto}

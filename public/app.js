@@ -93,7 +93,7 @@ function renderNode(node){
     else if(label==='Abrir a sequência'||label==='Baixar materiais'){const msg=E('p',{class:'note-info'},'Link disponível em breve.');return msg;}
     else if(label.includes('Caramelo')){el.href='https://clic.tltlab.org/caramelo/';el.target='_blank';el.rel='noopener noreferrer';}
     else if(label.includes('Novelo')){el.href='https://clic.tltlab.org/app/novelo/editor';el.target='_blank';el.rel='noopener noreferrer';}
-    else if(label.startsWith('Copiar')){const b=E('button',{'data-copy':'true',type:'button'},'Copiar resposta');return b;}
+    else if(label.startsWith('Copiar')){const b=E('button',{'data-copy':'true',type:'button'},'Salvar anotação');return b;}
     else {el.removeAttribute('target');el.removeAttribute('rel');el.style.cursor='default';}
   }
   return el;
@@ -140,6 +140,14 @@ function axisCards(){
   });return list;
 }
 function attachNotes(container){
+  // Cartão de fórum: bolotas reais do CLIC no canto superior direito, vazando para fora do quadro (como em M1-05).
+  const forumCard=container.querySelector('[data-name^="Cartão de fórum"]');
+  if(forumCard&&!forumCard.querySelector('.forum-dots')){
+    const sets={1:['lilas','azul'],2:['vermelha','laranja'],3:['azul','lilas'],4:['amarela','laranja']};
+    const colors=sets[current?.module]||sets[1];
+    forumCard.classList.add('forum-card');
+    forumCard.prepend(E('div',{class:'forum-dots','aria-hidden':'true'},...colors.map((c,i)=>E('img',{src:`/assets/composicao/bolota-${c}.svg`,alt:'',width:i?40:48,height:i?36:44}))));
+  }
   // Figma field frames become native form controls with local persistence.
   const frames=[...container.querySelectorAll('[data-name]')].filter(n=>/^(campo|caixa de resposta)/i.test(n.dataset.name));
   for(const [i,frame]of frames.entries()){
@@ -163,33 +171,68 @@ function attachNotes(container){
     fields.at(-1).after(hint);
   }
   for(const button of container.querySelectorAll('[data-copy]'))button.addEventListener('click',async()=>{
+    // O texto já é guardado a cada tecla; o botão grava de novo no navegador e copia para a área de transferência.
     const value=fields.map((f,i)=>{const answer=f.value.trim();return answer&&current.code==='M3-18'?`${['Ano escolar','Habilidades','Artefato'][i]}: ${answer}`:answer;}).filter(Boolean).join('\n\n');
-    if(!value){notify('Escreva uma resposta antes de copiar.');fields[0]?.focus();return;}
-    try{await navigator.clipboard.writeText(value);notify('Resposta copiada. Você pode colá-la no fórum do AVAMEC.');}
-    catch{fields[0]?.focus();fields[0]?.select();notify('Selecione e copie o texto pelo menu do navegador.');}
+    if(!value){notify('Escreva sua anotação antes de salvar.');fields[0]?.focus();return;}
+    fields.forEach((f,i)=>saveStore(`nota:${current.code}:${f.dataset.note||'campo'}:${i}`,f.value));
+    try{await navigator.clipboard.writeText(value);notify(container.querySelector('.forum-card')?'Anotação salva neste navegador e copiada. Você pode colá-la no fórum do AVAMEC.':'Anotação salva neste navegador e copiada.');}
+    catch{fields[0]?.focus();fields[0]?.select();notify('Anotação salva neste navegador. Para copiá-la, selecione o texto e use o menu do navegador.');}
   });
 }
-function moduleRail(screen,position,total){
-  const rail=E('aside',{class:'module-rail','data-module':screen.module,'aria-label':`Navegação do módulo ${screen.module}`});
-  const brands=document.querySelector('.site-header .header-brands').cloneNode(true);
-  brands.querySelectorAll('.header-partner').forEach(node=>node.remove());
-  const heading=E('div',{class:'module-rail-course'},E('h2',{},DATA.courseTitle),E('p',{},'Neste módulo'));
-  const links=E('nav',{class:'module-rail-steps','aria-label':'Etapas do módulo'});
-  const screens=DATA.screens.filter(s=>s.module===screen.module),currentIndex=screens.indexOf(screen);
-  let active=0;
-  const entries=steps[screen.module]||[];
-  entries.forEach(([,code],i)=>{if(currentIndex>=screens.indexOf(byCode(code)))active=i;});
-  const names=screen.module===1?['O que é computação?','Por que ensinar computação?','O que ensinar: a BNCC Computação','Fórum','Saiba mais: história']:entries.map(([name])=>name);
-  entries.forEach(([,code],i)=>{
-    const target=byCode(code);if(!target)return;
-    const state=i===active?'current':visited.has(code)?'seen':'new';
-    const marker=state==='current'?DATA.markers.orange:state==='seen'?DATA.markers.green:DATA.markers.lilac;
-    const link=E('a',{href:target.path,'data-route':'','data-state':state},E('img',{src:marker,alt:'',width:24,height:24}),E('span',{},names[i]));
-    if(i===active)link.setAttribute('aria-current','step');
-    links.append(link);
+const MODULE_TINTS={1:'#e9eaf8',2:'#fee4e2',3:'#dceff6',4:'#f8eac6'};
+const moduleEntries=mod=>{
+  const list=steps[mod]||[];
+  if(mod===1)return [['O que é computação?','M1-01'],['Por que ensinar computação?','M1-06'],['O que ensinar: a BNCC Computação','M1-10'],['Fórum','M1-14'],['Saiba mais: história','M1-15-A']];
+  return list;
+};
+function bindExclusiveAccordions(container){
+  const items=[...container.querySelectorAll('details')];
+  for(const d of items){
+    d.addEventListener('toggle',()=>{if(d.open)for(const other of items)if(other!==d)other.open=false;});
+  }
+}
+function moduleRail(screen){
+  const rail=E('aside',{class:'module-rail','data-module':screen.module,'aria-label':'Navegação do curso'});
+  const collapse=E('button',{type:'button',class:'plain rail-collapse','aria-label':'Recolher menu lateral',title:'Recolher menu lateral','aria-expanded':'true'},
+    E('span',{class:'menu-icon','aria-hidden':'true'},E('i'),E('i'),E('i')));
+  const top=E('div',{class:'module-rail-top'},E('h2',{},DATA.courseTitle),collapse);
+  const groups=E('div',{class:'rail-groups'},E('a',{href:DATA.screens[0].path,'data-route':'',class:'rail-intro'},'Apresentação'));
+  for(const group of DATA.summary){
+    const screens=DATA.screens.filter(s=>s.module===group.module),position=screens.indexOf(screen);
+    const entries=moduleEntries(group.module);
+    const starts=entries.map(([,code])=>screens.indexOf(byCode(code)));
+    let active=-1;if(position>=0)starts.forEach((start,i)=>{if(position>=start)active=i;});
+    const details=E('details',{class:'rail-module'});
+    details.open=group.module===screen.module;
+    const name=E('span',{class:'rail-module-name'},group.title);
+    details.append(E('summary',{},E('span',{class:'summary-number','aria-hidden':'true'},group.module),name));
+    const links=E('nav',{class:'module-rail-steps','aria-label':`Etapas do módulo ${group.module}`});
+    entries.forEach(([title,code],i)=>{
+      const target=byCode(code);if(!target)return;
+      const seen=screens.slice(starts[i],starts[i+1]??screens.length).some(s=>visited.has(s.code));
+      const state=i===active?'current':seen?'seen':'new';
+      const marker=state==='current'?DATA.markers.orange:state==='seen'?DATA.markers.green:DATA.markers.lilac;
+      const link=E('a',{href:target.path,'data-route':'','data-state':state},E('img',{src:marker,alt:'',width:20,height:20}),E('span',{},title));
+      if(i===active)link.setAttribute('aria-current','step');
+      links.append(link);
+    });
+    details.append(links);groups.append(details);
+  }
+  bindExclusiveAccordions(groups);
+  const expand=E('button',{type:'button',class:'plain rail-expand','aria-label':'Abrir menu lateral',title:'Abrir menu lateral','aria-expanded':'false'},
+    E('span',{class:'menu-icon','aria-hidden':'true'},E('i'),E('i'),E('i')));
+  collapse.addEventListener('click',()=>{
+    document.body.classList.add('rail-collapsed');
+    try{sessionStorage.setItem('clic-rail-collapsed','1');}catch{}
+    expand.focus({preventScroll:true});
   });
-  const full=E('button',{type:'button',class:'plain module-rail-full','data-open-path':'','aria-haspopup':'dialog','aria-controls':'course-path','aria-expanded':'false'},'Ver percurso completo');
-  rail.append(brands,heading,links,full);return rail;
+  expand.addEventListener('click',()=>{
+    document.body.classList.remove('rail-collapsed');
+    try{sessionStorage.removeItem('clic-rail-collapsed');}catch{}
+    collapse.focus({preventScroll:true});
+  });
+  rail.append(top,groups);
+  return [rail,expand];
 }
 document.addEventListener('clic:open-modal',e=>openModal(e.detail.key,e.detail.trigger));
 function openModal(key,trigger=document.activeElement,start=0){
@@ -374,29 +417,35 @@ let pathReturnFocus=true,pathTrigger=null;
 function openPath(trigger=document.activeElement){
   hideTip();pathTrigger=trigger;pathReturnFocus=true;
   const context=current||byCode(readStore('ultima',null));
+  const activeMod=context?.module||0;
+  pathDialog.style.setProperty('--path-tint',MODULE_TINTS[activeMod]||'#f8f1e4');
   const groups=pathDialog.querySelector('.course-path-groups');
   groups.replaceChildren(routeLink(DATA.screens[0],'Apresentação'));
   for(const group of DATA.summary){
     const screens=DATA.screens.filter(s=>s.module===group.module),position=screens.indexOf(context);
-    const starts=group.items.map(([,code])=>screens.indexOf(byCode(code)));
+    const entries=moduleEntries(group.module);
+    const starts=entries.map(([,code])=>screens.indexOf(byCode(code)));
     let active=-1;if(position>=0)starts.forEach((start,i)=>{if(position>=start)active=i;});
-    const details=E('details',{class:'course-path-module'});details.open=position>=0;
+    const details=E('details',{class:'course-path-module'});
+    details.open=activeMod?group.module===activeMod:group.module===1;
     const name=E('span',{class:'course-path-module-name'},group.title);
     if(position>=0)name.append(E('span',{class:'course-path-module-current'},'Módulo atual'));
     details.append(E('summary',{},E('span',{class:'summary-number','aria-hidden':'true'},group.module),name));
     const list=E('ul',{class:'summary-topics'});
-    group.items.forEach(([title,code],i)=>{
+    entries.forEach(([title,code],i)=>{
+      const target=byCode(code);if(!target)return;
       const seen=screens.slice(starts[i],starts[i+1]??screens.length).some(s=>visited.has(s.code));
       const activeHere=i===active,state=activeHere?'current':seen?'seen':'new';
       const marker=activeHere?DATA.markers.orange:seen?DATA.markers.green:DATA.markers.lilac;
       const label=activeHere?'Você está aqui':seen?'Visitada':'A explorar';
-      const link=E('a',{href:byCode(code).path,'data-route':'','data-path-state':state},E('img',{src:marker,alt:'',width:24,height:24}),E('span',{},title,E('span',{class:'course-path-status'},label)));
+      const link=E('a',{href:target.path,'data-route':'','data-path-state':state},E('img',{src:marker,alt:'',width:20,height:20}),E('span',{},title,E('span',{class:'course-path-status'},label)));
       if(activeHere)link.setAttribute('aria-current','location');list.append(E('li',{},link));
     });
     details.append(list);groups.append(details);
   }
+  bindExclusiveAccordions(groups);
   document.querySelectorAll('[data-open-path]').forEach(b=>b.setAttribute('aria-expanded','true'));
-  prepareDisclosures(groups);pathDialog.showModal();
+  pathDialog.showModal();
 }
 pathDialog.querySelector('[data-close-path]').addEventListener('click',()=>pathDialog.close());
 pathDialog.addEventListener('close',()=>{
@@ -424,7 +473,7 @@ function renderCredits(){
 }
 function render(focus=true){
   clearCursoFimConfetti();
-  document.querySelector('.module-rail')?.remove();document.body.classList.remove('module-view','intro-page','module-opening');delete document.body.dataset.module;delete document.body.dataset.screen;
+  document.querySelector('.module-rail')?.remove();document.querySelector('.rail-expand')?.remove();document.body.classList.remove('module-view','intro-page','module-opening','rail-collapsed');delete document.body.dataset.module;delete document.body.dataset.screen;
   main.classList.remove('supplemental-page');
   main.querySelectorAll('.coloring-demo').forEach(n=>n.dispose?.());
   hideTip();if(modal.open)modal.close();
@@ -438,7 +487,7 @@ function render(focus=true){
     screen=DATA.screens.find(s=>s.code.toLowerCase()===clean)||byCode(aliases.find(alias=>alias.code.toLowerCase()===clean)?.target);
   }
   if(!screen){main.replaceChildren(E('div',{class:'summary-page'},E('h1',{},'Página não encontrada'),routeLink(DATA.screens[0],'Ir para o início')));return;}
-  if(location.pathname!==screen.path){history.replaceState({},'',screen.path);}
+  if(location.pathname!==screen.path){history.replaceState(history.state||{},'',screen.path);}
   current=screen;document.body.dataset.screen=screen.code;
   document.body.classList.toggle('intro-page',screen.module===0);
   document.querySelector('.course-path-label').textContent=screen.module===0?'Percurso':'Ver percurso';
@@ -447,7 +496,11 @@ function render(focus=true){
   main.classList.toggle('supplemental-page',screen.code==='M1-15-A');
   const last=readStore('ultima',null);visited.add(screen.code);saveStore('vistas',[...visited]);if(screen.code!=='E1')saveStore('ultima',screen.code);
   const moduleScreens=DATA.screens.filter(s=>s.module===screen.module),position=moduleScreens.indexOf(screen)+1;
-  if(railed)main.before(moduleRail(screen,position,moduleScreens.length));
+  if(railed){
+    const [rail,expand]=moduleRail(screen);
+    main.before(rail,expand);
+    try{if(sessionStorage.getItem('clic-rail-collapsed')==='1')document.body.classList.add('rail-collapsed');}catch{}
+  }
   const reading=E('article',{class:'reading','aria-label':screen.title});
   if(railed)reading.append(moduleContext(screen,titles[screen.module],position,moduleScreens.length));
   const body=E('div',{class:'screen-body'},...screen.body.map(renderNode));composeScreen(body,screen,DATA,screen.code==='E1'&&last?byCode(last):null);markInvites(body);reading.append(body);
@@ -455,33 +508,44 @@ function render(focus=true){
   const heading=body.querySelector('h1').innerText.replace(/\s+/g,' ').trim();
   document.title=(screen.code==='E1'?DATA.courseTitle:heading||screen.title)+' | CLIC';
   const idx=DATA.screens.indexOf(screen),nav=E('nav',{class:'page-nav','aria-label':'Navegação entre telas'});
-  if(idx>0)nav.append(routeLink(DATA.screens[idx-1],'Voltar',true));
+  // A Estrutura geral aberta por "Ver percurso completo" volta à tela de origem, guardada no estado do histórico (sobrevive a recarregar).
+  const overviewFrom=screen.code==='E4'&&typeof history.state?.pathFrom==='string'?DATA.screens.find(s=>s.path===history.state.pathFrom):null;
+  if(overviewFrom)nav.append(routeLink(overviewFrom,'Voltar',true));
+  else if(idx>0)nav.append(routeLink(DATA.screens[idx-1],'Voltar',true));
   if(idx<DATA.screens.length-1){const next=DATA.screens[idx+1];nav.append(routeLink(next,opening?'Vamos lá':screen.code==='E1'?'Começar':next.code==='F-01'||(next.module===0&&screen.module>0)?'Concluir curso':next.module!==screen.module&&next.module>0?`Ir para o Módulo ${next.module}`:'Continuar'));}
   else if(screen.code==='F-02')nav.append(E('a',{href:'https://clic.tltlab.org/',target:'_blank',rel:'noopener noreferrer',class:'pill'},'Conhecer o CLIC'));
   else nav.append(E('button',{type:'button',class:'pill','data-open-path':'','aria-haspopup':'dialog','aria-controls':'course-path','aria-expanded':'false'},'Ver percurso'));
   // Sem o menu de cima, o percurso desce para a própria tela e os créditos ficam no fim do curso (F-02).
   const pathButton=()=>E('button',{type:'button',class:'plain opening-path','data-open-path':'','aria-haspopup':'dialog','aria-controls':'course-path','aria-expanded':'false'},'Ver percurso completo');
+  // Na boas-vindas e nas aberturas, o link leva à Estrutura geral (E4) e guarda a tela de origem.
+  const overviewButton=()=>E('button',{type:'button',class:'plain opening-path','data-open-overview':''},'Ver percurso completo');
   if(screen.module===0){
     if(screen.code==='E1'){
-      const link=pathButton();link.classList.add('mock-link');body.querySelector('.hero-copy')?.append(link);
+      const link=overviewButton();link.classList.add('mock-link');body.querySelector('.hero-copy')?.append(link);
     }else if(screen.code==='F-02'){
       nav.lastElementChild.before(E('a',{href:'/creditos/','data-route':'',class:'plain opening-path'},'Créditos'));
-    }else if(idx<DATA.screens.length-1)nav.lastElementChild.before(pathButton());
+    }else if(screen.code==='F-01')nav.lastElementChild.before(overviewButton());
+    else if(idx<DATA.screens.length-1)nav.lastElementChild.before(pathButton());
   }
-  if(opening)nav.lastElementChild.before(E('button',{type:'button',class:'plain opening-path','data-open-path':'','aria-haspopup':'dialog','aria-controls':'course-path','aria-expanded':'false'},'Ver percurso completo'));
+  if(opening)nav.lastElementChild.before(overviewButton());
   if(screen.code!=='E1')reading.append(nav);
   const layout=E('div',{class:'layout no-aside'},reading);main.replaceChildren(layout);
-  attachNotes(body);attachTips(body,screen);tidyMarks(body);normalizeEmphasis(body);for(const el of body.querySelectorAll('[style]'))if(el.style.textDecorationLine.includes('underline'))el.style.textDecoration='none';prepareDisclosures(body);if(focus)main.focus();
+  attachNotes(body);attachTips(body,screen);tidyMarks(body);normalizeEmphasis(body);for(const el of body.querySelectorAll('[style]'))if(el.style.textDecorationLine.includes('underline'))el.style.textDecoration='none';prepareDisclosures(body);
+  // Telas com partes montadas sob demanda (M3-09) pedem os balões de novo a cada parte exibida.
+  body.addEventListener('clic:part-shown',()=>{attachTips(body,screen);for(const el of body.querySelectorAll('[style]'))if(el.style.textDecorationLine.includes('underline'))el.style.textDecoration='none';});
+  if(focus)main.focus();
 }
-function navigate(path,origin){
+function navigate(path,origin,state={}){
   if(isMoving())return;
   if(location.pathname===path){main.focus();return;}
   const target=DATA.screens.find(screen=>screen.path===path);
   const next=Boolean(current&&target)&&DATA.screens.indexOf(target)===DATA.screens.indexOf(current)+1;
-  transitionBetweenScreens(current?.code,target?.code,()=>{history.pushState({},'',path);render();scrollTo({top:0,behavior:'instant'});},{origin,next});
+  transitionBetweenScreens(current?.code,target?.code,()=>{history.pushState(state,'',path);render();scrollTo({top:0,behavior:'instant'});},{origin,next});
 }
 document.addEventListener('click',e=>{
   const trigger=e.target.closest('[data-open-path]');if(trigger){openPath(trigger);return;}
+  const overview=e.target.closest('[data-open-overview]');
+  if(overview){const target=DATA.screens.find(s=>s.code==='E4');if(target&&current)navigate(target.path,overview,{pathFrom:current.path});return;}
   const a=e.target.closest('a[data-route]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
   e.preventDefault();if(pathDialog.open){pathReturnFocus=false;pathDialog.close();}if(a.getAttribute('href')==='/sumario/'||a.getAttribute('href')==='/creditos/')backFromSummary=current;navigate(a.getAttribute('href'),a);
 });

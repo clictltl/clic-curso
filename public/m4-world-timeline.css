@@ -24,10 +24,9 @@
 .screen-body button.m4w-pill:hover .m4w-stem{border-left:2px solid var(--accent)}
 
 /* Estado selecionado: realça a faixa escolhida e seus traços até o eixo */
-.m4w.open button.m4w-pill[aria-pressed="false"]{opacity:.58}
-.m4w.open button.m4w-pill[aria-pressed="false"]:hover{opacity:.95}
-.m4w.open button.m4w-pill[aria-pressed="false"] .m4w-stem{opacity:.45}
-.screen-body button.m4w-pill[aria-pressed="true"]{z-index:4;opacity:1;transform:translateY(-2px);box-shadow:0 6px 14px rgb(45 45 46 / .16);border-width:2.5px}
+.m4w.open button.m4w-pill[aria-pressed="false"]{filter:saturate(.55) brightness(1.06) contrast(.82)}
+.m4w.open button.m4w-pill[aria-pressed="false"]:hover{filter:none}
+.screen-body button.m4w-pill[aria-pressed="true"]{z-index:1;opacity:1;transform:translateY(-2px);box-shadow:0 6px 14px rgb(45 45 46 / .16);border-width:2.5px}
 .screen-body button.m4w-pill[aria-pressed="true"] .m4w-stem{border-left:2.5px solid var(--accent);opacity:1}
 
 /* Eixo da Europa ocidental na base, reaproveitando os cinco marcos de M4-02 */

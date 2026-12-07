@@ -1,5 +1,5 @@
 /* M3-07: camadas soltas com setas */
-.m3f{display:flex;flex-direction:column;gap:8px;width:100%}
+.m3f{display:flex;flex-direction:column;gap:var(--g,28px);width:100%}
 .m3f-stage{position:relative;width:100%;max-width:1000px;aspect-ratio:1000/285}
 .m3f-arrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .m3f .m3f-layer{position:absolute;left:var(--x);top:var(--y);width:var(--w);padding:0;border:0;background:none!important;cursor:pointer;color:#555;font:inherit;transition:opacity .3s,translate .35s cubic-bezier(.34,1.3,.64,1),filter .3s}
@@ -7,11 +7,13 @@
 .m3f-shape svg{display:block;width:100%;height:auto}
 .m3f-name{display:block;margin-top:2px;font-size:clamp(12px,1.35vw,17px);line-height:1.25;text-align:center;font-weight:500}
 .m3f .m3f-layer[aria-pressed="false"]{filter:grayscale(1) contrast(.3) brightness(1.6)}
+@media(hover:hover){.m3f .m3f-layer:hover{translate:0 -6px;filter:drop-shadow(0 8px 8px rgb(0 0 0 / .14));color:var(--cor-titulo,#2b2b2b)}}
+.m3f .m3f-layer:active{translate:0 -2px}
 .m3f .m3f-layer[aria-pressed="true"]{opacity:1;translate:0 -10px;filter:drop-shadow(0 12px 10px rgb(0 0 0 / .16));color:var(--cor-titulo,#2b2b2b)}
 .m3f .m3f-layer[aria-pressed="true"] .m3f-name{font-weight:600}
 .m3f .m3f-layer:focus-visible{outline:3px solid #2a4687;outline-offset:4px;border-radius:6px}
 .m3f .m3f-layer[data-invite]{animation-name:invite-glow;animation-duration:2.6s}
-.m3f-band{min-height:0;padding:14px 24px;border-radius:20px;background:#eef6f9;border:1px solid #cfe3ea}
-.m3f-copy h2{margin:0 0 6px;font-size:22px;font-weight:600;line-height:1.25}
-.m3f-copy p{margin:0;font-size:17px;line-height:1.55;max-width:900px}
-@media(max-width:700px){.m3f-name{font-size:11px}.m3f-band{padding:14px 16px}.m3f-copy h2{font-size:19px}.m3f-copy p{font-size:16px}}
+.m3f-band{min-height:0;padding:26px 36px 28px;border-radius:20px;background:#eef6f9;border:1px solid #cfe3ea}
+.m3f-copy h2{margin:0 0 14px;font-size:22px;font-weight:600;line-height:1.25}
+.m3f-copy p{margin:0;font-size:18px;line-height:1.7;max-width:none;text-align:left}
+@media(max-width:700px){.m3f-name{font-size:11px}.m3f-band{padding:18px 20px}.m3f-copy h2{font-size:19px}.m3f-copy p{font-size:16px}}

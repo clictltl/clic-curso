@@ -44,14 +44,15 @@ export const emphasize=(text,phrases,className)=>{
   return parts.filter(part=>part!=='');
 };
 const arrow=(direction)=>{
-  // Seta de traço: horizontal para a direita, vertical para baixo ou para cima.
-  const paths={
-    right:['0 0 50 18','M1,9 H47 M40,2 L48,9 L40,16'],
-    down:['0 0 18 50','M9,1 V47 M2,40 L9,48 L16,40'],
-    up:['0 0 18 50','M9,49 V3 M2,10 L9,2 L16,10']
+  // Seta de traço: horizontal para a direita (curta ou longa), vertical para baixo ou para cima.
+  const spec={
+    right:['0 0 50 18','M1,9 H47 M40,2 L48,9 L40,16','2','right'],
+    wide:['0 0 96 34','M2,17 H91 M77,4 L92,17 L77,30','3.4','right'],
+    down:['0 0 18 50','M9,1 V47 M2,40 L9,48 L16,40','2','down'],
+    up:['0 0 18 50','M9,49 V3 M2,10 L9,2 L16,10','2','up']
   }[direction];
-  return svg('svg',{class:`m4p1-arrow m4p1-arrow-${direction}`,viewBox:paths[0],'aria-hidden':'true',focusable:'false'},
-    svg('path',{d:paths[1],fill:'none',stroke:'currentColor','stroke-width':'2','stroke-linecap':'round','stroke-linejoin':'round'}));
+  return svg('svg',{class:`m4p1-arrow m4p1-arrow-${spec[3]}`,viewBox:spec[0],'aria-hidden':'true',focusable:'false'},
+    svg('path',{d:spec[1],fill:'none',stroke:'currentColor','stroke-width':spec[2],'stroke-linecap':'round','stroke-linejoin':'round'}));
 };
 
 // Folha de papel: com linhas numeradas de 1 a 10 ou em branco (a terceira leva a linha do tempo).
@@ -120,7 +121,7 @@ function partFour(title,paragraph,closing){
   const circles=[null,0,null,1,2,null,null,3,4,null].map(color=>color==null?el('span',{class:'m4p1-gray'}):bolota(color,'m4p1-bolota m4p1-circle'));
   const drawing=el('div',{class:'m4p1-draw','aria-hidden':'true'},
     el('div',{class:'m4p1-draw-box'},el('span',{class:'m4p1-draw-label'},'vestígios'),el('div',{class:'m4p1-circles'},...circles)),
-    arrow('right'),
+    arrow('wide'),
     el('div',{class:'m4p1-draw-box m4p1-draw-narr'},colorTimeline(),el('span',{class:'m4p1-draw-label'},'narrativa')));
   return el('div',{class:'m4p1-part m4p1-part-4','data-part':'3',hidden:''},
     el('h2',{class:'m4p1-sub'},title),

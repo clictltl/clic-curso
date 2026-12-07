@@ -95,9 +95,11 @@ function launchConfetti(body){
   });
   const colors=['#a53237','#2a4687','#50a554','#e9bf49','#d75930','#8e86c6'];
   const shots=[
-    {t:0,ox:0.08,oy:1.02,tx:0.72,minRise:0.84,maxRise:1.12,spreadX:0.28,n:48},
-    {t:0.16,ox:0.92,oy:1.02,tx:0.28,minRise:0.84,maxRise:1.12,spreadX:0.28,n:48},
-    {t:0.46,ox:0.5,oy:1.02,tx:0.5,minRise:0.88,maxRise:1.15,spreadX:0.46,n:58}
+    {t:0,ox:0.08,oy:1.02,tx:0.72,minRise:0.86,maxRise:1.16,spreadX:0.3,n:68},
+    {t:0.16,ox:0.92,oy:1.02,tx:0.28,minRise:0.86,maxRise:1.16,spreadX:0.3,n:68},
+    {t:0.46,ox:0.5,oy:1.02,tx:0.5,minRise:0.9,maxRise:1.18,spreadX:0.48,n:78},
+    // Chuva leve vinda do topo, depois dos três jatos
+    {t:0.95,rain:true,n:64}
   ];
   const dragX=0.6,dragUp=0.2,dragDown=1.65,fadeWindow=0.45,maxDuration=3.6;
   const binCount=24,bins=new Uint8Array(binCount);
@@ -106,6 +108,19 @@ function launchConfetti(body){
   const fire=shot=>{
     const g=gravity(),x0=shot.ox*width,y0=shot.oy*height;
     for(let i=0;i<shot.n;i++){
+      if(shot.rain){
+        const kind=Math.floor(Math.random()*5);
+        parts.push({
+          x:width*(0.04+Math.random()*0.92),y:-height*(0.03+Math.random()*0.32),vx:(Math.random()-0.5)*140,vy:60+Math.random()*180,kind,
+          color:colors[Math.floor(Math.random()*colors.length)],
+          img:imgs[Math.floor(Math.random()*imgs.length)],
+          s:kind<=1?20+Math.random()*10:8+Math.random()*9,
+          rot:Math.random()*6.283,vr:(Math.random()-0.5)*12,
+          life:2.9+Math.random()*0.3,age:0,
+          canSettle:Math.random()<0.5,baseOffset:5+Math.random()*15,settling:false,settleAge:0,floorY:height-10
+        });
+        continue;
+      }
       const rise=height*(shot.minRise+Math.random()*(shot.maxRise-shot.minRise));
       const vy=-Math.sqrt(2*g*rise)*1.04;
       const tApex=(-vy/g)*0.93;
@@ -118,7 +133,7 @@ function launchConfetti(body){
         x:x0,y:y0,vx,vy,kind,
         color:colors[Math.floor(Math.random()*colors.length)],
         img:imgs[Math.floor(Math.random()*imgs.length)],
-        s:kind<=1?18+Math.random()*9:7+Math.random()*8,
+        s:kind<=1?20+Math.random()*10:8+Math.random()*9,
         rot:Math.random()*6.283,vr:(Math.random()-0.5)*14,
         life:canSettle?2.95+Math.random()*0.35:2.55+Math.random()*0.45,age:0,
         canSettle,baseOffset:5+Math.random()*15,settling:false,settleAge:0,floorY:height-10

@@ -46,10 +46,13 @@ function plain(node){
   return node.tag==='br'?' ':plain(node.children||[]);
 }
 
+const TLTL_SITE='https://tltlab.org/',TC_SITE='https://www.tc.columbia.edu/';
+const brandLink=(href,label,img)=>element('a',{class:'brand-link',href,target:'_blank',rel:'noopener noreferrer','aria-label':`${label} (abre em nova aba)`},img);
+
 function institutions(){
   return element('div',{class:'composition-institutions'},
-    element('img',{src:'/assets/logos/tltl.png',alt:'Transformative Learning Technologies Lab',width:300,height:79,class:'composition-tltl'}),
-    element('img',{src:'/assets/logos/tc-columbia.svg',alt:'Teachers College, Columbia University',width:270,height:43,class:'composition-tc'}));
+    brandLink(TLTL_SITE,'Transformative Learning Technologies Lab',element('img',{src:'/assets/logos/tltl.png',alt:'',width:300,height:79,class:'composition-tltl'})),
+    brandLink(TC_SITE,'Teachers College, Columbia University',element('img',{src:'/assets/logos/tc-columbia.svg',alt:'',width:270,height:43,class:'composition-tc'})));
 }
 
 export function moduleContext(screen,title,position,total){
@@ -73,8 +76,8 @@ function home(data,resume){
     element('p',{},element('a',{href:'https://clic.tltlab.org/',target:'_blank',rel:'noopener noreferrer'},'Computação Integrada ao Currículo'),element('br'),
       element('a',{href:'https://tltlab.org/',target:'_blank',rel:'noopener noreferrer'},'Transformative Learning Technologies Lab'),element('br'),'Teachers College, Columbia University'),
     element('div',{class:'hero-institution-marks'},
-      element('img',{src:'/assets/logos/tltl.png',alt:'Transformative Learning Technologies Lab',width:300,height:79,class:'hero-mark-tltl'}),
-      element('img',{src:'/assets/logos/tc-columbia.svg',alt:'Teachers College, Columbia University',width:270,height:43,class:'hero-mark-tc'})));
+      brandLink(TLTL_SITE,'Transformative Learning Technologies Lab',element('img',{src:'/assets/logos/tltl.png',alt:'',width:300,height:79,class:'hero-mark-tltl'})),
+      brandLink(TC_SITE,'Teachers College, Columbia University',element('img',{src:'/assets/logos/tc-columbia.svg',alt:'',width:270,height:43,class:'hero-mark-tc'}))));
   return element('div',{class:'composition-home'},
     element('div',{class:'hero-main'},copy,heroGraphArt()),credits);
 }
@@ -163,7 +166,8 @@ function overview(data){
   const cards=data.summary.map((group,index)=>{
     const card=element('section',{class:'overview-module','aria-labelledby':`overview-title-${index}`},
       element('span',{class:'overview-number','aria-hidden':'true'},String(index+1)),
-      element('h2',{id:`overview-title-${index}`},group.title),...topics[index].map(text=>element('p',{},text)));
+      element('h2',{id:`overview-title-${index}`},group.title),...topics[index].map(text=>element('p',{},text)),
+      element('a',{class:'pill secondary overview-go',href:`/modulo-${index+1}/abertura/`,'data-route':'','aria-label':`Ir para o Módulo ${index+1}: ${group.title}`},`Ir para o Módulo ${index+1}`));
     card.style.setProperty('--overview-color',MODULE_COLORS[index]);
     return card;
   });
@@ -545,6 +549,7 @@ function moduleTwo(body,code){
     const cards=items.map(([title,question],index)=>element('div',{class:'m2-criterion m2-criterion-'+['floor','ceiling','walls'][index]},element('h2',{},title),element('p',{},question)));
     intro.classList.add('m2-intro');
     list.replaceWith(element('div',{class:'m2-house'},art('casa-aberta.svg','Uma casa aberta: o piso com três pessoas entrando, quatro paredes separadas e o teto levantado.',590,640,'m2-house-art'),...cards));
+    body.append(element('p',{class:'m2-credit'},'Imagem adaptada da que aparece no vídeo ',element('a',{href:'https://youtu.be/Wilvp-_yEs4',target:'_blank',rel:'noopener noreferrer'},'“Piso baixo, teto alto e paredes amplas”'),', da Rede Brasileira de Aprendizagem Criativa.'));
   }
   if(code==='M2-12'){
     const [,intro,list,closing]=body.children;

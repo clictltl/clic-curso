@@ -1,12 +1,12 @@
-// M4-12: tela-passo do Passo 3, com três partes percorridas por Continuar e Voltar (mesmo esqueleto dos Passos 1 e 2).
+// M4-12: tela-passo do Passo 3, com duas partes percorridas por Continuar e Voltar (mesmo esqueleto dos Passos 1 e 2).
 // Reúne as antigas M4-12 e M4-13. O texto vem do curso.json, sem reescrita; só os nomes das partes
-// ("O confronto", "O mural" e "Vejo, Penso, Pergunto") são novos (aprovados). O título da antiga M4-13 fica no documento,
+// ("O confronto e o mural" e "Vejo, Penso, Pergunto") são novos (aprovados). O título da antiga M4-13 fica no documento,
 // escondido da vista, para leitores de tela. O carrossel "1 de 3" de M4-13 virou três abas (Vejo, Penso, Pergunto).
-// O trecho "Vejo, Penso, Pergunto" do parágrafo de abertura da parte 3 continua abrindo o modal M4-14 (rotinas de
+// O trecho "Vejo, Penso, Pergunto" do parágrafo de abertura da parte 2 continua abrindo o modal M4-14 (rotinas de
 // pensamento): o botão é o que o app.js já monta para esse trecho, e aqui só é reaproveitado.
 import {el,emphasize,mountStepScreen} from './m4-passo1.js';
 
-const PARTS=['O confronto','O mural','Vejo, Penso, Pergunto'];
+const PARTS=['O confronto e o mural','Vejo, Penso, Pergunto'];
 // Extensões ILUSTRATIVAS: o texto do curso não traz datas. As posições relativas replicam o desenho do Figma
 // (618:838 e 618:944), em porcentagem do trilho: início e largura. Não representam séculos reais.
 const SOCIEDADES=[
@@ -17,7 +17,7 @@ const SOCIEDADES=[
   {name:'Índia Medieval',color:'#e9bf49',start:20,width:60},
   {name:'Maias',color:'#d75930',start:0,width:65}
 ];
-// Sobreposição destacada na parte 3: do início da Europa feudal ao fim do Império de Gana, nas três primeiras faixas.
+// Sobreposição destacada na parte 2: do início da Europa feudal ao fim do Império de Gana, nas três primeiras faixas.
 const OVERLAP={start:25,width:30};
 const VARIANT='SlidesM413Desktop';
 
@@ -35,16 +35,10 @@ function mural(kind){
   return node;
 }
 
-function partOne(paragraph){
-  const sentences=paragraph.split(/(?<=\.)\s+/);
-  const texts=sentences.length===2?sentences:[paragraph];
+function partOne(confronto,muralText){
   return el('div',{class:'m4p1-part m4p3-part-1','data-part':'0',hidden:''},
-    ...texts.map((text,i)=>el('p',{class:'m4p3-body'},...(i===0?emphasize(text,['confronto direto com o incômodo pedagógico'],'m4p3-em'):[text]))));
-}
-
-function partTwo(paragraph){
-  return el('div',{class:'m4p1-part m4p3-part-2','data-part':'1',hidden:''},
-    el('p',{class:'m4p3-body'},...emphasize(paragraph,['faixas horizontais paralelas','extensão no painel corresponde exatamente aos séculos'],'m4p3-em')),
+    el('p',{class:'m4p3-body'},...emphasize(confronto,['confronto direto com o incômodo pedagógico'],'m4p3-em')),
+    el('p',{class:'m4p3-body'},...emphasize(muralText,['faixas horizontais paralelas','extensão no painel corresponde exatamente aos séculos'],'m4p3-em')),
     mural('large'));
 }
 
@@ -82,13 +76,13 @@ function tabs(items){
   return [list,cards];
 }
 
-function partThree(title,opening,link,items){
+function partTwo(title,opening,link,items){
   const parts=opening.textContent.split(link.textContent);
   link.removeAttribute('style');
   link.classList.add('m4p3-link');
   const lead=el('p',{class:'m4p3-body'},parts[0],link,parts.slice(1).join(link.textContent));
   const [list,cards]=tabs(items);
-  return el('div',{class:'m4p1-part m4p3-part-3','data-part':'2',hidden:''},
+  return el('div',{class:'m4p1-part m4p3-part-2','data-part':'1',hidden:''},
     hiddenTitle(title),lead,mural('small'),list,cards);
 }
 
@@ -112,9 +106,8 @@ export function composeM4Passo3(body,screen,data){
   if(!muralText.textContent.includes('faixas horizontais paralelas')||!opening.contains(link))return false;
 
   const parts=[
-    partOne(confronto.textContent.trim()),
-    partTwo(muralText.textContent.trim()),
-    partThree(subheads[0],opening,link,items)
+    partOne(confronto.textContent.trim(),muralText.textContent.trim()),
+    partTwo(subheads[0],opening,link,items)
   ];
-  return mountStepScreen(body,heading,{names:PARTS,parts,label:'Passo 3',total:'três',modifier:'m4p3'});
+  return mountStepScreen(body,heading,{names:PARTS,parts,label:'Passo 3',total:'duas',modifier:'m4p3'});
 }

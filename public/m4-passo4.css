@@ -61,10 +61,10 @@
 .m4p4-art{position:relative;width:100%;aspect-ratio:370/150;margin-bottom:12px}
 .m4p4-chip{position:absolute;display:inline-flex;align-items:center;box-sizing:border-box;height:28.7%;padding:0 14px;border:2px solid #50a554;border-radius:999px;background:#fff;color:#2b2b2b;font-size:14px;font-weight:500;line-height:1;white-space:nowrap}
 .m4p4-wire{position:absolute;left:0;right:0;top:92%;height:2.7%;min-height:3px;border-radius:2px;background:#50a554}
-.m4p4-axis{position:absolute;left:0;right:0;top:74.7%;height:2%;min-height:2px;background:#8a8a8a}
-.m4p4-strip{position:absolute;height:17.3%;border-radius:999px}
-.m4p4-cut{position:absolute;left:40.5%;top:0;width:2.2%;height:82.7%;border-radius:4px;background:#4a4a4a}
-.m4p4-year{position:absolute;left:31.9%;top:81.3%;width:24.3%;font-size:14px;font-weight:700;line-height:1.2;text-align:center;color:#2b2b2b}
+.m4p4-axis{position:absolute;left:0;right:0;top:74.7%;height:0;min-height:1px;background:#b4b4b4}
+.m4p4-strip{position:absolute;height:8%;border-radius:999px;opacity:.5}
+.m4p4-cut{position:absolute;left:40.5%;top:0;width:0;height:82.7%;border-left:1.5px dashed #8a8a8a;background:none}
+.m4p4-year{position:absolute;left:31.9%;top:81.3%;width:24.3%;font-size:13px;font-weight:500;line-height:1.2;text-align:center;color:#555}
 
 /* Altura livre: espaços e desenhos cedem antes do texto */
 @media(min-width:801px) and (max-width:1400px){

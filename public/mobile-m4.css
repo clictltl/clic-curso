@@ -1,0 +1,74 @@
+/* Módulo 4 em celular (até 650 px). Desktop preservado: as versões verticais ficam escondidas fora desta faixa. */
+.m4p4-flow-v,.m4p5-panel-vrings,.m4p5-panel-vtrack{display:none}
+
+@media(max-width:650px){
+  /* M4-06, parte 3: balões, linha e emojis com mais respiro */
+  .m4p1-react{gap:0;margin-top:10px}
+  .m4p1-track{height:48px;margin:20px 0}
+  .m4p1 .m4p1-bubble-1{margin-bottom:10px}
+  .m4p1 .m4p1-bubble-2{margin-top:10px}
+  .m4p1-face-1{right:-4px;bottom:-16px}
+  .m4p1-face-2{left:-4px;top:-16px}
+
+  /* M4-15, parte 2: fluxo vertical no lugar do desenho horizontal */
+  .m4p4-flow{overflow:visible}
+  .m4p4-flow .m4p4-flow-h{display:none}
+  .m4p4-flow-art{min-width:0}
+  .m4p4-flow-v{display:flex;flex-direction:column;align-items:center;box-sizing:border-box;width:100%;padding:22px 18px 22px;border-radius:16px;background:#f3f4f6;box-shadow:inset 0 0 0 1.5px #ddd}
+  .m4p4-vgroup{position:relative;display:flex;flex-direction:column;align-items:center;width:100%;box-sizing:border-box;padding:16px 14px 40px;border-radius:12px;background:rgb(255 255 255 / .55)}
+  .m4p4-vblk{position:relative;box-sizing:border-box;width:min(100%,230px);height:72px;border:1px solid #e5e7eb;border-radius:7px;background:#fff;overflow:hidden;box-shadow:0 1px 3px rgb(0 0 0 / .08)}
+  .m4p4-vblk-head{display:flex;align-items:center;height:28px;padding:0 10px;background:var(--hc);color:#1f2937;font-size:14px;font-weight:600;line-height:1}
+  .m4p4-vblk-line{position:absolute;left:10px;top:40px;width:62%;height:7px;border-radius:4px;background:#e5e7eb}
+  .m4p4-vblk-short{top:54px;width:46%}
+  .m4p4-vblk-new{border:2px dashed #d75930;box-shadow:none}
+  .m4p4-vjoin{display:block;width:2px;height:22px;background:#9ca3af}
+  .m4p4-vjoin-long{height:30px;margin-top:0;background:repeating-linear-gradient(#9ca3af 0 4px,transparent 4px 7px)}
+  .m4p4-vgroup .m4p4-flow-note{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:14px}
+  .m4p4-vtag{position:static;height:auto;margin-top:16px;padding:8px 14px;white-space:normal;text-align:center;line-height:1.25}
+
+  /* M4-15, parte 4: linha do tempo mais delicada em "Causalidade e simultaneidade" */
+  .m4p4-duo{gap:20px}
+  .m4p4-duo-card{padding:20px 18px 22px}
+  .m4p4-art{margin-bottom:16px}
+
+  /* M4-18, parte 3: teste cruzado com mais espaço e sem rolagem lateral */
+  .m4p5-panel-debug{padding:16px;gap:16px}
+  .m4p5-debugs{gap:16px}
+  .m4p5-debug{gap:14px;padding:16px 16px 18px}
+  .m4p5-art{height:52px;margin:4px 0}
+  .m4p5-debug .m4p5-dim-head{gap:12px}
+  .m4p5 .m4p5-debug .m4p5-card-title{font-size:20px;white-space:normal}
+  .m4p5-ask{gap:12px;padding:4px 2px 2px}
+  .m4p5-ask-top{flex-direction:column;align-items:flex-start;gap:10px;min-width:0}
+  .m4p5-ask-tags{flex-direction:column;align-items:stretch;gap:10px}
+  .m4p5-tag{white-space:normal;border-radius:18px;padding:8px 14px}
+  .m4p5-panel-debug,.m4p5-ask,.m4p5-ask-top{max-width:100%;min-width:0}
+
+  /* M4-18, parte 5: três anéis em versão vertical */
+  .m4p5-panel-rings{display:none}
+  .m4p5-panel-vrings{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:18px 18px 20px}
+  .m4p5-vring{display:flex;align-items:center;gap:16px;width:100%}
+  .m4p5-vring-icon{flex:none;width:52px;height:52px}
+  .m4p5 .m4p5-vring-label{font-size:17px;font-weight:600;color:var(--cor-titulo,#2b2b2b)}
+}
+
+/* Rótulo "Parte X de Y" das telas-passo (M3-09 e Módulo 4): respiro único entre rótulo, subtítulo e texto.
+   Vale até 800 px, faixa em que o rótulo aparece (no desktop ele fica escondido e nada muda). */
+@media(max-width:800px){
+  .screen-body .m4p1 .m4p1-count,.screen-body .m3s .m3s-count{margin-bottom:12px!important}
+  .screen-body .m4p1 .m4p1-sub{margin-bottom:4px!important}
+  .screen-body .m3s .m3s-copy .m3s-sub{margin-bottom:0!important}
+}
+
+/* M4-18, parte 2: gráfico das aulas em versão vertical, sem rolagem lateral */
+@media (max-width:650px){
+  .screen-body .m4p5-panel-track{display:none}
+  .screen-body .m4p5-panel-vtrack{display:flex;flex-direction:column;gap:18px;padding:20px 20px 18px}
+  .m4p5-vlist{position:relative;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:18px}
+  .m4p5-vlist::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:6px;border-radius:999px;background:#f0dfa8}
+  .m4p5-vrow{position:relative;display:flex;align-items:center;gap:14px;padding-left:0}
+  .m4p5-vtick{position:relative;z-index:1;flex:0 0 18px;width:18px;height:2px;margin-left:0;background:#2b2b2b;border-radius:1px}
+  .m4p5-vname{min-width:58px}
+  .m4p5-vrow .m4p5-traces{gap:6px}
+  .m4p5-panel-vtrack .m4p5-legend{flex-direction:column;gap:8px;padding-top:4px;border-top:1px solid #e1e2e6;padding-top:14px}
+}

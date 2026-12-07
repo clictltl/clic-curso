@@ -240,7 +240,7 @@ body.module-opening:has(.page-nav) main{padding-bottom:24px}
 .module-opening .layout.no-aside{display:flex;flex-direction:column;width:100%;max-width:1312px;margin:0 auto}
 .module-opening .reading,.module-opening .screen-body,.composition-opening{display:flex;flex-direction:column;flex:1;gap:24px}
 .opening-brands{background:var(--opening-tint);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.opening-logo{display:block;width:140px;height:84px;object-fit:contain}
+.opening-logo{display:block;width:76px;height:auto;object-fit:contain}
 .opening-brands .composition-institutions img{mix-blend-mode:multiply}
 .opening-main{display:grid;grid-template-columns:minmax(0,720px) minmax(0,500px);justify-content:space-between;align-items:center;gap:64px;flex:1}
 .opening-copy{display:flex;flex-direction:column;gap:16px}

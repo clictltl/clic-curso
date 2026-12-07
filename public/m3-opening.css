@@ -11,6 +11,5 @@
 }
 .module-opening[data-module="3"] .page-nav{justify-content:space-between;gap:20px;max-width:540px;margin:0;left:0;right:auto;align-self:flex-start}
 @media (max-width:900px){.module-opening[data-module="3"] .page-nav{max-width:none}}
-.module-opening[data-module="3"] .opening-brands{justify-content:flex-end}
+.module-opening[data-module="3"] .opening-brands{background:transparent;width:min(100%,1284px)}
 .module-opening[data-module="3"] .reading,.module-opening[data-module="3"] .screen-body,.module-opening[data-module="3"] .composition-opening{width:100%;align-self:stretch}
-.module-opening[data-module="3"] .opening-brands{width:min(100%,1284px)}

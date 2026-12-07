@@ -18,7 +18,7 @@ const part=(klass,i,kids)=>el('div',{class:`m4p1-part ${klass}`,'data-part':Stri
 export const F1_LEAD='Você percorreu quatro módulos, da pergunta sobre o que é computação até uma sequência didática vivida do começo ao fim.';
 const F1_FIVE='Cinco compreensões atravessam esses módulos.';
 const F1_LIVE='O curso termina aqui, mas a sequência continua com você.';
-export const F2_LEAD='O CLIC (Computação Integrada ao Currículo) é um projeto do Transformative Learning Technologies Lab, do Teachers College, Columbia University.';
+export const F2_LEAD='O CLIC é uma iniciativa do Transformative Learning Technologies Lab (Universidade Columbia) voltada à integração da computação na Educação Básica. Ancorado na BNCC Computação e no construcionismo, promove o codesenho de sequências didáticas interdisciplinares, ferramentas sob medida e formação de professores.';
 // Textos reaproveitados de M4-31 e M4-25.
 export const LIVING=['Uma sequência viva','O planejamento é um artefato aberto, que se reconstrói a cada nova turma.'];
 export const ACTIONS=[
@@ -28,14 +28,14 @@ export const ACTIONS=[
 ];
 // M3-17.
 export const SEQUENCES=[
-  {kind:'timeline',title:'Linha do tempo na Idade Média',text:'Aqui juntamos História e Computação para aprender mais sobre o conceito de linha do tempo e a história e acontecimentos de diferentes povos no período da Idade Média.'},
-  {kind:'grid',title:'Criando desenhos com o Caramelo',text:'Nesta sequência as crianças descobrem maneiras diferentes de criar algoritmos e desenhos divertidos usando o Caramelo, um cachorrinho que se move na malha quadriculada.'}
+  {kind:'timeline',title:'Linha do tempo na Idade Média',text:'Aqui juntamos História e Computação para aprender mais sobre o conceito de linha do tempo e a história e acontecimentos de diferentes povos no período da Idade Média.',href:'https://clic.tltlab.org/unidades/linha-do-tempo-na-idade-media/',label:'Conheça a unidade'},
+  {kind:'grid',title:'Criando desenhos com o Caramelo',text:'Nesta sequência as crianças descobrem maneiras diferentes de criar algoritmos e desenhos divertidos usando o Caramelo, um cachorrinho que se move na malha quadriculada.',href:'https://clic.tltlab.org/unidades/612/',label:'Conheça a unidade'}
 ];
 export const PENDING='Os links das sequências estão disponíveis em breve.'; // NOVO (a frase do site é "Link disponível em breve.")
 export const TOOLS=[
-  {kind:'caramelo',name:'Caramelo',text:'Um cachorrinho que se move na malha quadriculada, para criar algoritmos e desenhos.',href:'https://clic.tltlab.org/caramelo/',label:'Abrir o Caramelo',tint:3},
-  {kind:'novelo',name:'Novelo',text:'Crie conversas e narrativas com caminhos diferentes.',href:'https://clic.tltlab.org/app/novelo/editor',label:'Abrir o Novelo',tint:1},
-  {kind:'grafite',name:'Grafite',text:'Organização e navegação de informações em grafo.',href:null,label:null,tint:2}
+  {kind:'caramelo',name:'Caramelo',logo:'/assets/ferramentas/caramelo.svg',text:'Descubra como a lógica de programação funciona na prática ao mover o Caramelo pelo grid, transformando sequências de blocos em desenhos.',href:'https://clic.tltlab.org/app/caramelo/',moreHref:'https://clic.tltlab.org/ferramentas/caramelo/',label:'Acesse a ferramenta',tint:3},
+  {kind:'grafite',name:'Grafite',logo:'/assets/ferramentas/grafite.svg',text:'Descubra uma nova maneira de organizar, visualizar e comparar informações a partir do Grafite, uma ferramenta que simplifica a construção de grafos.',href:'https://clic.tltlab.org/app/grafite/',moreHref:'https://clic.tltlab.org/ferramentas/grafite/',label:'Acesse a ferramenta',tint:2},
+  {kind:'novelo',name:'Novelo',logo:'/assets/ferramentas/novelo.svg',text:'Descubra como a lógica de programação funciona na prática ao criar chatbots interativos que tomam decisões e constroem diálogos personalizados.',href:'https://clic.tltlab.org/app/novelo/',moreHref:'https://clic.tltlab.org/ferramentas/novelo/',label:'Acesse a ferramenta',tint:1}
 ];
 
 const link=(a,klass,kids)=>{

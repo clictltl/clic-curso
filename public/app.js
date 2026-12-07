@@ -7,6 +7,7 @@ import {photoAccordion} from './m1-accordion.js';
 import {renderCarameloModal,ACTIVITY_SLIDE} from './caramelo-modal.js';
 import {createColoringAnimation} from './coloring-animation.js';
 import {composeScreen,moduleContext,transitionBetweenScreens,isOpening,isMoving} from './composition.js';
+import {clearCursoFimConfetti} from './curso-fim.js';
 const main=document.querySelector('main');
 const modal=document.querySelector('#modal');
 const DATA=await fetch('/curso.json').then(r=>{if(!r.ok)throw Error('Conteúdo indisponível');return r.json();}).catch(()=>null);
@@ -419,7 +420,8 @@ function renderCredits(){
   main.replaceChildren(wrap);
 }
 function render(focus=true){
-  document.querySelector('.module-rail')?.remove();document.body.classList.remove('module-view','intro-page','module-opening');delete document.body.dataset.module;
+  clearCursoFimConfetti();
+  document.querySelector('.module-rail')?.remove();document.body.classList.remove('module-view','intro-page','module-opening');delete document.body.dataset.module;delete document.body.dataset.screen;
   main.classList.remove('supplemental-page');
   main.querySelectorAll('.coloring-demo').forEach(n=>n.dispose?.());
   hideTip();if(modal.open)modal.close();
@@ -451,7 +453,8 @@ function render(focus=true){
   document.title=(screen.code==='E1'?DATA.courseTitle:heading||screen.title)+' | CLIC';
   const idx=DATA.screens.indexOf(screen),nav=E('nav',{class:'page-nav','aria-label':'Navegação entre telas'});
   if(idx>0)nav.append(routeLink(DATA.screens[idx-1],'Voltar',true));
-  if(idx<DATA.screens.length-1){const next=DATA.screens[idx+1];nav.append(routeLink(next,opening?'Vamos lá':screen.code==='E1'?'Começar':next.module!==screen.module?`Ir para o Módulo ${next.module}`:'Continuar'));}
+  if(idx<DATA.screens.length-1){const next=DATA.screens[idx+1];nav.append(routeLink(next,opening?'Vamos lá':screen.code==='E1'?'Começar':next.code==='F-01'||(next.module===0&&screen.module>0)?'Concluir curso':next.module!==screen.module&&next.module>0?`Ir para o Módulo ${next.module}`:'Continuar'));}
+  else if(screen.code==='F-02')nav.append(E('a',{href:'https://clic.tltlab.org/',target:'_blank',rel:'noopener noreferrer',class:'pill'},'Conhecer o CLIC'));
   else nav.append(E('button',{type:'button',class:'pill','data-open-path':'','aria-haspopup':'dialog','aria-controls':'course-path','aria-expanded':'false'},'Ver percurso'));
   // Sem o menu de cima, o percurso e os créditos descem para a própria tela.
   const pathButton=()=>E('button',{type:'button',class:'plain opening-path','data-open-path':'','aria-haspopup':'dialog','aria-controls':'course-path','aria-expanded':'false'},'Ver percurso completo');

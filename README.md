@@ -45,7 +45,7 @@ includes/install.php   tabela das respostas do mural (versão em CLIC_CURSO_DB_V
 includes/answers.php   perguntas aceitas, status e acesso à tabela
 includes/rest.php      rotas do mural: POST e GET /wp-json/clic/v1/course/answers
 includes/admin.php, includes/class-answers-table.php   curadoria no painel (Curso › Respostas)
-scripts/rotas.mjs      depois do build, cria uma página por endereço, o 404.html e o rotas.json
+scripts/routes.mjs      depois do build, cria uma página por endereço, o 404.html e o routes.json
 server.mjs             servidor do npm run preview (sem dependências)
 vite.config.js         endereço base de cada modo e pasta de saída
 .github/workflows/pages.yml   publicação no GitHub Pages
@@ -65,9 +65,9 @@ Ao criar uma imagem nova pelo JavaScript, use `asset()`. Sem isso, a imagem func
 
 ### Build
 
-O `vite build` junta o JavaScript e o CSS em um arquivo cada, com hash no nome; o `curso.json` também sai com hash e compactado (no repositório ele fica formatado, com indentação, para que o diff e o merge mostrem só o que mudou: mantenha assim ao editar). Depois, o `scripts/rotas.mjs` grava um `index.html` (a casca, com o `<title>` da tela) para cada `path`, `legacyPath` e endereço de alias, para o código de cada tela e alias (`/m4-06/`), para a raiz e para `/sumario/` e `/creditos/`, além do `404.html`. O GitHub Pages não reescreve endereços, e assim qualquer tela aberta direto responde normalmente. O script falha se um alias apontar para uma tela inexistente.
+O `vite build` junta o JavaScript e o CSS em um arquivo cada, com hash no nome; o `curso.json` também sai com hash e compactado (no repositório ele fica formatado, com indentação, para que o diff e o merge mostrem só o que mudou: mantenha assim ao editar). Depois, o `scripts/routes.mjs` grava um `index.html` (a casca, com o `<title>` da tela) para cada `path`, `legacyPath` e endereço de alias, para o código de cada tela e alias (`/m4-06/`), para a raiz e para `/sumario/` e `/creditos/`, além do `404.html`. O GitHub Pages não reescreve endereços, e assim qualquer tela aberta direto responde normalmente. O script falha se um alias apontar para uma tela inexistente.
 
-Ele também grava o `rotas.json` (endereço → título e endereço atual), que o WordPress vai usar para responder 404 e redirecionar endereços antigos.
+Ele também grava o `routes.json` (endereço → título e endereço atual), que o WordPress vai usar para responder 404 e redirecionar endereços antigos.
 
 ### Conteúdo (`src/content/curso.json`)
 
@@ -102,7 +102,7 @@ O Pages só funciona com o repositório **público**. Para ligar, use Settings �
 
 O plugin serve o curso em `/curso/` como uma página independente do tema, sem o cabeçalho, o rodapé e o `wp_head` do site, porque o curso tem cabeçalho próprio. A página é a mesma para quem está logado e para quem não está. O `includes/page.php`:
 
-- lê o `dist/rotas.json`: endereços antigos, aliases, códigos de tela e a raiz `/curso/` levam ao endereço atual com 301; endereços desconhecidos recebem 404 (com `noindex`), e o curso mostra "Página não encontrada";
+- lê o `dist/routes.json`: endereços antigos, aliases, códigos de tela e a raiz `/curso/` levam ao endereço atual com 301; endereços desconhecidos recebem 404 (com `noindex`), e o curso mostra "Página não encontrada";
 - entrega o `dist/index.html` com o `<title>` e o `rel=canonical` da tela, e os cabeçalhos `X-Content-Type-Options: nosniff` e `Referrer-Policy: strict-origin-when-cross-origin`.
 
 ### Mural das telas de fórum
@@ -121,7 +121,7 @@ A tabela (`{prefixo}clic_course_answers`) é criada na ativação ou na primeira
 Para publicar:
 
 1. `npm run build`.
-2. Enviar para `wp-content/plugins/clic-curso/`: `clic-curso.php`, `includes/` e `dist/`, além de `LICENSE` e `LICENSE-CONTEUDO.md`. Não enviar `src/`, `node_modules/`, `scripts/` nem `dist-pages/`. Dentro de `dist/`, envie primeiro `assets/` e por último `index.html` e `rotas.json`.
+2. Enviar para `wp-content/plugins/clic-curso/`: `clic-curso.php`, `includes/` e `dist/`, além de `LICENSE` e `LICENSE-CONTEUDO.md`. Não enviar `src/`, `node_modules/`, `scripts/` nem `dist-pages/`. Dentro de `dist/`, envie primeiro `assets/` e por último `index.html` e `routes.json`.
 3. Na primeira vez, ativar o plugin no painel. A ativação registra o endereço `/curso/`.
 4. Limpar o cache do LiteSpeed, que guarda as páginas do curso para visitantes.
 5. Os arquivos antigos de `dist/assets/` (com outro hash no nome) não são apagados pelo envio. Apague-os à mão depois de um dia, para não quebrar quem estiver com o curso aberto.

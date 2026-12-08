@@ -1,8 +1,8 @@
 // Depois do vite build: cria uma página por endereço do curso e o mapa de rotas.
 //
-//   node scripts/rotas.mjs <pasta do build> [--sem-paginas]
-//   ex.: node scripts/rotas.mjs dist-pages
-//        node scripts/rotas.mjs dist --sem-paginas   (WordPress: só o rotas.json; o PHP serve as telas)
+//   node scripts/routes.mjs <pasta do build> [--no-pages]
+//   ex.: node scripts/routes.mjs dist-pages
+//        node scripts/routes.mjs dist --no-pages   (WordPress: só o routes.json; o PHP serve as telas)
 //
 // - <pasta>/<rota>/index.html: cópia da casca (index.html do build) com o <title> da tela, para cada
 //   path, legacyPath e alias, para o código de cada tela e de cada alias (/m4-06/, /m3-10/), que o
@@ -10,7 +10,7 @@
 //   (GitHub Pages, npm run preview) respondem 200 em qualquer tela; o app.js leva os endereços antigos
 //   ao endereço atual.
 // - <pasta>/404.html: a mesma casca, para endereços desconhecidos (o curso mostra "Página não encontrada").
-// - <pasta>/rotas.json: { "/caminho/": { "title": "...", "canonical": "/caminho-atual/" } }, com caminhos
+// - <pasta>/routes.json: { "/caminho/": { "title": "...", "canonical": "/caminho-atual/" } }, com caminhos
 //   lógicos (sem a base). Será usado pelo WordPress para responder 404 e redirecionar endereços antigos.
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import path from 'node:path';
@@ -18,8 +18,8 @@ import {fileURLToPath} from 'node:url';
 
 const root=path.join(path.dirname(fileURLToPath(import.meta.url)),'..');
 const [outArg,...flags]=process.argv.slice(2);
-const withPages=!flags.includes('--sem-paginas');
-if(!outArg){console.error('Uso: node scripts/rotas.mjs <pasta do build>');process.exit(1);}
+const withPages=!flags.includes('--no-pages');
+if(!outArg){console.error('Uso: node scripts/routes.mjs <pasta do build>');process.exit(1);}
 const out=path.resolve(root,outArg);
 
 const data=JSON.parse(await readFile(path.join(root,'src/content/curso.json'),'utf8'));
@@ -66,5 +66,5 @@ if(withPages)for(const [route,{title}] of Object.entries(routes)){
   await writeFile(path.join(folder,'index.html'),shell.replace(/<title>.*?<\/title>/s,()=>`<title>${escape(title)} | CLIC</title>`));
 }
 if(withPages)await writeFile(path.join(out,'404.html'),shell);
-await writeFile(path.join(out,'rotas.json'),JSON.stringify(routes,null,1));
-console.log(`${Object.keys(routes).length} endereços (${data.screens.length} telas) gravados em ${outArg}/${withPages?'':'rotas.json'}.`);
+await writeFile(path.join(out,'routes.json'),JSON.stringify(routes,null,1));
+console.log(`${Object.keys(routes).length} endereços (${data.screens.length} telas) gravados em ${outArg}/${withPages?'':'routes.json'}.`);

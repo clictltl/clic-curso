@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build --mode wp && node scripts/rotas.mjs dist --sem-paginas",
-    "build:pages": "vite build --mode pages && node scripts/rotas.mjs dist-pages",
+    "build": "vite build --mode wp && node scripts/routes.mjs dist --no-pages",
+    "build:pages": "vite build --mode pages && node scripts/routes.mjs dist-pages",
     "preview": "node server.mjs dist-pages /clic-curso/"
   },
   "devDependencies": {

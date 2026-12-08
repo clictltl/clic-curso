@@ -3,7 +3,7 @@
  * Entrega a página do curso para /curso/...
  *
  * Endereços: o curso usa caminhos "lógicos", relativos à raiz do curso (/modulo-1/abertura/).
- * O dist/rotas.json (gerado por scripts/rotas.mjs) diz, para cada caminho conhecido, o título e o
+ * O dist/routes.json (gerado por scripts/routes.mjs) diz, para cada caminho conhecido, o título e o
  * caminho atual (canonical). Endereços antigos, aliases e códigos de tela levam ao atual com 301;
  * desconhecidos recebem 404, com a mesma página (o curso mostra "Página não encontrada").
  */
@@ -33,11 +33,11 @@ function clic_curso_logical_path() {
     return $rest === '' ? '/' : '/' . $rest . '/';
 }
 
-/** dist/rotas.json decodificado (lido uma vez por requisição). */
+/** dist/routes.json decodificado (lido uma vez por requisição). */
 function clic_curso_routes() {
     static $routes = null;
     if ($routes === null) {
-        $file   = CLIC_CURSO_DIR . 'dist/rotas.json';
+        $file   = CLIC_CURSO_DIR . 'dist/routes.json';
         $routes = file_exists($file) ? json_decode((string) file_get_contents($file), true) : [];
         if (!is_array($routes)) {
             $routes = [];

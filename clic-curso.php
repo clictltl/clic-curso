@@ -10,7 +10,7 @@
  * O curso é um site estático (pasta dist/, gerada por `npm run build`). Este arquivo só:
  * - registra o endereço /curso/ e tudo abaixo dele;
  * - responde 404 aos endereços que o curso não conhece e leva os endereços antigos ao atual (301),
- *   a partir do dist/rotas.json gerado no build;
+ *   a partir do dist/routes.json gerado no build;
  * - entrega o dist/index.html com o título da tela e as bases de endereço (includes/page.php);
  * - recebe as respostas das telas de fórum, sem identificação, e serve o mural (includes/rest.php);
  * - oferece a curadoria das respostas no painel (includes/admin.php).

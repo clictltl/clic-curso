@@ -1,7 +1,7 @@
-// Fechamento do Módulo 4 em telas-passo: M4-23 (sequência viva, com M4-24), M4-25 (Sua vez, com M4-27 a M4-29),
+// Fechamento do Módulo 4 em telas-passo: M4-23 (sequência viva, com M4-24), M4-25 (Sua vez, com M4-26 e M4-27), M4-25-F (fórum),
 // M4-30 (Bastidores, quatro estações) e M4-31 (O que levamos). O texto vem do curso.json, sem reescrita; só os nomes
 // das partes e as legendas curtas dos desenhos são novos (a revisar). Mesmo esqueleto dos Passos 1 a 5 (mountStepScreen).
-import {el,svg,bolota,emphasize,mountStepScreen} from './m4-passo1.js';
+import {el,bolota,emphasize,mountStepScreen} from './m4-passo1.js';
 
 const text=node=>node.textContent.trim();
 const part=(cls,i,...kids)=>el('div',{class:`m4p1-part ${cls}`,'data-part':String(i),hidden:''},...kids);
@@ -34,36 +34,36 @@ export function composeM4Viva(body,screen){
   return mountStepScreen(body,a.h,{names,parts,label:'A sequência viva',total:'quatro',modifier:'m4f'});
 }
 
-/* ---------- M4-25 a M4-29: Sua vez ---------- */
-// Fórum: o cartão original (mesmo dos módulos 1 a 3) com as três perguntas em lista; o campo de resposta e o botão ficam embaixo.
-function forumPart(heading,card){
-  const ps=[...card.querySelectorAll(':scope > p')];
-  const field=card.querySelector('textarea'),copy=card.querySelector('[data-copy]');
-  const lead=ps.find(p=>/^Depois de analisar/.test(text(p)));
-  if(!lead||!field||!copy)return part('m4f-s3',2,el('h2',{class:'m4p1-sub'},text(heading)),card);
+/* ---------- M4-25 a M4-27: Sua vez, e M4-25-F: fórum ---------- */
+// Fórum (tela própria M4-25-F, como M3-18): o cartão original com as três perguntas em lista; o campo de resposta e o botão ficam embaixo.
+export function composeM4Forum(body,screen){
+  if(screen.code!=='M4-25-F'||body.classList.contains('m4f-forum-screen'))return false;
+  const card=body.querySelector('[data-name^="Cartão de fórum"]');
+  const field=card?.querySelector('textarea'),copy=card?.querySelector('[data-copy]');
+  const lead=card&&[...card.querySelectorAll(':scope > p')].find(p=>/^Depois de analisar/.test(text(p)));
+  if(!lead||!field||!copy)return false;
   const [intro,...rest]=lead.textContent.split(/\n+(?=\d\.\s)/).map(s=>s.trim()).filter(Boolean);
   const items=rest.map(s=>s.replace(/^\d\.\s*/,''));
   const labels=['Pergunta 1.','Pergunta 2.','Navegue pelas postagens.'];
-  // Mesmo cartão dos fóruns dos outros módulos: rótulo, título, enunciado, lista de perguntas, campo e botão.
   const list=el('ul',{class:'forum-steps'},...items.map((t,i)=>el('li',{},el('strong',{},labels[i]||`Pergunta ${i+1}.`),' '+t)));
   lead.replaceWith(el('p',{style:lead.getAttribute('style')||''},intro),list);
-  return part('m4f-s3',2,el('h2',{class:'m4p1-sub'},text(heading)),card);
+  body.classList.add('m4f-forum-screen');
+  return true;
 }
 
 export function composeM4SuaVez(body,screen){
   if(screen.code!=='M4-25'||body.classList.contains('m4-passo1-screen'))return false;
   const groups=groupsByH1(body);
-  if(groups.length<3)return false;
-  const [g1,g2,g3]=groups;
+  if(groups.length<2)return false;
+  const [g1,g2]=groups;
   const steps=[...(g1.rest.find(n=>n.tagName==='OL')?.querySelectorAll('li')||[])].map(li=>[text(li.querySelector('h2')),text(li.querySelector('p'))]);
   const insp=g1.rest.find(n=>n.classList?.contains('activity-inspiration'));
   const ideas=insp?[...insp.querySelectorAll(':scope > div')].map(d=>[text(d.querySelector('h3')),text(d.querySelector('p'))]):[];
   const inspTitle=insp?text(insp.querySelector('h2')):'';
   const p2=g2.rest.find(n=>n.tagName==='P'),q2=g2.rest.find(n=>n.tagName==='BLOCKQUOTE'),btn=g2.rest.find(n=>n.tagName==='A');
-  const card=g3.rest.find(n=>n.tagName==='DIV'||n.tagName==='ARTICLE'||n.tagName==='SECTION')||g3.rest[0];
-  if(steps.length!==3||ideas.length!==3||!p2||!q2||!btn||!card)return false;
+  if(steps.length!==3||ideas.length!==3||!p2||!q2||!btn)return false;
   const h1Text=text(g1.h).replace(/^\d+\s*/,'');
-  const names=['Parte 1: remix','Parte 2: Novelo','Compartilhe no fórum'];
+  const names=['Parte 1: remix','Parte 2: Novelo'];
   const stepCards=steps.map(([h,t],i)=>el('li',{class:'m4f-step'},
     el('div',{class:'m4f-step-head'},el('span',{class:'m4f-num','aria-hidden':'true'},String(i+1)),el('h3',{},h)),
     el('p',{},t),
@@ -77,11 +77,10 @@ export function composeM4SuaVez(body,screen){
         el('p',{class:'m4f-novelo-p'},text(p2)),
         el('div',{class:'m4p1-pull m4f-novelo-q'},el('span',{class:'m4p1-pull-bar','aria-hidden':'true'}),el('p',{class:'m4p1-pull-text m4f-q'},text(q2))),
         el('div',{class:'m4f-novelo-go'},btn),
-        el('img',{class:'m4f-novelo-img',src:'/assets/novelo-editor.webp',alt:'Editor do Novelo, com a área de mensagens e as conexões entre elas',loading:'lazy'}))),
-    forumPart(g3.h,card)
+        el('img',{class:'m4f-novelo-img',src:'/assets/novelo-editor.webp',alt:'Editor do Novelo, com a área de mensagens e as conexões entre elas',loading:'lazy'})))
   ];
   const title=el('h1',{},'Sua vez: atividade prática');
-  return mountStepScreen(body,title,{names,parts,label:'Sua vez',total:'três',modifier:'m4f'});
+  return mountStepScreen(body,title,{names,parts,label:'Sua vez',total:'duas',modifier:'m4f'});
 }
 
 /* ---------- M4-30: Bastidores ---------- */

@@ -35,7 +35,6 @@
 .m4f-novelo-text{display:flex;flex-direction:column;gap:clamp(12px,2vh,22px);align-items:flex-start}
 .screen-body.m4-passo1-screen .m4p1.m4f .m4f-q{font-size:17px!important;line-height:1.4!important}
 .m4f-novelo-img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 6px 18px rgb(0 0 0 / .16);border:1.5px solid #ddd}
-.m4f-s3 .m4f-s3-card,.m4f-s3>[data-component]{max-width:760px}
 .m4f-materials{display:flex;flex-wrap:wrap;gap:16px}
 .m4f-material{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border-radius:999px;background:var(--c);font-size:18px;font-weight:600;color:var(--cor-titulo,#2b2b2b)}
 .screen-body.m4-passo1-screen .m4p1.m4f .m4f-note{color:#6b6b6e}
@@ -168,5 +167,5 @@
 /* Autoria (M4-23): a citação com a barra laranja em peso normal; negrito só para destaque de palavras. */
 .screen-body.m4-passo1-screen .m4p1.m4f .m4p1-part .m4p1-pull-text{font-weight:400}
 
-/* Fórum de Sua vez: aviso do campo no mesmo tamanho dos fóruns dos outros módulos */
-.screen-body.m4-passo1-screen .m4p1.m4f [data-name^="Cartão de fórum"] .note-info,.screen-body.m4-passo1-screen .m4p1.m4f .forum-card .note-info{font-size:13px!important;line-height:1.5!important;color:var(--cor-texto-suave,#6b6b6e)!important;margin:0}
+/* Fórum do Módulo 4 (tela própria): aviso do campo em 13 px, como nos fóruns dos outros módulos */
+.module-view .screen-body.m4f-forum-screen .forum-card .note-info,.screen-body.m4f-forum-screen .forum-card .note-info{font-size:13px!important;line-height:1.5!important;color:var(--cor-texto-suave,#6b6b6e)!important;margin:0}

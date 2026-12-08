@@ -1,6 +1,6 @@
 import {layersFlow} from './m3-flow.js';
-import {clicHeaderMock} from './clic-header-mock.js';
-import {sequencePath,reactionsTimeline} from './learning-diagrams.js';
+import './clic-header-mock.js';
+import {reactionsTimeline} from './learning-diagrams.js';
 import {markInvites} from './invite.js';
 import {stepsSemicircle} from './m3-steps.js';
 import {photoAccordion} from './m1-accordion.js';
@@ -17,7 +17,7 @@ const steps={
   1:[['O que é computação','M1-01'],['Por que ensinar','M1-06'],['O que ensinar','M1-10'],['Fórum','M1-14'],['Saiba mais','M1-15-A']],
   2:[['Objetos para pensar','M2-01'],['Construcionismo','M2-06'],['Letramento crítico','M2-09'],['Desenhos com Computação','M2-14'],['Fórum','M2-17']],
   3:[['Pontes pedagógicas','M3-01'],['Anatomia de uma SD','M3-05'],['Como nasce uma sequência','M3-07'],['Para inspirar','M3-17'],['Fórum','M3-18']],
-  4:[['O incômodo','M4-01'],['Passo 1: cotidiano','M4-06'],['Passo 2: pesquisa','M4-09'],['Passo 3: incômodos revisitados','M4-12'],['Passo 4: usar, editar e criar','M4-15'],['Passo 5: avaliação','M4-18'],['Sua vez','M4-23']]
+  4:[['O incômodo','M4-01'],['Passo 1: cotidiano','M4-06'],['Passo 2: pesquisa','M4-09'],['Passo 3: incômodos revisitados','M4-12'],['Passo 4: usar, editar e criar','M4-15'],['Passo 5: avaliação','M4-18'],['Sua vez','M4-23'],['Fórum','M4-25-F']]
 };
 const readStore=(key,fallback)=>{try{return JSON.parse(localStorage.getItem('clic-avamec:'+key))??fallback;}catch{return fallback;}};
 let storageWarned=false;
@@ -76,7 +76,7 @@ function renderNode(node){
   if(tag==='img'){el.loading='lazy';if(!el.hasAttribute('alt'))el.alt='';}
   for(const child of node.children||[])el.append(renderNode(child));
   if(tag==='figure'&&p['data-kind']==='photo')linkPhotoCredit(el);
-  if(tag==='span'&&((current?.code==='M2-02'&&el.textContent==='Seymour Papert')||(['M4-12','M4-13'].includes(current?.code)&&el.textContent==='Vejo, Penso, Pergunto'))){
+  if(tag==='span'&&((current?.code==='M2-02'&&el.textContent==='Seymour Papert')||(current?.code==='M4-12'&&el.textContent==='Vejo, Penso, Pergunto'))){
     const b=E('button',{class:'plain modal-link',type:'button','aria-haspopup':'dialog'},el.textContent);b.style.cssText=el.style.cssText;b.addEventListener('click',()=>openModal(current.code==='M2-02'?'papert':'rotinas'));return b;
   }
   if(tag==='button'&&!p['data-copy']){
@@ -89,7 +89,7 @@ function renderNode(node){
   if(tag==='a'&&!el.hasAttribute('href')){
     const label=el.textContent.trim();
     if(label==='Seymour Papert'&&current?.code==='M2-02'){el.href='#papert';el.addEventListener('click',e=>{e.preventDefault();openModal('papert');});}
-    else if(label.includes('Vejo, Penso, Pergunto')&&['M4-12','M4-13'].includes(current?.code)){el.href='#rotinas';el.addEventListener('click',e=>{e.preventDefault();openModal('rotinas');});}
+    else if(label.includes('Vejo, Penso, Pergunto')&&current?.code==='M4-12'){el.href='#rotinas';el.addEventListener('click',e=>{e.preventDefault();openModal('rotinas');});}
     else if(label==='Abrir a sequência'||label==='Baixar materiais'){const msg=E('p',{class:'note-info'},'Link disponível em breve.');return msg;}
     else if(label.includes('Caramelo')){el.href='https://clic.tltlab.org/caramelo/';el.target='_blank';el.rel='noopener noreferrer';}
     else if(label.includes('Novelo')){el.href='https://clic.tltlab.org/app/novelo/editor';el.target='_blank';el.rel='noopener noreferrer';}

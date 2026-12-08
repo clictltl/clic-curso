@@ -305,15 +305,23 @@ body:has(#course-path[open]){overflow:hidden}
 }
 
 /* Fóruns (M1-14, M2-17, M3-18, M4-25): bolotas reais do CLIC no canto superior direito, saindo discretamente do quadro; botão menor à direita */
-.forum-card{overflow:visible!important;margin-top:22px}
+.forum-card{overflow:visible!important;margin-top:6px}
 .forum-card .forum-dots{position:absolute;top:-20px;right:28px;display:flex;align-items:flex-start;gap:6px;pointer-events:none}
 .forum-card .forum-dots img{display:block;object-fit:contain}
 .forum-card .forum-dots img+img{margin-top:6px}
-.forum-card>[data-name="topo"]>div:first-child{display:none}
+.forum-card>[data-name="topo"]{display:none!important}
 .forum-card .note-info{align-self:flex-start}
 .forum-card [data-copy],.screen-body [data-copy]{align-self:flex-end!important;width:auto!important;min-height:38px!important;padding:6px 18px!important;font-size:15px!important}
-@media(max-width:650px){.forum-card{margin-top:26px}.forum-card .forum-dots{right:18px}}
+@media(max-width:650px){.forum-card{margin-top:10px}.forum-card .forum-dots{right:18px}}
 
 .brand-link{display:inline-flex;align-items:center;border-radius:6px;text-decoration:none;transition:opacity .15s}
 @media(hover:hover){.brand-link:hover{opacity:.78}}
 .brand-link:focus-visible{outline:3px solid var(--cor-foco,#2a4687);outline-offset:4px}
+
+/* Balão de definição: o termo pode estar dentro de uma frase em destaque, cujas regras de tamanho (maior especificidade) chegavam ao balão; o seletor repetido garante 14 px em qualquer tela */
+body .tooltip.tooltip.tooltip,body .tooltip.tooltip.tooltip p,body .tooltip.tooltip.tooltip span,body .tooltip.tooltip.tooltip a,body.module-view .screen-body .tooltip.tooltip.tooltip,body.module-view .screen-body .tooltip.tooltip.tooltip p,body.module-view .screen-body .tooltip.tooltip.tooltip span,body.module-view .screen-body .tooltip.tooltip.tooltip a{font-size:14px!important;line-height:1.5!important;font-weight:400!important;text-align:left!important}
+body .tooltip.tooltip{max-width:min(340px,calc(100vw - 32px));padding:14px 16px}
+body .tooltip.tooltip p+p{margin-top:8px}
+
+/* Cartões de fórum em grade (M3-18): o botão não estica, fica à direita */
+.forum-card [data-copy],.screen-body [data-copy]{justify-self:end!important;grid-column:1/-1}

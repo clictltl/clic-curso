@@ -33,10 +33,9 @@ function label(title,caption){
 function thread(){const s=document.createElement('span');s.className='m2o-thread';s.setAttribute('aria-hidden','true');return s;}
 
 export function composeM2Objects(body){
-  const [heading,intro,quote,closing]=body.children;
-  if(body.children.length!==4||heading?.tagName!=='H1'||!quote?.querySelector('p')||closing?.tagName!=='P')throw Error('A tela M2-02 precisa ser conferida com a fonte.');
-  quote.querySelector('[data-name="bolinha de canto"]')?.remove();
-  quote.classList.add('m2o-quote');intro.classList.add('m2o-intro');closing.classList.add('m2o-closing');
+  const [heading,intro,closing]=body.children;
+  if(body.children.length!==3||heading?.tagName!=='H1'||intro?.tagName!=='P'||closing?.tagName!=='P')throw Error('A tela M2-02 precisa ser conferida com a fonte.');
+  intro.classList.add('m2o-intro');closing.classList.add('m2o-closing');
 
   const gears=document.createElement('button');
   gears.type='button';gears.className='plain m2o-item m2o-gears';gears.setAttribute('aria-haspopup','dialog');
@@ -53,7 +52,7 @@ export function composeM2Objects(body){
 
   const row=document.createElement('div');row.className='m2o-row';
   row.append(gears,thread(),code,thread(),note);
-  quote.after(row);
+  intro.after(row);
   body.classList.add('m2o-screen');
   return true;
 }

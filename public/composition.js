@@ -20,7 +20,7 @@ import {composeM4Passo3} from './m4-passo3.js';
 import {composeM4Passo4} from './m4-passo4.js';
 import {composeM4Passo5} from './m4-passo5.js';
 import {composeCursoFim} from './curso-fim.js';
-import {composeM4Viva,composeM4SuaVez,composeM4Bastidores,composeM4Levamos} from './m4-fecho.js';
+import {composeM4Viva,composeM4SuaVez,composeM4Forum,composeM4Bastidores,composeM4Levamos} from './m4-fecho.js';
 import {heroGraphArt} from './hero-graph.js';
 const ASSETS='/assets/composicao/';
 const AXIS_NAMES=['pensamento','mundo','cultura'];
@@ -207,47 +207,6 @@ function axes(screen,data){
   return wrap;
 }
 
-export function adaptationParts(screen){
-  const blocks=screen.body.filter(node=>node.tag!=='h1').map(plain).map(text=>text.trim()).filter(Boolean);
-  const first=blocks[0],second=blocks[1];
-  const splitA=first.indexOf(' Uma turma'),splitB=second.indexOf(' Conforme');
-  if(splitA<0||splitB<0)throw Error('Os trechos de M4-24 precisam ser conferidos com a fonte.');
-  return [first.slice(0,splitA),first.slice(splitA+1),second.slice(0,splitB),second.slice(splitB+1),blocks.slice(2).join(' ')];
-}
-
-function adaptation(screen,data){
-  const texts=adaptationParts(screen);
-  const titles=['Ponto de partida','Interesses da turma','Ferramentas e mediação','Novos caminhos','Planejamento em construção'];
-  const files=['adaptacao-ponto-partida.png','adaptacao-interesses.png','adaptacao-mediacao.png','adaptacao-mediacao.png','planejamento-aberto.png'];
-  const alternatives=['Notícia, filme e pergunta da turma.','Globo e telescópio.','Quadro, lápis e cartões de papel.','Quadro, lápis e cartões de papel.','Caderno aberto com cartões de ideias.'];
-  const title=element('h2',{id:'adaptation-title'}),paragraph=element('p');
-  const art=image(files[0],alternatives[0],300,250,'adaptation-art');
-  const copy=element('section',{class:'adaptation-copy','aria-labelledby':'adaptation-title'},title,paragraph);
-  const prev=element('button',{type:'button',class:'plain adaptation-prev','aria-controls':'adaptation-content'},'Anterior');
-  const next=element('button',{type:'button',class:'plain adaptation-next','aria-controls':'adaptation-content'},'Próximo trecho');
-  const counter=element('span',{class:'adaptation-count'});
-  const status=element('span',{class:'sr-only',role:'status','aria-live':'polite','aria-atomic':'true'});
-  const reader=element('section',{class:'adaptation-reader',tabindex:'0','aria-roledescription':'carrossel','aria-label':'Possibilidades de adaptação da sequência'},
-    element('div',{id:'adaptation-content',class:'adaptation-content'},copy,art),
-    element('nav',{class:'adaptation-controls','aria-label':'Trechos do texto'},prev,counter,next),status);
-  let index=0;
-  function show(announce=false){
-    title.textContent=titles[index];paragraph.textContent=texts[index];art.src=ASSETS+files[index];art.alt=alternatives[index];
-    counter.textContent=`Trecho ${index+1} de ${texts.length}`;
-    prev.setAttribute('aria-disabled',String(index===0));next.setAttribute('aria-disabled',String(index===texts.length-1));
-    if(announce)status.textContent=`${counter.textContent}. ${titles[index]}.`;
-  }
-  function move(delta){if(index+delta<0||index+delta>=texts.length)return;index+=delta;show(true);}
-  prev.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));
-  reader.addEventListener('keydown',event=>{
-    if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
-    if(event.key!=='ArrowLeft'&&event.key!=='ArrowRight')return;
-    event.preventDefault();event.stopPropagation();move(event.key==='ArrowRight'?1:-1);
-  });
-  const heading=element('div',{class:'adaptation-page-heading'},element('img',{src:data.markers.orange,alt:'',width:24,height:24}),element('h1',{},'O que pode mudar'));
-  show();return element('div',{class:'composition-adaptation'},heading,reader);
-}
-
 // Fechamento do módulo: lista com as bolotas do CLIC e ilustração ao lado (estudo 15B).
 const CLOSINGS={
   'M2-18':{art:'fechamento-m2-caramelo.svg',alt:'Caramelo, o cachorro em pixels, sentado ao lado de uma sequência de blocos de comando e de pegadas.',width:440,height:520}
@@ -390,12 +349,11 @@ function mixedApproaches(body){
 function bankingEducation(body){
   body.classList.add('banking-education-screen');
   const [heading,intro,definition,example,authorship]=[...body.children];
-  definition.removeAttribute('style');definition.className='banking-definition';
-  const paragraph=definition.querySelector('p');
-  paragraph.removeAttribute('style');
-  paragraph.replaceChildren('Freire chamava de "educação bancária" o modelo em que o professor ',
+  // Um só parágrafo, no tamanho do corpo das outras telas: a ideia de Freire e a definição seguem juntas.
+  const name=intro.querySelector('span:nth-child(2)');
+  intro.setAttribute('style',example.getAttribute('style'));
+  intro.replaceChildren('Isso conversa direto com uma ideia de ',name,'. Ele chamava de "educação bancária" o modelo em que o professor ',
     element('strong',{},'deposita conteúdo pronto'),' num ',element('strong',{},'estudante passivo'),', sem espaço para questionamento.');
-  definition.replaceChildren(paragraph);
   const figure=bankingFigure();
   figure.node.setAttribute('role','presentation');
   const moments=[['receber','Receber','bolota-lilas.svg',example],['produzir','Produzir','bolota-laranja.svg',authorship]];
@@ -423,7 +381,7 @@ function bankingEducation(body){
     if(!event.target.closest('a,.term,.modal-link'))show(card.dataset.mode);
   }));
   body.revealOpposite=()=>show('produzir');
-  body.replaceChildren(heading,intro,definition,element('div',{class:'banking-moments'},cards),figure.node);
+  body.replaceChildren(heading,intro,element('div',{class:'banking-moments'},cards),figure.node);
   show('receber');
 }
 
@@ -446,7 +404,7 @@ function bnccIntroduction(body){
   body.classList.add('bncc-introduction-screen');
   const title=element('h1',{},'O que ensinar de computação?');
   const question=element('div',{class:'bncc-question'},
-    element('p',{},'Depois de entender o que é computação e por que ensiná-la, falta responder uma pergunta mais prática:'),
+    element('p',{},'Depois de analisar o que é a computação e por que ensiná-la, falta responder uma pergunta mais prática:'),
     element('p',{class:'bncc-main-question'},'o que, exatamente, professores devem ensinar?'));
   // A marcação mantém o acionador da fonte no título do documento.
   const sourceTerm=element('span',{style:'text-decoration:underline'},'BNCC Computação');
@@ -484,7 +442,7 @@ function suputar(body){
 function usingAndProgramming(body){
   body.classList.add('using-programming-screen');
   const heading=body.querySelector('h1');heading.classList.add('using-heading');
-  heading.replaceChildren('Por que essa distinção importa ',element('br'),'para sua sala de aula?');
+  heading.replaceChildren('Por que essa distinção importa para sua sala de aula?');
   const cards=body.querySelector('[data-name="Cartões fixos"]');
   cards.classList.add('using-comparison');
   const markers=['bolota-laranja.svg','bolota-amarela.svg'];
@@ -587,6 +545,7 @@ export function composeScreen(body,screen,data,resume){
   if(code==='F-01'||code==='F-02'){composeCursoFim(body,screen,data);return false;}
   if(code==='M4-23'){composeM4Viva(body,screen);return false;}
   if(code==='M4-25'){composeM4SuaVez(body,screen);return false;}
+  if(code==='M4-25-F'){composeM4Forum(body,screen);return false;}
   if(code==='M4-30'){composeM4Bastidores(body,screen,data);return false;}
   if(code==='M4-31'){composeM4Levamos(body,screen);return false;}
   // Estes dois modelos reorganizam a tela sem trocar os estilos de texto dos módulos.
@@ -597,12 +556,6 @@ export function composeScreen(body,screen,data,resume){
   if(code==='M1-15-A'){historyTimeline(body,data);return false;}
   if(code==='M1-16'){polaroidClosing(body);return false;}
   if(code==='M1-10'){bnccIntroduction(body);return false;}
-  if(code==='M1-06'){
-    const box=body.querySelector('[data-kind="reflection"]');
-    box.classList.add('reflection-thought');
-    box.querySelector('h2').prepend(element('span',{class:'reflection-thought-symbol','aria-hidden':'true'},'💭'));
-    return false;
-  }
   if(code==='M1-01'){textBlocks(body);return false;}
   if(code==='M2-07'){tabbedReader(body,screen,data);return false;}
   if(code==='M2-02'){composeM2Objects(body);return false;}
@@ -615,7 +568,6 @@ export function composeScreen(body,screen,data,resume){
   else if(code==='E4')node=overview(data);
   else if(isOpening(code))node=opening(screen);
   else if(code==='M1-11-A'||code==='M1-12')node=axes(screen,data);
-  else if(code==='M4-24')node=adaptation(screen,data);
   else if(CLOSINGS[code])node=closing(screen);
   if(!node)return false;
   body.classList.add('composed-screen');body.replaceChildren(node);return true;

@@ -7,7 +7,7 @@ const POS=[[10,130],[265,40],[520,130],[775,35]];
 const el=(tag,attrs={},...kids)=>{const n=document.createElement(tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));n.append(...kids.flat().filter(k=>k!=null));return n;};
 const poly=(pts,attrs)=>{const p=document.createElementNS(NS,'polygon');p.setAttribute('points',pts.map(q=>q.join(',')).join(' '));for(const [k,v] of Object.entries(attrs))p.setAttribute(k,v);return p;};
 
-export function layerSvg(i){
+function layerSvg(i){
   const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox',`0 0 ${W} ${H+T}`);svg.setAttribute('aria-hidden','true');
   const [top,edge]=CORES[i];const s={stroke:'#2b2b2b','stroke-width':1.5,'stroke-linejoin':'round'};
   svg.append(poly([[1,H/2],[W/2,H-1],[W-1,H/2],[W-1,H/2+T],[W/2,H-1+T],[1,H/2+T]],{fill:edge,...s}));

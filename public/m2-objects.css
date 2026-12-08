@@ -1,16 +1,14 @@
 /* M2-02: do concreto ao abstrato em três objetos */
-body.module-view .screen-body.m2o-screen{gap:24px}
+body.module-view .screen-body.m2o-screen{gap:clamp(24px,4vh,44px)}
 .m2o-screen>p{margin:0!important}
-.m2o-screen .m2o-quote{padding-top:22px!important;padding-bottom:22px!important;margin-bottom:0!important}
-.m2o-screen .m2o-quote p{width:auto!important;max-width:60em}
 .m2o-row{display:flex;align-items:flex-start;justify-content:space-between;gap:0;margin:0}
-.m2o-item{--w:clamp(190px,17vw,250px);display:flex;flex-direction:column;align-items:center;gap:12px;width:var(--w);flex:none;margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:center}
+.m2o-item{--w:clamp(190px,17vw,250px);display:flex;flex-direction:column;align-items:center;gap:clamp(14px,2vh,20px);width:var(--w);flex:none;margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:center}
 .m2o-card{display:block;width:100%;aspect-ratio:300/190;border-radius:18px;overflow:hidden;border:3px solid;box-sizing:border-box}
 .m2o-svg{display:block;width:100%;height:100%}
 .m2o-gears-card{background:#e3f1e4;border-color:#D75930}
 .m2o-code-card{background:#fff;border-color:#2b2b2b}
 .m2o-note-card{background:#fdf3cf;border-color:#E9BF49}
-.m2o-label{display:flex;flex-direction:column;gap:2px}
+.m2o-label{display:flex;flex-direction:column;gap:5px}
 .m2o-label strong{font-size:18px;font-weight:600;color:#2b2b2b}
 .m2o-label small{font-size:15px;color:#5c5c5e}
 .m2o-gears{position:relative;cursor:pointer}

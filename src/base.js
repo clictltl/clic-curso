@@ -14,8 +14,10 @@ export const asset=path=>typeof path==='string'&&path.startsWith('/assets/')?ASS
 export const toUrl=path=>typeof path==='string'&&path.startsWith('/')&&!path.startsWith(ROUTE_ROOT)?ROUTE_ROOT+path.slice(1):path;
 
 // Endereço real → caminho lógico. Aceita os dois formatos, para os links ainda não convertidos.
+// A base sem a barra final (/curso) e com index.html (/curso/index.html) valem como a raiz do curso.
 export const fromUrl=url=>{
   const path=String(url??'');
+  if(path===ROUTE_ROOT.replace(/\/$/,'')||path===ROUTE_ROOT+'index.html')return '/';
   return path.startsWith(ROUTE_ROOT)?'/'+path.slice(ROUTE_ROOT.length):path;
 };
 

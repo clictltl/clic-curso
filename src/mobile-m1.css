@@ -1,9 +1,7 @@
 .opening-dots{display:none}
 /* Módulo 1 em celular (até 650 px), conforme o Figma "Mobile · Módulo 1 · 06-12". */
 @media(max-width:650px){
-  /* M1-00: abertura sem o cabeçalho do CLIC e sem a ilustração grande; fileira de bolotas no lugar */
-  body.clic-mock.module-opening{padding-top:0}
-  body.clic-mock.module-opening .clic-mock-header{display:none}
+  /* M1-00: abertura sem a ilustração grande; fileira de bolotas no lugar */
   body.module-opening{--m-tint:#e9eaf8}
   body.module-opening[data-module="2"]{--m-tint:#fee4e2}
   body.module-opening[data-module="3"]{--m-tint:#dceff6}

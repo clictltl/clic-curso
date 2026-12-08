@@ -17,7 +17,7 @@ body.intro-page>.site-header{display:none}
 .intro-page .layout.no-aside{max-width:1312px}
 .intro-page .reading{min-height:calc(100dvh - 170px)}
 .intro-page .page-nav{max-width:1312px;width:calc(100% - 128px)}
-.intro-page .page-nav .opening-path,.mock-link{border:0;background:transparent;padding:0;min-height:44px;color:var(--cor-titulo);font:inherit;font-size:16px;font-weight:500;text-decoration:underline;text-underline-offset:4px;cursor:pointer;display:inline-flex;align-items:center}
+.intro-page .page-nav .opening-path,.hero-path-link{border:0;background:transparent;padding:0;min-height:44px;color:var(--cor-titulo);font:inherit;font-size:16px;font-weight:500;text-decoration:underline;text-underline-offset:4px;cursor:pointer;display:inline-flex;align-items:center}
 body.intro-page:has(.page-nav){padding-bottom:0}
 .intro-page .page-nav::before{width:100%;left:0;transform:none}
 .intro-page[data-screen="E1"]{padding-bottom:0}

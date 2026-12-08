@@ -8,7 +8,7 @@ O curso é um site estático em JavaScript puro, sem framework. O build usa o [V
 
 ## Trabalhar no curso (sem WordPress)
 
-Requer Node.js 20 ou mais recente. Na primeira vez, instale as dependências:
+Requer Node.js 20.19 ou mais recente (ou 22.12+), exigência do Vite. Na primeira vez, instale as dependências:
 
 ```sh
 npm install
@@ -56,7 +56,7 @@ Ao criar uma imagem nova pelo JavaScript, use `asset()`. Sem isso, a imagem func
 
 ### Build
 
-O `vite build` junta o JavaScript e o CSS em um arquivo cada, com hash no nome; o `curso.json` também sai com hash. Depois, o `scripts/rotas.mjs` grava um `index.html` (a casca, com o `<title>` da tela) para cada `path`, `legacyPath` e endereço de alias, além de `/sumario/`, `/creditos/` e `404.html`. O GitHub Pages não reescreve endereços, e assim qualquer tela aberta direto responde normalmente. O script falha se um alias apontar para uma tela inexistente.
+O `vite build` junta o JavaScript e o CSS em um arquivo cada, com hash no nome; o `curso.json` também sai com hash e compactado (no repositório ele fica formatado, com indentação, para que o diff e o merge mostrem só o que mudou: mantenha assim ao editar). Depois, o `scripts/rotas.mjs` grava um `index.html` (a casca, com o `<title>` da tela) para cada `path`, `legacyPath` e endereço de alias, para o código de cada tela e alias (`/m4-06/`), para a raiz e para `/sumario/` e `/creditos/`, além do `404.html`. O GitHub Pages não reescreve endereços, e assim qualquer tela aberta direto responde normalmente. O script falha se um alias apontar para uma tela inexistente.
 
 Ele também grava o `rotas.json` (endereço → título e endereço atual), que o WordPress vai usar para responder 404 e redirecionar endereços antigos.
 
@@ -91,7 +91,7 @@ O Pages só funciona com o repositório **público**. Para ligar, use Settings �
 
 ### Site do CLIC (WordPress)
 
-A fazer: o plugin ainda não tem o PHP que serve o curso em `clic.tltlab.org/curso/`.
+A fazer: o plugin ainda não tem o PHP que serve o curso em `clic.tltlab.org/curso/`. Ao fazê-lo, enviar os cabeçalhos que a publicação antiga na Vercel mandava: `X-Content-Type-Options: nosniff` e `Referrer-Policy: strict-origin-when-cross-origin`.
 
 ## Repositório original
 

@@ -1,9 +1,12 @@
+import {holdStepNavigation} from './step-navigation.js';
 // M3-05: quatro lâminas empilhadas, cada uma com uma ilustração mínima. A lâmina escolhida sobe,
 // as outras se afastam e o descritivo do componente abre no lugar do texto de abertura.
 const ARTES=["<svg viewBox=\"0 0 120 130\" aria-hidden=\"true\"><ellipse cx=\"44\" cy=\"112\" rx=\"22\" ry=\"5\" fill=\"#2d2d2e22\"/><circle cx=\"44\" cy=\"63\" r=\"7\" fill=\"#23262f\"/><path d=\"M37 73h14l3 26h-5l-1 13h-4l-1-13h-4l-1 13h-4l-1-13h-5z\" fill=\"#23262f\"/><path d=\"M62 18h46a8 8 0 0 1 8 8v26a8 8 0 0 1-8 8H84l-12 12 2-12h-12a8 8 0 0 1-8-8V26a8 8 0 0 1 8-8z\" transform=\"translate(-8 -4)\" fill=\"#fff\" stroke=\"#23262f\" stroke-width=\"2\"/><text x=\"82\" y=\"52\" text-anchor=\"middle\" font-family=\"Rubik,sans-serif\" font-weight=\"500\" font-size=\"30\" fill=\"#d95a2f\">?</text></svg>", "<svg viewBox=\"0 0 120 130\" aria-hidden=\"true\"><ellipse cx=\"60\" cy=\"116\" rx=\"52\" ry=\"5\" fill=\"#2d2d2e22\"/><rect x=\"4\" y=\"82\" width=\"38\" height=\"32\" fill=\"#a79fd0\" stroke=\"#23262f\" stroke-width=\"2\"/><rect x=\"78\" y=\"82\" width=\"38\" height=\"32\" fill=\"#86bfd2\" stroke=\"#23262f\" stroke-width=\"2\"/><path d=\"M42 82Q60 60 78 82\" fill=\"none\" stroke=\"#23262f\" stroke-width=\"3\" stroke-dasharray=\"1 0\"/><circle cx=\"22\" cy=\"40\" r=\"7\" fill=\"#23262f\"/><path d=\"M15 50h14l3 22h-4l-1 10h-4l-1-10h-4l-1 10h-4l-1-10h-4z\" fill=\"#23262f\"/></svg>", "<svg viewBox=\"0 0 120 130\" aria-hidden=\"true\"><ellipse cx=\"60\" cy=\"116\" rx=\"50\" ry=\"5\" fill=\"#2d2d2e22\"/><circle cx=\"36\" cy=\"46\" r=\"7\" fill=\"#23262f\"/><path d=\"M29 56h14l3 28h-5l-1 30h-4l-1-30h-4l-1 30h-4l-1-30h-5z\" fill=\"#23262f\" transform=\"translate(0 -2)\"/><path d=\"M42 60l22-20\" stroke=\"#23262f\" stroke-width=\"5\" stroke-linecap=\"round\"/><rect x=\"58\" y=\"14\" width=\"24\" height=\"24\" fill=\"#e3c258\" stroke=\"#23262f\" stroke-width=\"2\" transform=\"rotate(12 70 26)\"/><rect x=\"82\" y=\"92\" width=\"26\" height=\"22\" fill=\"#d95a2f\" stroke=\"#23262f\" stroke-width=\"2\"/><rect x=\"86\" y=\"70\" width=\"26\" height=\"22\" fill=\"#a79fd0\" stroke=\"#23262f\" stroke-width=\"2\"/></svg>", "<svg viewBox=\"0 0 120 130\" aria-hidden=\"true\"><ellipse cx=\"60\" cy=\"116\" rx=\"46\" ry=\"5\" fill=\"#2d2d2e22\"/><circle cx=\"34\" cy=\"68\" r=\"7\" fill=\"#23262f\"/><path d=\"M27 78h14l3 24h-5l-1 12h-4l-1-12h-4l-1 12h-4l-1-12h-5z\" fill=\"#23262f\" transform=\"translate(0 -1)\"/><circle cx=\"96\" cy=\"76\" r=\"6\" fill=\"#23262f\"/><path d=\"M90 85h12l3 20h-4l-1 10h-3l-1-10h-3l-1 10h-3l-1-10h-4z\" fill=\"#23262f\"/><circle cx=\"48\" cy=\"56\" r=\"2.6\" fill=\"#fff\" stroke=\"#23262f\" stroke-width=\"1.6\"/><circle cx=\"55\" cy=\"47\" r=\"3.6\" fill=\"#fff\" stroke=\"#23262f\" stroke-width=\"1.6\"/><path d=\"M52 34a10 10 0 0 1 12-11 12 12 0 0 1 22-2 11 11 0 0 1 16 10 10 10 0 0 1-4 18H64a9 9 0 0 1-12-15z\" fill=\"#fff\" stroke=\"#23262f\" stroke-width=\"2\"/><ellipse cx=\"82\" cy=\"34\" rx=\"9\" ry=\"8\" fill=\"#d95a2f\" stroke=\"#23262f\" stroke-width=\"1.6\"/></svg>"];
 const CORES=[['#d9d3ee','#a79fd0'],['#c3e3ee','#86bfd2'],['#fbe9a6','#e3c258'],['#f9cdb7','#e39a78']];
 const BASE_L=440,BASE_A=560,X=220,YS=[118,232,346,460],ESCALA=.86,ABRE=34;
-let resizeTimer=0;
+let resizeTimer=0,refit=null;
+// Um só ouvinte para a janela toda; ele reajusta a tela que estiver aberta (antes, cada visita acrescentava outro).
+addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>refit?.(),80);});
 
 function el(tag,attrs={},...children){
   const node=document.createElement(tag);
@@ -73,7 +76,7 @@ export function composeM3Anatomy(body,screen,data){
     }
     before=n;
   }
-  body.goAnatomy=go;body.anatomyStep=()=>step;
+  body.goPart=go;body.partIndex=()=>step;body.partCount=5;
   function fit(){
     const available=Math.max(240,layout.clientWidth<760?layout.clientWidth:layout.clientWidth-layout.querySelector('.m3a-text').clientWidth-32);
     const height=Math.max(.5,(innerHeight-320)/BASE_A);
@@ -83,31 +86,10 @@ export function composeM3Anatomy(body,screen,data){
   body.classList.add('m3-anatomy-screen');
   body.replaceChildren(heading,layout);
   go(0);fit();
-  addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(layout.isConnected)fit();},80);});
+  refit=()=>{if(layout.isConnected)fit();};
   if(typeof ResizeObserver!=='undefined'){new ResizeObserver(()=>{if(layout.isConnected)fit();}).observe(layout);}
   return true;
 }
 
 // Continuar e Voltar percorrem os quatro componentes antes de sair da tela (somente acima de 650 px).
-function holdNavigation(event){
-  if(matchMedia('(max-width:650px)').matches)return;
-  const body=document.querySelector('.m3-anatomy-screen');
-  if(!body||!body.goAnatomy)return;
-  const plain=!(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey);
-  let direction=0;
-  if(event.type==='click'&&plain){
-    if(event.target.closest('.page-nav>a:last-child'))direction=1;
-    else if(event.target.closest('.page-nav>a:first-child'))direction=-1;
-  }else if(event.type==='keydown'&&plain&&!event.target.closest('input,textarea,button,a,summary,dialog')){
-    if(event.key==='ArrowRight')direction=1;else if(event.key==='ArrowLeft')direction=-1;
-  }
-  if(!direction)return;
-  const step=body.anatomyStep();
-  if((direction>0&&step>=4)||(direction<0&&step<=0))return;
-  event.preventDefault();event.stopImmediatePropagation();
-  body.goAnatomy(step+direction);
-}
-if(typeof document!=='undefined'){
-  document.addEventListener('click',holdNavigation,true);
-  document.addEventListener('keydown',holdNavigation,true);
-}
+holdStepNavigation('.m3-anatomy-screen',{when:()=>!matchMedia('(max-width:650px)').matches});

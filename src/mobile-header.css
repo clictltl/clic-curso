@@ -6,8 +6,6 @@
   body.module-view[data-module="2"]{--m-tint:#fee4e2}
   body.module-view[data-module="3"]{--m-tint:#dceff6}
   body.module-view[data-module="4"]{--m-tint:#f8eac6}
-  body.clic-mock.module-view{padding-top:0}
-  body.clic-mock.module-view .clic-mock-header{display:none}
   .module-view>.site-header{display:flex;position:static;align-items:center;justify-content:space-between;min-height:64px;padding:10px 20px 4px;background:var(--m-tint);border:0;box-shadow:none}
   .module-view .site-header .header-brands{display:flex;align-items:center;gap:12px}
   .module-view .site-header .header-brands>a{display:none}

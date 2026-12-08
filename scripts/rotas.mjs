@@ -1,10 +1,11 @@
 // Depois do vite build: cria uma página por endereço do curso e o mapa de rotas.
 //
-//   node scripts/rotas.mjs <pasta do build> <base>
-//   ex.: node scripts/rotas.mjs dist-pages /clic-curso/
+//   node scripts/rotas.mjs <pasta do build>
+//   ex.: node scripts/rotas.mjs dist-pages
 //
 // - <pasta>/<rota>/index.html: cópia da casca (index.html do build) com o <title> da tela, para cada
-//   path, legacyPath e alias, além de /sumario/ e /creditos/. Servidores sem reescrita de endereço
+//   path, legacyPath e alias, para o código de cada tela e de cada alias (/m4-06/, /m3-10/), que o
+//   app.js também aceita, além de /sumario/ e /creditos/. Servidores sem reescrita de endereço
 //   (GitHub Pages, npm run preview) respondem 200 em qualquer tela; o app.js leva os endereços antigos
 //   ao endereço atual.
 // - <pasta>/404.html: a mesma casca, para endereços desconhecidos (o curso mostra "Página não encontrada").
@@ -15,8 +16,8 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const root=path.join(path.dirname(fileURLToPath(import.meta.url)),'..');
-const [outArg,base='/']=process.argv.slice(2);
-if(!outArg){console.error('Uso: node scripts/rotas.mjs <pasta do build> <base>');process.exit(1);}
+const [outArg]=process.argv.slice(2);
+if(!outArg){console.error('Uso: node scripts/rotas.mjs <pasta do build>');process.exit(1);}
 const out=path.resolve(root,outArg);
 
 const data=JSON.parse(await readFile(path.join(root,'src/content/curso.json'),'utf8'));
@@ -43,14 +44,25 @@ for(const alias of data.aliases||[]){
   if(!target)throw Error('Destino de alias ausente: '+alias.target);
   for(const aliasPath of alias.paths)add(aliasPath,pageTitle(target),target.path);
 }
+// Código da tela ou do alias no endereço (/m4-06/): o app.js aceita; só entra se não houver outro endereço igual.
+const byCode=code=>`/${code.toLowerCase()}/`;
+for(const screen of data.screens)if(!routes[byCode(screen.code)])add(byCode(screen.code),pageTitle(screen),screen.path);
+for(const alias of data.aliases||[]){
+  const target=data.screens.find(screen=>screen.code===alias.target);
+  if(!routes[byCode(alias.code)])add(byCode(alias.code),pageTitle(target),target.path);
+}
+// A raiz do curso abre a primeira tela.
+const first=data.screens[0];
+add('/',pageTitle(first),first.path);
 add('/sumario/','Sumário','/sumario/');
 add('/creditos/','Créditos das imagens','/creditos/');
 
 for(const [route,{title}] of Object.entries(routes)){
   const folder=path.join(out,route);
   await mkdir(folder,{recursive:true});
-  await writeFile(path.join(folder,'index.html'),shell.replace(/<title>.*?<\/title>/s,`<title>${escape(title)} | CLIC</title>`));
+  // Função no replace: um título com $& ou $' não vira padrão especial.
+  await writeFile(path.join(folder,'index.html'),shell.replace(/<title>.*?<\/title>/s,()=>`<title>${escape(title)} | CLIC</title>`));
 }
 await writeFile(path.join(out,'404.html'),shell);
 await writeFile(path.join(out,'rotas.json'),JSON.stringify(routes,null,1));
-console.log(`${Object.keys(routes).length} endereços (${data.screens.length} telas) gravados em ${outArg}/ com a base ${base}.`);
+console.log(`${Object.keys(routes).length} endereços (${data.screens.length} telas) gravados em ${outArg}/.`);

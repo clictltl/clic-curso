@@ -1,3 +1,4 @@
+import {holdStepNavigation} from './step-navigation.js';
 import {asset} from './base.js';
 // M4-06: tela-passo do Passo 1, com quatro partes percorridas por Continuar e Voltar (modelo de M3-09).
 // Reúne as antigas M4-06 e M4-07 (esta com o ofício do historiador, antes M4-08). O texto vem do curso.json,
@@ -217,27 +218,8 @@ export function mountStepScreen(body,heading,{names,parts,label,total,modifier='
 
 
 // Continuar e Voltar percorrem as partes antes de sair da tela (setas do teclado também).
-function holdNavigation(event){
-  const root=document.querySelector('.m4p1');
-  if(!root||!root.goPart)return;
-  const plain=!(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey);
-  let direction=0;
-  if(event.type==='click'&&plain&&event.button===0){
-    if(event.target.closest('.page-nav>a:last-child'))direction=1;
-    else if(event.target.closest('.page-nav>a:first-child'))direction=-1;
-  }else if(event.type==='keydown'&&plain&&!event.target.closest('input,textarea,button,a,summary,dialog')){
-    if(event.key==='ArrowRight')direction=1;else if(event.key==='ArrowLeft')direction=-1;
-  }
-  if(!direction)return;
-  const at=root.partIndex();
-  if((direction>0&&at>=root.partCount-1)||(direction<0&&at<=0))return;
-  event.preventDefault();event.stopImmediatePropagation();
-  root.goPart(at+direction);
-}
-if(typeof document!=='undefined'){
-  document.addEventListener('click',holdNavigation,true);
-  document.addEventListener('keydown',holdNavigation,true);
-}
+// Registrado antes de markBack, para que a tela retenha o gesto antes de ele contar como "voltou".
+holdStepNavigation('.m4p1');
 // Registra que a pessoa voltou por Voltar (ou pela seta para a esquerda); só chega aqui quando a tela-passo não reteve o gesto.
 const markBack=event=>{
   const plain=!(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey);

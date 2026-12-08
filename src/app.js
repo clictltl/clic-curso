@@ -522,7 +522,7 @@ function render(focus=true){
   const overviewButton=()=>E('button',{type:'button',class:'plain opening-path','data-open-overview':''},'Ver percurso completo');
   if(screen.module===0){
     if(screen.code==='E1'){
-      const link=overviewButton();link.classList.add('mock-link');body.querySelector('.hero-copy')?.append(link);
+      const link=overviewButton();link.classList.add('hero-path-link');body.querySelector('.hero-copy')?.append(link);
     }else if(screen.code==='F-02'){
       nav.lastElementChild.before(E('a',{href:'/creditos/','data-route':'',class:'plain opening-path'},'Créditos'));
     }else if(screen.code==='F-01')nav.lastElementChild.before(overviewButton());

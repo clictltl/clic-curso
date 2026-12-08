@@ -5,10 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build:pages": "vite build --mode pages && node scripts/rotas.mjs dist-pages /clic-curso/",
+    "build:pages": "vite build --mode pages && node scripts/rotas.mjs dist-pages",
     "preview": "node server.mjs dist-pages /clic-curso/"
   },
   "devDependencies": {
     "vite": "^7.3.8"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
   }
 }

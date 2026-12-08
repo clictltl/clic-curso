@@ -3,7 +3,9 @@ import {defineConfig} from 'vite';
 // Endereço base de cada modo:
 //   npm run dev         → /curso/       (mesmo endereço que o curso terá no site)
 //   npm run build:pages → /clic-curso/  (GitHub Pages: https://clictltl.github.io/clic-curso/)
-const BASES={development:'/curso/',pages:'/clic-curso/'};
+//   npm run build       → ./            (WordPress: endereços relativos; o PHP do plugin completa o index.html
+//                                         e informa as bases em window.CLIC_CURSO, ver src/base.js)
+const BASES={development:'/curso/',pages:'/clic-curso/',wp:'./'};
 
 export default defineConfig(({mode})=>({
   root:'src',

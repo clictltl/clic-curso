@@ -3,9 +3,12 @@
 // endereço real onde o curso está publicado (/curso/ no npm run dev, /clic-curso/ no GitHub Pages).
 //
 // ASSET_ROOT: onde ficam os arquivos (pasta public/ do Vite). ROUTE_ROOT: onde ficam as telas.
-// Hoje são iguais; ficam separados porque no WordPress os arquivos sairão da pasta do plugin.
-export const ASSET_ROOT=import.meta.env.BASE_URL;
-export const ROUTE_ROOT=import.meta.env.VITE_ROUTE_BASE||import.meta.env.BASE_URL;
+// No dev e no Pages, os dois vêm da base do Vite. No WordPress, o build é único para o site local
+// (/meu-site/curso/) e para a produção (/curso/): o PHP informa os dois em window.CLIC_CURSO
+// (arquivos na pasta dist/ do plugin, telas em /curso/).
+const runtime=typeof window!=='undefined'?window.CLIC_CURSO:null;
+export const ASSET_ROOT=runtime?.assetBase||import.meta.env.BASE_URL;
+export const ROUTE_ROOT=runtime?.routeBase||import.meta.env.BASE_URL;
 
 // '/assets/x.svg' → '/clic-curso/assets/x.svg'. Aceita também prefixos ('/assets/composicao/').
 export const asset=path=>typeof path==='string'&&path.startsWith('/assets/')?ASSET_ROOT+path.slice(1):path;

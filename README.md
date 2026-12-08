@@ -1,6 +1,6 @@
 # Como integrar Computação ao Currículo (plugin clic-curso)
 
-Curso do CLIC para professores da Educação Básica. Ele será publicado em `clic.tltlab.org/curso/` por este plugin de WordPress. Enquanto essa integração não fica pronta, há uma versão de teste no GitHub Pages: https://clictltl.github.io/clic-curso/.
+Curso do CLIC para professores da Educação Básica, publicado em `clic.tltlab.org/curso/` por este plugin de WordPress. Há também uma versão de teste no GitHub Pages: https://clictltl.github.io/clic-curso/.
 
 **Autoria.** Conteúdo, desenho e código original de Fernanda Mascheti, no repositório [femascheti/clic-avamec](https://github.com/femascheti/clic-avamec), trazido para cá com todo o histórico (`git log` mostra os commits dela). As alterações novas devem ser feitas **neste** repositório.
 
@@ -17,6 +17,7 @@ npm install
 | Comando | O que faz |
 | --- | --- |
 | `npm run dev` | Abre o curso em `http://localhost:5173/curso/` e recarrega a página sozinho a cada arquivo salvo. É o comando do dia a dia. |
+| `npm run build` | Gera em `dist/` a versão do WordPress (é a pasta que o plugin serve). |
 | `npm run build:pages` | Gera em `dist-pages/` a versão do GitHub Pages (endereço base `/clic-curso/`). |
 | `npm run preview` | Serve o `dist-pages/` em `http://127.0.0.1:4173/clic-curso/`, como o GitHub Pages serviria. Rode depois do `build:pages` para conferir o resultado antes de publicar. `PORT=4192 npm run preview` muda a porta. |
 
@@ -36,6 +37,8 @@ src/
   tokens.css, app.css, course-components.css, module-layout.css, grouped-screens.css, composition.css   base visual
   content/curso.json   todo o conteúdo do curso
   public/assets/       imagens, fontes e logos, copiados sem transformação (figma-*.svg, fotos WebP, subpastas por assunto)
+clic-curso.php         plugin: registra /curso/ e entrega a página (sem o tema do site)
+includes/pagina.php    404, redirecionamentos 301 e montagem da página a partir de dist/index.html
 scripts/rotas.mjs      depois do build, cria uma página por endereço, o 404.html e o rotas.json
 server.mjs             servidor do npm run preview (sem dependências)
 vite.config.js         endereço base de cada modo e pasta de saída
@@ -45,7 +48,7 @@ REVISAO.md             registro histórico das primeiras rodadas de revisão (24
 
 ### Endereços (`src/base.js`)
 
-O `curso.json` e o código usam caminhos **relativos à raiz do curso**: `/modulo-1/abertura/` para telas e `/assets/logo-clic.svg` para arquivos. Eles não mudam conforme o lugar onde o curso é publicado. O `base.js` faz a conversão para o endereço real (`/curso/` no `dev`, `/clic-curso/` no Pages):
+O `curso.json` e o código usam caminhos **relativos à raiz do curso**: `/modulo-1/abertura/` para telas e `/assets/logo-clic.svg` para arquivos. Eles não mudam conforme o lugar onde o curso é publicado. O `base.js` faz a conversão para o endereço real: `/curso/` no `dev` e `/clic-curso/` no Pages, ambos pela base do Vite. No WordPress, o mesmo build serve o site local (`/meu-site/curso/`) e a produção (`/curso/`), e o PHP informa os endereços em `window.CLIC_CURSO`, com as telas em `/curso/` e os arquivos na pasta `dist/` do plugin:
 
 - `asset('/assets/...')`: use em todo arquivo citado no JavaScript (`src`, `href` de imagens).
 - `resolveAssets()`: aplica a mesma troca no conteúdo do `curso.json` logo depois de carregá-lo.
@@ -91,7 +94,18 @@ O Pages só funciona com o repositório **público**. Para ligar, use Settings �
 
 ### Site do CLIC (WordPress)
 
-A fazer: o plugin ainda não tem o PHP que serve o curso em `clic.tltlab.org/curso/`. Ao fazê-lo, enviar os cabeçalhos que a publicação antiga na Vercel mandava: `X-Content-Type-Options: nosniff` e `Referrer-Policy: strict-origin-when-cross-origin`.
+O plugin serve o curso em `/curso/` como uma página independente do tema, sem o cabeçalho, o rodapé e o `wp_head` do site, porque o curso tem cabeçalho próprio. A página é a mesma para quem está logado e para quem não está. O `includes/pagina.php`:
+
+- lê o `dist/rotas.json`: endereços antigos, aliases, códigos de tela e a raiz `/curso/` levam ao endereço atual com 301; endereços desconhecidos recebem 404 (com `noindex`), e o curso mostra "Página não encontrada";
+- entrega o `dist/index.html` com o `<title>` e o `rel=canonical` da tela, e os cabeçalhos `X-Content-Type-Options: nosniff` e `Referrer-Policy: strict-origin-when-cross-origin`.
+
+Para publicar:
+
+1. `npm run build`.
+2. Enviar para `wp-content/plugins/clic-curso/`: `clic-curso.php`, `includes/` e `dist/`, além de `LICENSE` e `LICENSE-CONTEUDO.md`. Não enviar `src/`, `node_modules/`, `scripts/` nem `dist-pages/`. Dentro de `dist/`, envie primeiro `assets/` e por último `index.html` e `rotas.json`.
+3. Na primeira vez, ativar o plugin no painel. A ativação registra o endereço `/curso/`.
+4. Limpar o cache do LiteSpeed, que guarda as páginas do curso para visitantes.
+5. Os arquivos antigos de `dist/assets/` (com outro hash no nome) não são apagados pelo envio. Apague-os à mão depois de um dia, para não quebrar quem estiver com o curso aberto.
 
 ## Repositório original
 

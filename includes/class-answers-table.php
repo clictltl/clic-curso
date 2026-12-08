@@ -85,7 +85,7 @@ class Clic_Curso_Answers_Table extends WP_List_Table {
         echo '<label class="screen-reader-text" for="filter-question">' . esc_html__('Filtrar por pergunta', 'clic-curso') . '</label>';
         echo '<select name="question" id="filter-question"><option value="">' . esc_html__('Todas as perguntas', 'clic-curso') . '</option>';
         foreach (array_keys(clic_curso_questions()) as $question) {
-            printf('<option value="%1$s"%2$s>%1$s</option>', esc_attr($question), selected($current, $question, false));
+            printf('<option value="%s"%s>%s</option>', esc_attr($question), selected($current, $question, false), esc_html(clic_curso_question_label($question)));
         }
         echo '</select>';
         submit_button(__('Filtrar', 'clic-curso'), '', 'filter_action', false);
@@ -179,7 +179,7 @@ class Clic_Curso_Answers_Table extends WP_List_Table {
     }
 
     protected function column_question($item) {
-        return esc_html($item['question']);
+        return esc_html(clic_curso_question_label($item['question']));
     }
 
     protected function column_status($item) {

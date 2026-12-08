@@ -87,7 +87,9 @@ As telas-passo do Módulo 4 e as telas finais usam `mountStepScreen` (`m4-passo1
 
 ### Dados no navegador
 
-Tudo fica em `localStorage`, com o prefixo `clic-avamec:`: `vistas` (códigos das telas vistas), `ultima` (última tela), `nota:<tela>:<campo>:<índice>` (anotações) e `caramelo-atividade`. O menu lateral recolhido fica em `sessionStorage` (`clic-rail-collapsed`). Não há login, servidor de aplicação nem rastreadores. As atividades não bloqueiam o avanço.
+Tudo fica em `localStorage`, com o prefixo `clic-curso:`: `vistas` (códigos das telas vistas), `ultima` (última tela), `nota:<ID>` (anotações), `caramelo-atividade` e `mural-enviada:<pergunta>`. O menu lateral recolhido e a volta à M4 ficam em `sessionStorage` (`clic-curso:rail-collapsed` e `clic-curso:m4-voltou`). Até 08/12/2026 o prefixo era `clic-avamec:`.
+
+**IDs das caixas de texto.** Cada caixa de texto do `curso.json` tem um `data-note` permanente, que é a chave da anotação no navegador: `m1-reflection` a `m4-reflection` nas reflexões e `m1-mural:answer` a `m4-mural:answer` nas telas de fórum (na M3-18, `m3-mural:grade`, `m3-mural:skills` e `m3-mural:artifact`). O ID não depende do código nem da posição da tela: dá para renumerar telas e mudar caixas de lugar sem perder as anotações de ninguém. Uma caixa nova precisa de um ID novo; nunca reaproveite nem renomeie um ID que já esteja no ar. Não há login, servidor de aplicação nem rastreadores. As atividades não bloqueiam o avanço.
 
 ## Publicação
 
@@ -106,14 +108,14 @@ O plugin serve o curso em `/curso/` como uma página independente do tema, sem o
 
 ### Mural das telas de fórum
 
-Nas telas de fórum (M1-14, M2-17, M3-18 e M4-25-F), além de salvar a anotação no navegador, quem faz o curso pode enviar a resposta para o mural e ver as respostas já publicadas, num modal.
+Nas telas de fórum (hoje M1-14, M2-17, M3-18 e M4-25-F), além de salvar a anotação no navegador, quem faz o curso pode enviar a resposta para o mural e ver as respostas já publicadas, num modal.
 
 - **Envio sem identificação:** o plugin grava só a pergunta, o texto e a data (sem hora). Não grava usuário, IP nem identificador do navegador. Cada envio é uma resposta nova; quem enviou não pode apagar nem editar. O navegador guarda só um hash do texto enviado, para o botão mostrar "Enviada" até o texto mudar.
 - **Proteção:** campo escondido contra robôs e limite de 60 envios por hora para cada endereço de rede. O limite é contado num transient com o hash do IP, que expira em uma hora. Cada campo aceita até 2.000 caracteres.
 - **Curadoria:** no painel, em Curso › Respostas, só para administradores. Cada resposta é **nova**, **selecionada** (aparece no mural) ou **não selecionada** (fica guardada fora do mural). Dá para editar o texto (o original não fica guardado) e remover de vez.
 - **Mural:** mostra só as selecionadas da tela, das mais novas para as mais antigas, com mês e ano.
 - **Fora do WordPress:** no GitHub Pages e no `npm run dev`, as telas de fórum ficam sem o envio e sem o mural, porque não há o `window.CLIC_CURSO.answersApi`.
-- **Telas e campos:** os códigos das telas e os nomes dos campos estão em `src/answers.js` (`QUESTIONS`) e em `includes/answers.php` (`clic_curso_questions`). Os dois precisam ser iguais.
+- **Perguntas e campos:** o `answers.js` lê a pergunta e o campo do `data-note` das caixas (`m3-mural:grade` = pergunta `m3-mural`, campo `grade`). O servidor só aceita o que está em `includes/answers.php` (`clic_curso_questions`): uma pergunta nova de mural precisa entrar nos dois lugares. As respostas gravadas ficam ligadas a esse ID, não ao código da tela.
 
 A tabela (`{prefixo}clic_course_answers`) é criada na ativação ou na primeira requisição depois da publicação. Ao alterá-la, suba `CLIC_CURSO_DB_VERSION` em `includes/install.php`.
 

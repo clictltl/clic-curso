@@ -21,9 +21,11 @@ const steps={
   3:[['Pontes pedagógicas','M3-01'],['Anatomia de uma SD','M3-05'],['Como nasce uma sequência','M3-07'],['Para inspirar','M3-17'],['Fórum','M3-18']],
   4:[['O incômodo','M4-01'],['Passo 1: cotidiano','M4-06'],['Passo 2: pesquisa','M4-09'],['Passo 3: incômodos revisitados','M4-12'],['Passo 4: usar, editar e criar','M4-15'],['Passo 5: avaliação','M4-18'],['Sua vez','M4-23'],['Fórum','M4-25-F']]
 };
-const readStore=(key,fallback)=>{try{return JSON.parse(localStorage.getItem('clic-avamec:'+key))??fallback;}catch{return fallback;}};
+// Tudo o que o curso guarda no navegador usa este prefixo (até 08/12/2026 era clic-avamec:). m4-passo1.js e m4-fecho.js repetem o prefixo na chave de sessão da volta à M4.
+const STORE_PREFIX='clic-curso:';
+const readStore=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(STORE_PREFIX+key))??fallback;}catch{return fallback;}};
 let storageWarned=false;
-const saveStore=(key,value)=>{try{localStorage.setItem('clic-avamec:'+key,JSON.stringify(value));return true;}catch{if(!storageWarned){notify('O navegador não permitiu salvar. Copie suas anotações antes de sair.');storageWarned=true;}return false;}};
+const saveStore=(key,value)=>{try{localStorage.setItem(STORE_PREFIX+key,JSON.stringify(value));return true;}catch{if(!storageWarned){notify('O navegador não permitiu salvar. Copie suas anotações antes de sair.');storageWarned=true;}return false;}};
 const aliases=DATA.aliases||[];
 const canonicalCode=code=>aliases.find(alias=>alias.code===code)?.target||code;
 let visited=new Set(readStore('vistas',[]).flatMap(code=>[code,canonicalCode(code)]));
@@ -141,6 +143,14 @@ function axisCards(){
     card.append(summary,E('div',{class:'axis-body'},E('p',{},axis.text)));list.append(card);
   });return list;
 }
+// Chave da anotação no navegador: o data-note da caixa no curso.json, um ID permanente que não depende
+// da tela nem da posição (m1-reflection, m3-mural:skills). Caixa nova = ID novo, nunca um reaproveitado.
+// Sem data-note, a chave cai no código da tela e na posição, que mudam quando o conteúdo muda.
+function noteKey(field,i){
+  if(field.dataset.note&&!field.dataset.note.startsWith('campo-'))return `nota:${field.dataset.note}`;
+  console.warn('Caixa de texto sem data-note no curso.json:',current.code);
+  return `nota:${current.code}:campo:${i}`;
+}
 function attachNotes(container){
   // Cartão de fórum: bolotas reais do CLIC no canto superior direito, vazando para fora do quadro (como em M1-05).
   const forumCard=container.querySelector('[data-name^="Cartão de fórum"]');
@@ -165,7 +175,7 @@ function attachNotes(container){
     const fieldLabel=label&&field.parentElement.dataset.name?.startsWith('Campo')?label:field.getAttribute('aria-label')||'Sua resposta';
     field.setAttribute('aria-label',`${fieldLabel}: ${context}`);
     field.setAttribute('aria-describedby',[field.getAttribute('aria-describedby'),hintId].filter(Boolean).join(' '));
-    const key=`nota:${current.code}:${field.dataset.note||'campo'}:${i}`;
+    const key=noteKey(field,i);
     field.value=readStore(key,'');field.addEventListener('input',()=>saveStore(key,field.value));
   });
   if(fields.length){
@@ -176,7 +186,7 @@ function attachNotes(container){
     // O texto já é guardado a cada tecla; o botão grava de novo no navegador e copia para a área de transferência.
     const value=fields.map((f,i)=>{const answer=f.value.trim();return answer&&current.code==='M3-18'?`${['Ano escolar','Habilidades','Artefato'][i]}: ${answer}`:answer;}).filter(Boolean).join('\n\n');
     if(!value){notify('Escreva sua anotação antes de salvar.');fields[0]?.focus();return;}
-    fields.forEach((f,i)=>saveStore(`nota:${current.code}:${f.dataset.note||'campo'}:${i}`,f.value));
+    fields.forEach((f,i)=>saveStore(noteKey(f,i),f.value));
     try{await navigator.clipboard.writeText(value);notify('Anotação salva neste navegador e copiada.');}
     catch{fields[0]?.focus();fields[0]?.select();notify('Anotação salva neste navegador. Para copiá-la, selecione o texto e use o menu do navegador.');}
   });
@@ -225,12 +235,12 @@ function moduleRail(screen){
     E('span',{class:'menu-icon','aria-hidden':'true'},E('i'),E('i'),E('i')));
   collapse.addEventListener('click',()=>{
     document.body.classList.add('rail-collapsed');
-    try{sessionStorage.setItem('clic-rail-collapsed','1');}catch{}
+    try{sessionStorage.setItem('clic-curso:rail-collapsed','1');}catch{}
     expand.focus({preventScroll:true});
   });
   expand.addEventListener('click',()=>{
     document.body.classList.remove('rail-collapsed');
-    try{sessionStorage.removeItem('clic-rail-collapsed');}catch{}
+    try{sessionStorage.removeItem('clic-curso:rail-collapsed');}catch{}
     collapse.focus({preventScroll:true});
   });
   rail.append(top,groups);
@@ -244,7 +254,7 @@ function openModal(key,trigger=document.activeElement,start=0){
   const target=document.querySelector('#modal-content'),header=modal.querySelector('.modal-top');
   modal.insertBefore(header,target);target.replaceChildren();modal.classList.toggle('papert-modal',key==='papert'||key==='freire'||key==='piaget');
   modal.classList.toggle('caramelo-modal',key==='caramelo');modal.classList.toggle('novelo-modal',key==='novelo');modal.classList.toggle('mural-modal',key==='mural');
-  if(key==='mural'){document.querySelector('#modal-title').textContent=MURAL_TITLE;renderMural(target,current.code);modal.showModal();modal.scrollTop=0;return;}
+  if(key==='mural'){document.querySelector('#modal-title').textContent=MURAL_TITLE;renderMural(target);modal.showModal();modal.scrollTop=0;return;}
   if(key==='caramelo'){document.querySelector('#modal-title').textContent='Caramelo';renderCarameloModal(target,modal,{start,onActivity:()=>saveStore('caramelo-atividade',[true])});modal.showModal();return;}
   if(key==='novelo'){document.querySelector('#modal-title').textContent='Conheça o Novelo';target.append(E('p',{},'Crie conversas e narrativas com caminhos diferentes. No Novelo, mensagens e perguntas se conectam por opções que você escolhe.'),E('img',{class:'novelo-preview',src:asset('/assets/novelo.webp'),alt:'Interface do Novelo com blocos de mensagens e conexões entre caminhos.'}),E('a',{class:'pill',href:'https://clic.tltlab.org/app/novelo/editor',target:'_blank',rel:'noopener noreferrer'},'Experimentar no Novelo'));modal.showModal();return;}
   const nodes=DATA.modals[key]||[];
@@ -502,7 +512,7 @@ function render(focus=true){
   if(railed){
     const [rail,expand]=moduleRail(screen);
     main.before(rail,expand);
-    try{if(sessionStorage.getItem('clic-rail-collapsed')==='1')document.body.classList.add('rail-collapsed');}catch{}
+    try{if(sessionStorage.getItem('clic-curso:rail-collapsed')==='1')document.body.classList.add('rail-collapsed');}catch{}
   }
   const reading=E('article',{class:'reading','aria-label':screen.title});
   if(railed)reading.append(moduleContext(screen,titles[screen.module],position,moduleScreens.length));
@@ -533,7 +543,7 @@ function render(focus=true){
   if(opening)nav.lastElementChild.before(overviewButton());
   if(screen.code!=='E1')reading.append(nav);
   const layout=E('div',{class:'layout no-aside'},reading);main.replaceChildren(layout);
-  attachNotes(body);attachAnswers(body,screen.code,{notify,readStore,saveStore});attachTips(body,screen);tidyMarks(body);normalizeEmphasis(body);for(const el of body.querySelectorAll('[style]'))if(el.style.textDecorationLine.includes('underline'))el.style.textDecoration='none';prepareDisclosures(body);
+  attachNotes(body);attachAnswers(body,{notify,readStore,saveStore});attachTips(body,screen);tidyMarks(body);normalizeEmphasis(body);for(const el of body.querySelectorAll('[style]'))if(el.style.textDecorationLine.includes('underline'))el.style.textDecoration='none';prepareDisclosures(body);
   // Telas com partes montadas sob demanda (M3-09) pedem os balões de novo a cada parte exibida.
   body.addEventListener('clic:part-shown',()=>{attachTips(body,screen);for(const el of body.querySelectorAll('[style]'))if(el.style.textDecorationLine.includes('underline'))el.style.textDecoration='none';});
   if(focus)main.focus();

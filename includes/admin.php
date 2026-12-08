@@ -173,7 +173,7 @@ function clic_curso_admin_render_edit($id) {
     $error = sanitize_key($_GET['error'] ?? '');
     ?>
     <div class="wrap">
-        <h1><?php echo esc_html(sprintf(__('Editar resposta (%s)', 'clic-curso'), $row['question'])); ?></h1>
+        <h1><?php echo esc_html(sprintf(__('Editar resposta (%s)', 'clic-curso'), clic_curso_question_label($row['question']))); ?></h1>
         <p><?php esc_html_e('O texto editado substitui o enviado; o original não fica guardado. O status não muda.', 'clic-curso'); ?></p>
         <?php if ($error) : ?>
             <div class="notice notice-error"><p><?php echo esc_html($errors[$error] ?? __('Não foi possível salvar.', 'clic-curso')); ?></p></div>

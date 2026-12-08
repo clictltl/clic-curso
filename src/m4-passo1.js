@@ -15,7 +15,7 @@ export const BOLOTAS=[
   {src:ASSETS+'bolota-laranja.svg',w:22,h:19}
 ];
 const PARTS=['O princípio','A primeira aula','Reações da turma','O ofício do historiador'];
-const BACK_KEY='clic-avamec:m4-voltou';
+const BACK_KEY='clic-curso:m4-voltou';
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export const el=(tag,attrs={},...kids)=>{

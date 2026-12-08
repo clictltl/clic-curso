@@ -19,16 +19,28 @@ const CLIC_CURSO_MAX_CHARS   = 2000;
 const CLIC_CURSO_MURAL_PAGE  = 20;
 
 /**
- * Telas de fórum que aceitam envio, com os campos de cada uma (na ordem da tela).
- * Os códigos e os nomes dos campos são os mesmos de src/answers.js.
+ * Perguntas que aceitam envio, com os campos de cada uma (na ordem da tela).
+ * Os IDs são permanentes e vêm do data-note das caixas no curso.json ("m3-mural:grade" = pergunta
+ * m3-mural, campo grade). Não dependem do código da tela: se a tela for renumerada, nada muda aqui.
  */
 function clic_curso_questions() {
     return [
-        'M1-14'   => ['answer'],
-        'M2-17'   => ['answer'],
-        'M3-18'   => ['grade', 'skills', 'artifact'],
-        'M4-25-F' => ['answer'],
+        'm1-mural' => ['answer'],
+        'm2-mural' => ['answer'],
+        'm3-mural' => ['grade', 'skills', 'artifact'],
+        'm4-mural' => ['answer'],
     ];
+}
+
+/** Nome da pergunta na curadoria. */
+function clic_curso_question_label($question) {
+    $labels = [
+        'm1-mural' => __('Módulo 1', 'clic-curso'),
+        'm2-mural' => __('Módulo 2', 'clic-curso'),
+        'm3-mural' => __('Módulo 3', 'clic-curso'),
+        'm4-mural' => __('Módulo 4', 'clic-curso'),
+    ];
+    return $labels[$question] ?? $question;
 }
 
 /** Nome de cada campo na curadoria (só aparece quando a tela tem mais de um). */

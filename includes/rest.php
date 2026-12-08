@@ -2,7 +2,7 @@
 /**
  * Rotas do mural (públicas, sem login):
  * - POST /wp-json/clic/v1/course/answers  {question, answer: {campo: texto}, website}
- * - GET  /wp-json/clic/v1/course/answers?question=M1-14&page=1  só as selecionadas
+ * - GET  /wp-json/clic/v1/course/answers?question=m1-mural&page=1  só as selecionadas
  *
  * O POST não pede nonce: a página do curso vai para o cache, e o envio não depende de sessão.
  * Mesmo com o cookie de login, o WordPress trata a requisição sem nonce como anônima, então nada

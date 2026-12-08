@@ -23,7 +23,7 @@ function clic_curso_install_tables() {
     global $wpdb;
     require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 
-    // question: código da tela (M1-14). answer: JSON com os campos ({"answer": "..."}).
+    // question: ID da pergunta (m1-mural, ver clic_curso_questions). answer: JSON com os campos ({"answer": "..."}).
     // status: new, selected ou not_selected (ver includes/answers.php).
     // Não ponha comentários dentro do SQL: o dbDelta não os entende.
     $table = clic_curso_answers_table();

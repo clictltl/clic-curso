@@ -36,9 +36,17 @@ export const MURAL_TITLE=TEXT.muralTitle;
 const API=typeof window!=='undefined'?window.CLIC_CURSO?.answersApi:null;
 export const MAX_CHARS=2000;
 
-// Telas que aceitam envio e os campos de cada uma, na ordem das caixas de texto da tela.
-// Os mesmos códigos e nomes estão em includes/answers.php (clic_curso_questions).
-export const QUESTIONS={'M1-14':['answer'],'M2-17':['answer'],'M3-18':['grade','skills','artifact'],'M4-25-F':['answer']};
+// A pergunta e os campos vêm do data-note das caixas no curso.json: "m3-mural:grade" = pergunta m3-mural,
+// campo grade. São IDs permanentes, que não dependem do código nem da posição da tela. O servidor só aceita
+// as perguntas e os campos listados em includes/answers.php (clic_curso_questions): os dois precisam bater.
+const NOTE_PATTERN=/^([a-z0-9-]+-mural):([a-z]+)$/;
+function readQuestion(fields){
+  const parts=fields.map(f=>NOTE_PATTERN.exec(f.dataset.note||''));
+  if(!parts.length||parts.some(m=>!m||m[1]!==parts[0][1]))return null;
+  return {question:parts[0][1],fieldNames:parts.map(m=>m[2])};
+}
+// Pergunta da tela aberta, usada pelo modal do mural.
+let shown=null;
 
 const el=(tag,props={},...children)=>{const n=document.createElement(tag);for(const[k,v]of Object.entries(props)){if(k==='class')n.className=v;else n.setAttribute(k,String(v));}n.append(...children.filter(c=>c!=null));return n;};
 
@@ -49,15 +57,18 @@ function signature(answer){let h=5381;const s=JSON.stringify(answer);for(let i=0
  * Acrescenta ao cartão de fórum o aviso, o botão "Enviar para o mural" e o "Ver mural".
  * helpers: {notify, readStore, saveStore} do app.js.
  */
-export function attachAnswers(container,code,{notify,readStore,saveStore}){
-  const fieldNames=QUESTIONS[code];
+export function attachAnswers(container,{notify,readStore,saveStore}){
+  shown=null;
   const card=container.querySelector('.forum-card');
-  if(!API||!fieldNames||!card||card.querySelector('.answers-actions'))return;
+  if(!API||!card||card.querySelector('.answers-actions'))return;
   const fields=[...card.querySelectorAll('textarea')];
   const copy=card.querySelector('[data-copy]');
-  if(fields.length!==fieldNames.length||!copy)return;
+  const found=readQuestion(fields);
+  if(!found||!copy)return;
+  shown=found;
+  const {question,fieldNames}=found;
 
-  const noticeId=`answers-notice-${code}`;
+  const noticeId=`answers-notice-${question}`;
   const notice=el('p',{class:'note-info answers-notice',id:noticeId},TEXT.notice);
   (card.querySelector('.note-info')||fields.at(-1)).after(notice);
 
@@ -73,7 +84,7 @@ export function attachAnswers(container,code,{notify,readStore,saveStore}){
   copy.replaceWith(actions);
   actions.append(copy,send,trapBox);
 
-  const storeKey=`mural-enviada:${code}`;
+  const storeKey=`mural-enviada:${question}`;
   const current=()=>Object.fromEntries(fieldNames.map((name,i)=>[name,fields[i].value.trim()]));
   let sending=false;
   const refresh=()=>{
@@ -93,7 +104,7 @@ export function attachAnswers(container,code,{notify,readStore,saveStore}){
     sending=true;send.disabled=true;send.setAttribute('aria-busy','true');send.textContent=TEXT.sending;
     let status=0;
     try{
-      const response=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',body:JSON.stringify({question:code,answer,website:trap.value})});
+      const response=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',body:JSON.stringify({question,answer,website:trap.value})});
       status=response.status;
     }catch{status=0;}
     sending=false;send.removeAttribute('aria-busy');
@@ -121,9 +132,9 @@ function renderItem(answer,fieldNames){
 }
 
 /** Conteúdo do modal do mural (chamado pelo openModal do app.js, com o modal já limpo). */
-export function renderMural(target,code){
-  const fieldNames=QUESTIONS[code];
-  if(!API||!fieldNames)return;
+export function renderMural(target){
+  if(!API||!shown)return;
+  const {question,fieldNames}=shown;
   const list=el('ul',{class:'mural-list'});
   const status=el('p',{class:'mural-status',role:'status'});
   const more=el('button',{type:'button',class:'secondary mural-more',hidden:''},TEXT.muralMore);
@@ -134,7 +145,7 @@ export function renderMural(target,code){
     if(loading)return;loading=true;
     more.hidden=true;status.replaceChildren(TEXT.muralLoading);
     try{
-      const response=await fetch(`${API}?question=${encodeURIComponent(code)}&page=${page+1}`,{credentials:'omit'});
+      const response=await fetch(`${API}?question=${encodeURIComponent(question)}&page=${page+1}`,{credentials:'omit'});
       if(!response.ok)throw Error(response.status);
       const data=await response.json();
       page+=1;

@@ -124,7 +124,7 @@ export function composeM4Bastidores(body,screen,data){
   }
   root.goPart=go;root.partIndex=()=>current;root.partCount=cards.length;
   let cameBack=false;
-  try{cameBack=Date.now()-Number(sessionStorage.getItem('clic-avamec:m4-voltou')||0)<4000;sessionStorage.removeItem('clic-avamec:m4-voltou');}catch{}
+  try{cameBack=Date.now()-Number(sessionStorage.getItem('clic-curso:m4-voltou')||0)<4000;sessionStorage.removeItem('clic-curso:m4-voltou');}catch{}
   go(cameBack?cards.length-1:0,false);
   queueMicrotask(()=>{if(!progress){progress=root.closest('.reading')?.querySelector('.composition-position progress')||null;if(progress)base=Number(progress.getAttribute('value'));}if(progress)progress.value=base-1+(current+1)/cards.length;});
   heading.classList.add('m4p1-heading');

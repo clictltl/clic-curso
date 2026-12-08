@@ -87,7 +87,7 @@ function clic_curso_serve() {
 /**
  * Completa o dist/index.html:
  * - endereços relativos do build ("./assets/...") → pasta dist/ do plugin;
- * - window.CLIC_CURSO com as bases de endereço, antes do script do curso (ver src/base.js);
+ * - window.CLIC_CURSO com as bases de endereço e o endereço da rota das respostas, antes do script do curso (ver src/base.js);
  * - <title> e rel=canonical da tela.
  */
 function clic_curso_build_page($html, $route, $course_path, $base) {
@@ -97,6 +97,8 @@ function clic_curso_build_page($html, $route, $course_path, $base) {
     $config = wp_json_encode([
         'assetBase' => (string) wp_parse_url($dist, PHP_URL_PATH),
         'routeBase' => $base,
+        // Envio de respostas e mural (src/answers.js). Sem esta chave (GitHub Pages, npm run dev), ficam desligados.
+        'answersApi' => (string) wp_parse_url(rest_url('clic/v1/course/answers'), PHP_URL_PATH),
     ], JSON_UNESCAPED_SLASHES);
     $head = "<script>window.CLIC_CURSO={$config};</script>\n";
 

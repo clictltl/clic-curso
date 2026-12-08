@@ -29,6 +29,8 @@ As anotações e o progresso ficam no `localStorage` do navegador, que é separa
 src/
   index.html           casca única: cabeçalho do curso, <main>, diálogos e as folhas de estilo
   base.js              endereços: converte caminhos do curso para o endereço publicado (ver abaixo)
+  answers.js, answers.css   mural das telas de fórum: envio da resposta e modal (só no WordPress)
+  i18n.js              textos de interface novos, com t('chave')
   app.js               roteamento, renderização, menu lateral, Sumário, percurso, balões, modais, anotações
   composition.js       montagem das telas por código (composeScreen) e transições entre telas
   m1-*, m2-*, m3-*, m4-*   um .js e/ou .css por tela ou família de telas
@@ -39,6 +41,10 @@ src/
   public/assets/       imagens, fontes e logos, copiados sem transformação (figma-*.svg, fotos WebP, subpastas por assunto)
 clic-curso.php         plugin: registra /curso/ e entrega a página (sem o tema do site)
 includes/page.php      404, redirecionamentos 301 e montagem da página a partir de dist/index.html
+includes/install.php   tabela das respostas do mural (versão em CLIC_CURSO_DB_VERSION)
+includes/answers.php   perguntas aceitas, status e acesso à tabela
+includes/rest.php      rotas do mural: POST e GET /wp-json/clic/v1/course/answers
+includes/admin.php, includes/class-answers-table.php   curadoria no painel (Curso › Respostas)
 scripts/rotas.mjs      depois do build, cria uma página por endereço, o 404.html e o rotas.json
 server.mjs             servidor do npm run preview (sem dependências)
 vite.config.js         endereço base de cada modo e pasta de saída
@@ -98,6 +104,19 @@ O plugin serve o curso em `/curso/` como uma página independente do tema, sem o
 
 - lê o `dist/rotas.json`: endereços antigos, aliases, códigos de tela e a raiz `/curso/` levam ao endereço atual com 301; endereços desconhecidos recebem 404 (com `noindex`), e o curso mostra "Página não encontrada";
 - entrega o `dist/index.html` com o `<title>` e o `rel=canonical` da tela, e os cabeçalhos `X-Content-Type-Options: nosniff` e `Referrer-Policy: strict-origin-when-cross-origin`.
+
+### Mural das telas de fórum
+
+Nas telas de fórum (M1-14, M2-17, M3-18 e M4-25-F), além de salvar a anotação no navegador, quem faz o curso pode enviar a resposta para o mural e ver as respostas já publicadas, num modal.
+
+- **Envio sem identificação:** o plugin grava só a pergunta, o texto e a data (sem hora). Não grava usuário, IP nem identificador do navegador. Cada envio é uma resposta nova; quem enviou não pode apagar nem editar. O navegador guarda só um hash do texto enviado, para o botão mostrar "Enviada" até o texto mudar.
+- **Proteção:** campo escondido contra robôs e limite de 60 envios por hora para cada endereço de rede. O limite é contado num transient com o hash do IP, que expira em uma hora. Cada campo aceita até 2.000 caracteres.
+- **Curadoria:** no painel, em Curso › Respostas, só para administradores. Cada resposta é **nova**, **selecionada** (aparece no mural) ou **não selecionada** (fica guardada fora do mural). Dá para editar o texto (o original não fica guardado) e remover de vez.
+- **Mural:** mostra só as selecionadas da tela, das mais novas para as mais antigas, com mês e ano.
+- **Fora do WordPress:** no GitHub Pages e no `npm run dev`, as telas de fórum ficam sem o envio e sem o mural, porque não há o `window.CLIC_CURSO.answersApi`.
+- **Telas e campos:** os códigos das telas e os nomes dos campos estão em `src/answers.js` (`QUESTIONS`) e em `includes/answers.php` (`clic_curso_questions`). Os dois precisam ser iguais.
+
+A tabela (`{prefixo}clic_course_answers`) é criada na ativação ou na primeira requisição depois da publicação. Ao alterá-la, suba `CLIC_CURSO_DB_VERSION` em `includes/install.php`.
 
 Para publicar:
 

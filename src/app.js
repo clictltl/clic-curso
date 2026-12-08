@@ -9,6 +9,8 @@ import {renderCarameloModal,ACTIVITY_SLIDE} from './caramelo-modal.js';
 import {createColoringAnimation} from './coloring-animation.js';
 import {composeScreen,moduleContext,transitionBetweenScreens,isOpening,isMoving} from './composition.js';
 import {clearCursoFimConfetti} from './curso-fim.js';
+import {attachAnswers,renderMural} from './answers.js';
+import {t} from './i18n.js';
 const main=document.querySelector('main');
 const modal=document.querySelector('#modal');
 const DATA=await fetch(cursoUrl).then(r=>{if(!r.ok)throw Error('Conteúdo indisponível');return r.json();}).then(resolveAssets).catch(()=>null);
@@ -176,7 +178,7 @@ function attachNotes(container){
     const value=fields.map((f,i)=>{const answer=f.value.trim();return answer&&current.code==='M3-18'?`${['Ano escolar','Habilidades','Artefato'][i]}: ${answer}`:answer;}).filter(Boolean).join('\n\n');
     if(!value){notify('Escreva sua anotação antes de salvar.');fields[0]?.focus();return;}
     fields.forEach((f,i)=>saveStore(`nota:${current.code}:${f.dataset.note||'campo'}:${i}`,f.value));
-    try{await navigator.clipboard.writeText(value);notify(container.querySelector('.forum-card')?'Anotação salva neste navegador e copiada. Você pode colá-la no fórum do AVAMEC.':'Anotação salva neste navegador e copiada.');}
+    try{await navigator.clipboard.writeText(value);notify(t('course.notes.copied'));}
     catch{fields[0]?.focus();fields[0]?.select();notify('Anotação salva neste navegador. Para copiá-la, selecione o texto e use o menu do navegador.');}
   });
 }
@@ -242,7 +244,8 @@ function openModal(key,trigger=document.activeElement,start=0){
   hideTip();clearConfetti();document.querySelector('#modal-title').textContent=key==='papert'?'Seymour Papert (1928 a 2016)':key==='freire'?'Paulo Freire (1921 a 1997)':key==='piaget'?'Jean Piaget (1896 a 1980)':key==='engrenagens'?'Engrenagens da minha infância':'O que são rotinas de pensamento?';
   const target=document.querySelector('#modal-content'),header=modal.querySelector('.modal-top');
   modal.insertBefore(header,target);target.replaceChildren();modal.classList.toggle('papert-modal',key==='papert'||key==='freire'||key==='piaget');
-  modal.classList.toggle('caramelo-modal',key==='caramelo');modal.classList.toggle('novelo-modal',key==='novelo');
+  modal.classList.toggle('caramelo-modal',key==='caramelo');modal.classList.toggle('novelo-modal',key==='novelo');modal.classList.toggle('mural-modal',key==='mural');
+  if(key==='mural'){document.querySelector('#modal-title').textContent=t('course.mural.title');renderMural(target,current.code);modal.showModal();modal.scrollTop=0;return;}
   if(key==='caramelo'){document.querySelector('#modal-title').textContent='Caramelo';renderCarameloModal(target,modal,{start,onActivity:()=>saveStore('caramelo-atividade',[true])});modal.showModal();return;}
   if(key==='novelo'){document.querySelector('#modal-title').textContent='Conheça o Novelo';target.append(E('p',{},'Crie conversas e narrativas com caminhos diferentes. No Novelo, mensagens e perguntas se conectam por opções que você escolhe.'),E('img',{class:'novelo-preview',src:asset('/assets/novelo.webp'),alt:'Interface do Novelo com blocos de mensagens e conexões entre caminhos.'}),E('a',{class:'pill',href:'https://clic.tltlab.org/app/novelo/editor',target:'_blank',rel:'noopener noreferrer'},'Experimentar no Novelo'));modal.showModal();return;}
   const nodes=DATA.modals[key]||[];
@@ -531,7 +534,7 @@ function render(focus=true){
   if(opening)nav.lastElementChild.before(overviewButton());
   if(screen.code!=='E1')reading.append(nav);
   const layout=E('div',{class:'layout no-aside'},reading);main.replaceChildren(layout);
-  attachNotes(body);attachTips(body,screen);tidyMarks(body);normalizeEmphasis(body);for(const el of body.querySelectorAll('[style]'))if(el.style.textDecorationLine.includes('underline'))el.style.textDecoration='none';prepareDisclosures(body);
+  attachNotes(body);attachAnswers(body,screen.code,{notify,readStore,saveStore});attachTips(body,screen);tidyMarks(body);normalizeEmphasis(body);for(const el of body.querySelectorAll('[style]'))if(el.style.textDecorationLine.includes('underline'))el.style.textDecoration='none';prepareDisclosures(body);
   // Telas com partes montadas sob demanda (M3-09) pedem os balões de novo a cada parte exibida.
   body.addEventListener('clic:part-shown',()=>{attachTips(body,screen);for(const el of body.querySelectorAll('[style]'))if(el.style.textDecorationLine.includes('underline'))el.style.textDecoration='none';});
   if(focus)main.focus();

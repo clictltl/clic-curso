@@ -1,0 +1,26 @@
+/* Mural das telas de fórum (answers.js): botões no cartão de fórum e o modal com as respostas. */
+
+/* Linha de botões do cartão: "Ver mural" à esquerda; anotação e envio à direita. Em M3-18 o cartão é uma grade. */
+.forum-card .answers-actions{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:12px;width:100%;grid-column:1/-1}
+.forum-card .answers-actions .answers-open{margin-right:auto}
+.forum-card .answers-actions>button{width:auto;min-height:38px;padding:6px 18px;font-size:15px}
+/* Enviando ou já enviada: o botão fica claro, sem a transparência padrão dos desativados, para o texto continuar legível. */
+.forum-card .answers-send:disabled{opacity:1;background:#fff;color:var(--cor-titulo)}
+/* Armadilha para robôs: fora da tela. */
+.answers-trap{position:absolute!important;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+
+#modal.mural-modal{width:min(720px,calc(100vw - 40px))}
+.mural-intro{font-size:15px;color:var(--cor-texto-suave)}
+.mural-status:empty{display:none}
+.mural-status{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.mural-list{display:flex;flex-direction:column;gap:16px;margin:0;padding:0;list-style:none}
+.mural-item{display:flex;flex-direction:column;gap:12px;padding:20px 24px;border:1.5px solid var(--cor-borda);border-radius:16px;background:var(--cor-superficie)}
+.mural-item:focus-visible{outline:3px solid var(--cor-foco);outline-offset:2px}
+.mural-text,.mural-fields dd{white-space:pre-wrap;overflow-wrap:anywhere}
+.mural-fields{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}
+.mural-fields dt{font-weight:500;color:var(--cor-titulo)}
+.mural-fields dd{margin:0}
+.mural-date{font-size:13px;color:var(--cor-texto-suave)}
+.mural-modal [hidden]{display:none!important}
+.mural-modal .mural-more,.mural-modal .mural-retry{align-self:center;min-height:38px;padding:6px 18px;font-size:15px}
+@media(max-width:650px){.forum-card .answers-actions{flex-direction:column;align-items:flex-end}.forum-card .answers-actions .answers-open{order:1;margin-right:0}.mural-item{padding:16px 18px}.mural-fields{grid-template-columns:1fr;gap:2px}.mural-fields dd{margin-bottom:8px}}

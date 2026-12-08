@@ -11,7 +11,9 @@
  * - registra o endereço /curso/ e tudo abaixo dele;
  * - responde 404 aos endereços que o curso não conhece e leva os endereços antigos ao atual (301),
  *   a partir do dist/rotas.json gerado no build;
- * - entrega o dist/index.html com o título da tela e as bases de endereço (includes/page.php).
+ * - entrega o dist/index.html com o título da tela e as bases de endereço (includes/page.php);
+ * - recebe as respostas das telas de fórum, sem identificação, e serve o mural (includes/rest.php);
+ * - oferece a curadoria das respostas no painel (includes/admin.php).
  * A página não usa o tema (sem header, footer nem wp_head): o curso tem cabeçalho próprio.
  */
 
@@ -24,6 +26,12 @@ define('CLIC_CURSO_URL', plugin_dir_url(__FILE__));
 define('CLIC_CURSO_SLUG', 'curso');
 
 require_once CLIC_CURSO_DIR . 'includes/page.php';
+require_once CLIC_CURSO_DIR . 'includes/install.php';
+require_once CLIC_CURSO_DIR . 'includes/answers.php';
+require_once CLIC_CURSO_DIR . 'includes/rest.php';
+if (is_admin()) {
+    require_once CLIC_CURSO_DIR . 'includes/admin.php';
+}
 
 function clic_curso_add_rewrite_rules() {
     add_rewrite_rule('^' . CLIC_CURSO_SLUG . '(?:/.*)?$', 'index.php?clic_curso=1', 'top');
@@ -43,6 +51,7 @@ add_action('template_redirect', function () {
 }, 0);
 
 register_activation_hook(__FILE__, function () {
+    clic_curso_install_tables();
     clic_curso_add_rewrite_rules();
     flush_rewrite_rules();
 });

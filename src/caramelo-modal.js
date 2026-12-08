@@ -1,4 +1,5 @@
-const ASSETS='/assets/caramelo-modal/';
+import {asset} from './base.js';
+const ASSETS=asset('/assets/caramelo-modal/');
 const EDITOR='https://clic.tltlab.org/app/caramelo/editor#lib=abs-mov-sandbox&grid=8';
 const SLIDES=[
   {title:'Conheça o Caramelo',text:'O Caramelo é uma ferramenta do CLIC para criar desenhos programando o deslocamento de um personagem numa malha quadriculada.'},
@@ -12,17 +13,17 @@ const SLIDES=[
       {
         "title": "Escolha uma imagem",
         "text": "Uma casa, uma estrela, as iniciais do seu nome.",
-        "marker": "/assets/figma-d19da9ed-cbfd-4c4d-b5b4-efee4b3132e6.svg"
+        "marker": asset("/assets/figma-d19da9ed-cbfd-4c4d-b5b4-efee4b3132e6.svg")
       },
       {
         "title": "Programe o caminho",
         "text": "Programe o personagem para percorrer o caminho que desenha essa imagem na malha.",
-        "marker": "/assets/figma-2425ea01-aed8-4536-88bd-53d2b462828d.svg"
+        "marker": asset("/assets/figma-2425ea01-aed8-4536-88bd-53d2b462828d.svg")
       },
       {
         "title": "Erre e ajuste",
         "text": "Você vai errar a direção, repetir passos a mais, perceber que precisa ajustar a ordem dos comandos. Isso é esperado, é exatamente o processo de depuração que acabamos de discutir.",
-        "marker": "/assets/figma-dc497928-247e-4514-bffc-69c8dce73517.svg"
+        "marker": asset("/assets/figma-dc497928-247e-4514-bffc-69c8dce73517.svg")
       }
     ]
   }

@@ -1,3 +1,4 @@
+import {asset} from './base.js';
 // M4-15: tela-passo do Passo 4, com quatro partes percorridas por Continuar e Voltar (mesmo esqueleto dos Passos 1 a 3).
 // Reúne as antigas M4-15, M4-16 e M4-17. O texto vem do curso.json, sem reescrita; só os nomes das partes
 // ("Usar, editar e criar", "Como o Novelo entra", "O que é o Novelo" e "O que o estudante faz"), o rótulo
@@ -92,7 +93,7 @@ const MARKS=[[1,33.0,7.0],[2,75.6,59.1],[3,64.4,42.8]];
 const LEGEND=['bloco de mensagem','bloco de pergunta','conexão entre os blocos'];
 function partThree(title,first,credit,last){
   const shot=el('div',{class:'m4p4-shot'},
-    el('img',{class:'m4p4-shot-img',src:'/assets/novelo-editor.webp',alt:NOVELO_ALT,width:1120,height:335,decoding:'async'}),
+    el('img',{class:'m4p4-shot-img',src:asset('/assets/novelo-editor.webp'),alt:NOVELO_ALT,width:1120,height:335,decoding:'async'}),
     ...MARKS.map(([n,x,y])=>el('span',{class:'m4p4-mark','aria-hidden':'true',style:`left:${x}%;top:${y}%`},String(n))));
   const figure=el('figure',{class:'m4p4-shot-fig'},shot,credit?el('figcaption',{class:'m4p4-sr'},credit):null);
   const legend=el('ol',{class:'m4p4-legend'},...LEGEND.map((text,i)=>el('li',{},el('span',{class:'m4p4-mark m4p4-mark-static','aria-hidden':'true'},String(i+1)),text)));

@@ -1,11 +1,14 @@
 {
-  "name": "clic-avamec",
-  "version": "0.1.0",
+  "name": "clic-curso",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node build.mjs",
-    "dev": "node server.mjs",
-    "preview": "node server.mjs"
+    "dev": "vite",
+    "build:pages": "vite build --mode pages && node scripts/rotas.mjs dist-pages /clic-curso/",
+    "preview": "node server.mjs dist-pages /clic-curso/"
+  },
+  "devDependencies": {
+    "vite": "^7.3.8"
   }
 }

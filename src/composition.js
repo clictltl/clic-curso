@@ -1,3 +1,4 @@
+import {asset} from './base.js';
 import {bankingFigure} from './banking-figure.js';
 import {historyTimeline} from './history-timeline.js';
 import {composeM2Debugging} from './m2-debugging.js';
@@ -22,7 +23,7 @@ import {composeM4Passo5} from './m4-passo5.js';
 import {composeCursoFim} from './curso-fim.js';
 import {composeM4Viva,composeM4SuaVez,composeM4Forum,composeM4Bastidores,composeM4Levamos} from './m4-fecho.js';
 import {heroGraphArt} from './hero-graph.js';
-const ASSETS='/assets/composicao/';
+const ASSETS=asset('/assets/composicao/');
 const AXIS_NAMES=['pensamento','mundo','cultura'];
 // As mesmas cores do menu lateral de cada módulo (module-layout.css).
 const MODULE_COLORS=['#e9eaf8','#fee4e2','#dceff6','#f8eac6'];
@@ -51,8 +52,8 @@ const brandLink=(href,label,img)=>element('a',{class:'brand-link',href,target:'_
 
 function institutions(){
   return element('div',{class:'composition-institutions'},
-    brandLink(TLTL_SITE,'Transformative Learning Technologies Lab',element('img',{src:'/assets/logos/tltl.png',alt:'',width:300,height:79,class:'composition-tltl'})),
-    brandLink(TC_SITE,'Teachers College, Columbia University',element('img',{src:'/assets/logos/tc-columbia.svg',alt:'',width:270,height:43,class:'composition-tc'})));
+    brandLink(TLTL_SITE,'Transformative Learning Technologies Lab',element('img',{src:asset('/assets/logos/tltl.png'),alt:'',width:300,height:79,class:'composition-tltl'})),
+    brandLink(TC_SITE,'Teachers College, Columbia University',element('img',{src:asset('/assets/logos/tc-columbia.svg'),alt:'',width:270,height:43,class:'composition-tc'})));
 }
 
 export function moduleContext(screen,title,position,total){
@@ -65,7 +66,7 @@ export function moduleContext(screen,title,position,total){
 function home(data,resume){
   const next=data.screens.find(screen=>screen.code==='E2');
   const copy=element('div',{class:'hero-copy'},
-    element('img',{src:'/assets/logo-clic.svg',alt:'CLIC',width:76,height:46,class:'hero-clic-logo'}),
+    element('img',{src:asset('/assets/logo-clic.svg'),alt:'CLIC',width:76,height:46,class:'hero-clic-logo'}),
     element('h1',{},'Como integrar Computação ',element('br'),'ao Currículo'),
     element('h2',{},'Olá! Que bom ter você aqui.'),
     element('p',{},'Nosso objetivo é ajudar você a desmistificar a computação e a enxergá-la como uma aliada concreta da sua prática docente, oferecendo a você um caminho para planejar, adaptar e vivenciar sequências didáticas interdisciplinares alinhadas à BNCC Computação, no ritmo e no contexto da sua sala de aula.'),
@@ -76,8 +77,8 @@ function home(data,resume){
     element('p',{},element('a',{href:'https://clic.tltlab.org/',target:'_blank',rel:'noopener noreferrer'},'Computação Integrada ao Currículo'),element('br'),
       element('a',{href:'https://tltlab.org/',target:'_blank',rel:'noopener noreferrer'},'Transformative Learning Technologies Lab'),element('br'),'Teachers College, Columbia University'),
     element('div',{class:'hero-institution-marks'},
-      brandLink(TLTL_SITE,'Transformative Learning Technologies Lab',element('img',{src:'/assets/logos/tltl.png',alt:'',width:300,height:79,class:'hero-mark-tltl'})),
-      brandLink(TC_SITE,'Teachers College, Columbia University',element('img',{src:'/assets/logos/tc-columbia.svg',alt:'',width:270,height:43,class:'hero-mark-tc'}))));
+      brandLink(TLTL_SITE,'Transformative Learning Technologies Lab',element('img',{src:asset('/assets/logos/tltl.png'),alt:'',width:300,height:79,class:'hero-mark-tltl'})),
+      brandLink(TC_SITE,'Teachers College, Columbia University',element('img',{src:asset('/assets/logos/tc-columbia.svg'),alt:'',width:270,height:43,class:'hero-mark-tc'}))));
   return element('div',{class:'composition-home'},
     element('div',{class:'hero-main'},copy,heroGraphArt()),credits);
 }
@@ -138,7 +139,7 @@ function opening(screen){
   if(split<0||!paragraphs.length)throw Error(`A abertura ${screen.code} precisa ser conferida com a fonte.`);
   const container=element('div',{class:'composition-opening'},
     element('div',{class:'opening-brands'},
-      element('a',{href:'/boas-vindas/','data-route':'','aria-label':'CLIC, início do curso'},element('img',{src:'/assets/logo-clic.svg',alt:'CLIC',width:140,height:84,class:'opening-logo'})),
+      element('a',{href:'/boas-vindas/','data-route':'','aria-label':'CLIC, início do curso'},element('img',{src:asset('/assets/logo-clic.svg'),alt:'CLIC',width:140,height:84,class:'opening-logo'})),
       institutions()),
     element('div',{class:'opening-main'},
       element('div',{class:'opening-copy'},

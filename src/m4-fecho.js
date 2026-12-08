@@ -1,3 +1,4 @@
+import {asset} from './base.js';
 // Fechamento do Módulo 4 em telas-passo: M4-23 (sequência viva, com M4-24), M4-25 (Sua vez, com M4-26 e M4-27), M4-25-F (fórum),
 // M4-30 (Bastidores, quatro estações) e M4-31 (O que levamos). O texto vem do curso.json, sem reescrita; só os nomes
 // das partes e as legendas curtas dos desenhos são novos (a revisar). Mesmo esqueleto dos Passos 1 a 5 (mountStepScreen).
@@ -77,7 +78,7 @@ export function composeM4SuaVez(body,screen){
         el('p',{class:'m4f-novelo-p'},text(p2)),
         el('div',{class:'m4p1-pull m4f-novelo-q'},el('span',{class:'m4p1-pull-bar','aria-hidden':'true'}),el('p',{class:'m4p1-pull-text m4f-q'},text(q2))),
         el('div',{class:'m4f-novelo-go'},btn),
-        el('img',{class:'m4f-novelo-img',src:'/assets/novelo-editor.webp',alt:'Editor do Novelo, com a área de mensagens e as conexões entre elas',loading:'lazy'})))
+        el('img',{class:'m4f-novelo-img',src:asset('/assets/novelo-editor.webp'),alt:'Editor do Novelo, com a área de mensagens e as conexões entre elas',loading:'lazy'})))
   ];
   const title=el('h1',{},'Sua vez: atividade prática');
   return mountStepScreen(body,title,{names,parts,label:'Sua vez',total:'duas',modifier:'m4f'});

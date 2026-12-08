@@ -1,3 +1,4 @@
+import {asset} from './base.js';
 // M4-05: fio ondulado com cinco bolotas coloridas; cada bolota e seu texto levam ao passo.
 // Os títulos e as frases vêm de curso.json; as legendas de aula são texto novo aprovado no estudo.
 const el=(tag,attrs={},...kids)=>{
@@ -14,11 +15,11 @@ const svgEl=(tag,attrs={})=>{
 };
 
 const STEPS=[
-  {aula:'Aula 1',bolota:'/assets/composicao/bolota-vermelha.svg',path:'/modulo-4/passo-1-cotidiano-do-estudante/',y:82,w:50},
-  {aula:'Aula 2',bolota:'/assets/composicao/bolota-azul.svg',path:'/modulo-4/passo-2-pesquisa/',y:34,w:48},
-  {aula:'Aula 3',bolota:'/assets/figma-97b0291f-45b5-4396-a6df-c07a223a4d7d.svg',path:'/modulo-4/passo-3-incomodos-revisitados/',y:106,w:50},
-  {aula:'Aulas 4 e 5',bolota:'/assets/composicao/bolota-amarela.svg',path:'/modulo-4/usar-editar-criar/',y:38,w:52},
-  {aula:'Aulas 5 e 6',bolota:'/assets/composicao/bolota-laranja.svg',path:'/modulo-4/avaliacao-autentica/',y:92,w:50}
+  {aula:'Aula 1',bolota:asset('/assets/composicao/bolota-vermelha.svg'),path:'/modulo-4/passo-1-cotidiano-do-estudante/',y:82,w:50},
+  {aula:'Aula 2',bolota:asset('/assets/composicao/bolota-azul.svg'),path:'/modulo-4/passo-2-pesquisa/',y:34,w:48},
+  {aula:'Aula 3',bolota:asset('/assets/figma-97b0291f-45b5-4396-a6df-c07a223a4d7d.svg'),path:'/modulo-4/passo-3-incomodos-revisitados/',y:106,w:50},
+  {aula:'Aulas 4 e 5',bolota:asset('/assets/composicao/bolota-amarela.svg'),path:'/modulo-4/usar-editar-criar/',y:38,w:52},
+  {aula:'Aulas 5 e 6',bolota:asset('/assets/composicao/bolota-laranja.svg'),path:'/modulo-4/avaliacao-autentica/',y:92,w:50}
 ];
 const VIEW_W=1000,VIEW_H=150,START_Y=108,END_Y=68;
 

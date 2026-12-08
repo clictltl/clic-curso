@@ -1,6 +1,7 @@
+import {asset} from './base.js';
 // M3-01: as quatro áreas viram um percurso de bolotas, como a linha do tempo do Módulo 1.
 // Os textos são os do carrossel "Uma ponte em cada área" (M3-02), sem alteração.
-const ASSETS='/assets/composicao/';
+const ASSETS=asset('/assets/composicao/');
 const MARKERS=['bolota-laranja.svg','bolota-amarela.svg','bolota-lilas.svg','bolota-azul.svg'];
 const plain=node=>typeof node==='string'?node:node?.children?.map(plain).join('')||'';
 

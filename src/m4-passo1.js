@@ -1,9 +1,10 @@
+import {asset} from './base.js';
 // M4-06: tela-passo do Passo 1, com quatro partes percorridas por Continuar e Voltar (modelo de M3-09).
 // Reúne as antigas M4-06 e M4-07 (esta com o ofício do historiador, antes M4-08). O texto vem do curso.json,
 // sem reescrita; só os nomes das partes, a legenda "Aula 1" e os rótulos "vestígios" e "narrativa" são novos (aprovados).
 const SVG_NS='http://www.w3.org/2000/svg';
-const ASSETS='/assets/composicao/';
-const GREEN='/assets/figma-97b0291f-45b5-4396-a6df-c07a223a4d7d.svg';
+const ASSETS=asset('/assets/composicao/');
+const GREEN=asset('/assets/figma-97b0291f-45b5-4396-a6df-c07a223a4d7d.svg');
 // Vermelho, azul, verde, amarelo e laranja, na ordem do percurso dos cinco passos.
 export const BOLOTAS=[
   {src:ASSETS+'bolota-vermelha.svg',w:22,h:19},

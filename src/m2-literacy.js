@@ -1,3 +1,4 @@
+import {asset} from './base.js';
 const element=(tag,className,text)=>{
   const node=document.createElement(tag);
   if(className)node.className=className;
@@ -19,7 +20,7 @@ export function composeM2Literacy(body,screen){
   for(const [index,excerpt] of excerpts.entries()){
     const part=element('div','m2-literacy-part');
     const marker=element('img','m2-literacy-marker');
-    marker.src=`/assets/composicao/letramento-${index===0?'escrita':'computacao'}.svg`;
+    marker.src=asset(`/assets/composicao/letramento-${index===0?'escrita':'computacao'}.svg`);
     marker.alt='';marker.setAttribute('aria-hidden','true');marker.width=44;marker.height=40;
     part.append(marker,element('p','m2-literacy-analogy',excerpt));
     comparison.append(part);

@@ -1,8 +1,9 @@
+import {asset} from './base.js';
 // Ilustração animada da abertura do curso (E1), baseada no quadro "G · Grafo com o Caramelo em linha de tinta"
 // do Figma (666:158). As arestas se desenham conectando os seis nós a partir do Caramelo, com pulsos suaves
 // circulando pelas conexões. Com "reduzir movimento", o grafo aparece completo e estático.
 const SVG_NS='http://www.w3.org/2000/svg';
-const BASE='/assets/abertura-grafo/';
+const BASE=asset('/assets/abertura-grafo/');
 
 const EDGES=[
   {d:'M1180 480L1054 249',len:264,delay:0.20,color:'#8e86c6',pulse:0.4},

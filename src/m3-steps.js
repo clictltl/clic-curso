@@ -1,7 +1,8 @@
+import {asset} from './base.js';
 // M3-09: exemplo prático do Módulo 3 no padrão de tela-passo com submenu vertical à direita.
 // Reúne os quatro passos, "Um par curricular" e "Com o que você já tem" em seis partes percorridas
 // por "Continuar", "Voltar", setas do teclado ou clique no submenu. Textos preservados de curso.json.
-const ASSETS='/assets/composicao/';
+const ASSETS=asset('/assets/composicao/');
 const WAYS=['bolota-vermelha.svg','bolota-azul.svg','bolota-amarela.svg'];
 const el=(tag,attrs={},...kids)=>{
   const n=document.createElement(tag);

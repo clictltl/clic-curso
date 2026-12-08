@@ -1,3 +1,4 @@
+import {asset} from './base.js';
 // Composição aprovada no Figma, quadro 509:408. Os textos mantêm os nós originais.
 export function composeM2Debugging(body){
   const heading=body.querySelector('h1');
@@ -12,7 +13,7 @@ export function composeM2Debugging(body){
   const map=document.createElement('div');
   map.className='m2-debugging-map';
   const image=document.createElement('img');
-  image.src='/assets/composicao/labirinto-depuracao.svg';
+  image.src=asset('/assets/composicao/labirinto-depuracao.svg');
   image.width=442;image.height=442;
   image.alt='Labirinto com duas hipóteses partindo da mesma entrada. O caminho pontilhado termina em uma passagem sem saída; o caminho contínuo percorre os corredores até a saída.';
   const entry=document.createElement('span');entry.className='m2-debugging-entry';entry.textContent='Entrada';

@@ -1,43 +1,66 @@
-# Como integrar Computação ao Currículo
+# Como integrar Computação ao Currículo (plugin clic-curso)
 
-Site estático do curso CLIC-AVAMEC, a partir do protótipo no Figma. O build atual exporta 65 telas: 6 de entrada e encerramento (E1 a E4, F-01 e F-02) e 16, 18, 9 e 16 telas nos módulos 1 a 4. Sumário (`/sumario/`) e créditos (`/creditos/`) são páginas à parte. Várias telas têm partes internas percorridas por Continuar e Voltar (as telas-passo do Módulo 4, por exemplo), sem mudar de endereço.
+Curso do CLIC para professores da Educação Básica. Ele será publicado em `clic.tltlab.org/curso/` por este plugin de WordPress. Enquanto essa integração não fica pronta, há uma versão de teste no GitHub Pages: https://clictltl.github.io/clic-curso/.
 
-## Executar
+**Autoria.** Conteúdo, desenho e código original de Fernanda Mascheti, no repositório [femascheti/clic-avamec](https://github.com/femascheti/clic-avamec), trazido para cá com todo o histórico (`git log` mostra os commits dela). As alterações novas devem ser feitas **neste** repositório.
 
-Requer Node.js. Não há dependências para instalar (o `package.json` não declara nenhuma).
+O curso é um site estático em JavaScript puro, sem framework. O build usa o [Vite](https://vite.dev). O WordPress não é necessário para trabalhar no curso.
+
+## Trabalhar no curso (sem WordPress)
+
+Requer Node.js 20 ou mais recente. Na primeira vez, instale as dependências:
 
 ```sh
-npm run dev
+npm install
 ```
 
-`npm run dev` e `npm run preview` executam o mesmo `server.mjs`, que primeiro roda o build e depois serve `dist/` em `http://127.0.0.1:4173`. Para outra porta, use `PORT=4192 npm run dev`. Para gerar apenas os arquivos de publicação, execute `npm run build`; o resultado fica em `dist/`, com um diretório e um `index.html` por endereço.
+| Comando | O que faz |
+| --- | --- |
+| `npm run dev` | Abre o curso em `http://localhost:5173/curso/` e recarrega a página sozinho a cada arquivo salvo. É o comando do dia a dia. |
+| `npm run build:pages` | Gera em `dist-pages/` a versão do GitHub Pages (endereço base `/clic-curso/`). |
+| `npm run preview` | Serve o `dist-pages/` em `http://127.0.0.1:4173/clic-curso/`, como o GitHub Pages serviria. Rode depois do `build:pages` para conferir o resultado antes de publicar. `PORT=4192 npm run preview` muda a porta. |
 
-Em `localhost` e `127.0.0.1`, o site exibe uma simulação do cabeçalho do site do CLIC, só para avaliação local (`public/clic-header-mock.js`). `?avamec` no endereço a oculta e `?site` a traz de volta, por sessão. Fora do localhost ela não aparece.
+As anotações e o progresso ficam no `localStorage` do navegador, que é separado por endereço. Por isso, o que você escreve no `dev` não aparece no `preview`.
 
 ## Organização
 
 ```
-build.mjs            gera dist/ (ver "Build")
-server.mjs           roda o build e serve dist/ (sem cache)
-vercel.json          comando de build, pasta de saída e cabeçalhos HTTP
-content/curso.json   todo o conteúdo do curso
-public/              o que vai para dist/ sem transformação
-  index.html         casca única: cabeçalho, <main>, diálogos e as folhas de estilo
-  app.js             roteamento, renderização, menu lateral, Sumário, percurso, balões, modais, anotações
-  composition.js     montagem das telas por código (composeScreen) e transições entre telas
+src/
+  index.html           casca única: cabeçalho do curso, <main>, diálogos e as folhas de estilo
+  base.js              endereços: converte caminhos do curso para o endereço publicado (ver abaixo)
+  app.js               roteamento, renderização, menu lateral, Sumário, percurso, balões, modais, anotações
+  composition.js       montagem das telas por código (composeScreen) e transições entre telas
   m1-*, m2-*, m3-*, m4-*   um .js e/ou .css por tela ou família de telas
-  curso-fim.*        telas finais F-01 e F-02 (confetes, selo e cartões); curso-final.js guarda os textos delas
-  mobile-*.css       ajustes de celular por módulo
+  curso-fim.*          telas finais F-01 e F-02; curso-final.js guarda os textos delas
+  mobile-*.css         ajustes de celular por módulo
   tokens.css, app.css, course-components.css, module-layout.css, grouped-screens.css, composition.css   base visual
-  assets/            gráficos do Figma (figma-*.svg), fotos em WebP, logos, fontes e subpastas por assunto
-REVISAO.md           registro histórico das primeiras rodadas de revisão (24/11/2026)
+  content/curso.json   todo o conteúdo do curso
+  public/assets/       imagens, fontes e logos, copiados sem transformação (figma-*.svg, fotos WebP, subpastas por assunto)
+scripts/rotas.mjs      depois do build, cria uma página por endereço, o 404.html e o rotas.json
+server.mjs             servidor do npm run preview (sem dependências)
+vite.config.js         endereço base de cada modo e pasta de saída
+.github/workflows/pages.yml   publicação no GitHub Pages
+REVISAO.md             registro histórico das primeiras rodadas de revisão (24/11/2026)
 ```
+
+### Endereços (`src/base.js`)
+
+O `curso.json` e o código usam caminhos **relativos à raiz do curso**: `/modulo-1/abertura/` para telas e `/assets/logo-clic.svg` para arquivos. Eles não mudam conforme o lugar onde o curso é publicado. O `base.js` faz a conversão para o endereço real (`/curso/` no `dev`, `/clic-curso/` no Pages):
+
+- `asset('/assets/...')`: use em todo arquivo citado no JavaScript (`src`, `href` de imagens).
+- `resolveAssets()`: aplica a mesma troca no conteúdo do `curso.json` logo depois de carregá-lo.
+- `toUrl()`, `fromUrl()` e `currentPath()`: convertem os endereços das telas. Links de tela (`<a data-route href="/modulo-1/...">`) podem ser criados com o caminho do curso; o `base.js` converte o `href` quando o link entra na página.
+- No CSS e no `index.html`, `/assets/...` funciona direto, porque o Vite já acrescenta a base.
+
+Ao criar uma imagem nova pelo JavaScript, use `asset()`. Sem isso, a imagem funciona no `dev` mas quebra no Pages e no site.
 
 ### Build
 
-`node build.mjs` copia `public/` e `content/curso.json` para `dist/` e, para cada tela, grava `index.html` (a mesma casca, com o `<title>` da tela) no endereço `path` e também em `legacyPath`, quando existe. Grava ainda `/sumario/`, `/creditos/`, uma página por endereço de cada alias e `404.html`. O build falha se um alias apontar para uma tela inexistente.
+O `vite build` junta o JavaScript e o CSS em um arquivo cada, com hash no nome; o `curso.json` também sai com hash. Depois, o `scripts/rotas.mjs` grava um `index.html` (a casca, com o `<title>` da tela) para cada `path`, `legacyPath` e endereço de alias, além de `/sumario/`, `/creditos/` e `404.html`. O GitHub Pages não reescreve endereços, e assim qualquer tela aberta direto responde normalmente. O script falha se um alias apontar para uma tela inexistente.
 
-### Conteúdo (`content/curso.json`)
+Ele também grava o `rotas.json` (endereço → título e endereço atual), que o WordPress vai usar para responder 404 e redirecionar endereços antigos.
+
+### Conteúdo (`src/content/curso.json`)
 
 - `screens`: as 65 telas, na ordem do percurso (Voltar e Continuar seguem essa ordem). Cada uma tem `code` (por exemplo `M4-06`), `path` (endereço atual), `legacyPath` (endereço antigo, como `/e1/`), `title`, `module` (0 a 4), `figma` (nó de origem, só referência) e `body` (árvore de nós `{tag, props, children}` com o texto e a estrutura do Figma).
 - `aliases`: 30 códigos de telas que foram reunidas em outras (por exemplo `M4-19`, hoje parte de `M4-18`). Cada alias tem `code`, `target` (tela de destino) e `paths` (endereços antigos que continuam abrindo a tela de destino). Os códigos de alias também valem na URL (`/m4-19/`) e no campo `screens` de `tips`.
@@ -60,12 +83,29 @@ Tudo fica em `localStorage`, com o prefixo `clic-avamec:`: `vistas` (códigos da
 
 ## Publicação
 
-O código do site é publicado a partir desta pasta no repositório privado `femascheti/clic-avamec`, branch `main`. A Vercel usa `npm run build`, com saída em `dist/` e sem framework (`vercel.json`); `dist/`, `.vercel/` e `node_modules/` ficam fora do git (`.gitignore`). `vercel.json` também define `X-Content-Type-Options`, `Referrer-Policy` e cache de uma hora para `/assets/`.
+### GitHub Pages (teste)
 
-Para desfazer uma versão, restaure o commit desejado na branch `main` e publique de novo. O histórico de deploys da Vercel também permite promover uma publicação anterior.
+A cada push no `main`, a Action `.github/workflows/pages.yml` gera o `dist-pages/` e publica em https://clictltl.github.io/clic-curso/. Ela também pode ser rodada à mão, na aba Actions ("Run workflow"). A versão do Pages tem `noindex`, para não aparecer nos buscadores.
+
+O Pages só funciona com o repositório **público**. Para ligar, use Settings → Pages → Source: "GitHub Actions". Se o repositório voltar a ser privado, a Action é pulada (aparece como "skipped") sem dar erro.
+
+### Site do CLIC (WordPress)
+
+A fazer: o plugin ainda não tem o PHP que serve o curso em `clic.tltlab.org/curso/`.
+
+## Repositório original
+
+O repositório da Fernanda está configurado como `upstream`. Para trazer algo que ainda tenha sido feito lá:
+
+```sh
+git fetch upstream
+git merge upstream/main
+```
+
+O git reconhece que `public/` passou a ser `src/` (e `src/public/assets/`) e `content/` passou a ser `src/content/`. Mudanças de conteúdo costumam entrar sem conflito; mudanças nos endereços de `app.js` podem conflitar com o `base.js`. Diferenças em relação ao repositório original: o build passou a usar o Vite (`build.mjs` e `vercel.json` saíram), e a simulação do cabeçalho do site (`clic-header-mock.*`, modo `?avamec`) saiu, porque o curso terá o próprio cabeçalho também no site.
 
 ## Fontes e créditos
 
 Referência visual: https://www.figma.com/design/AM7X96pTWPps7viQql0LmP/CLIC-AVAMEC?node-id=5-5.
 
-As fotografias seguem `rsc/referencias.md`, fornecido pela autora. A página `/creditos/` reúne autoria, fontes, licenças e a indicação de conversão para WebP. A Rubik acompanha sua licença OFL em `public/assets/LICENCA.txt`; os ícones adaptados têm aviso em `public/assets/composicao/LICENCAS-ICONES.txt`. Os links externos do curso apontam para `clic.tltlab.org`, `tltlab.org` e `www.tc.columbia.edu`, além das fontes das fotos (Unsplash, Wikimedia Commons, Creative Commons) e do vídeo citado em M2-11. Todos abrem em nova aba, com `rel="noopener noreferrer"`.
+As fotografias seguem `rsc/referencias.md`, fornecido pela autora. A página `/creditos/` reúne autoria, fontes, licenças e a indicação de conversão para WebP. A Rubik acompanha sua licença OFL em `src/public/assets/LICENCA.txt`; os ícones adaptados têm aviso em `src/public/assets/composicao/LICENCAS-ICONES.txt`. Os links externos do curso apontam para `clic.tltlab.org`, `tltlab.org` e `www.tc.columbia.edu`, além das fontes das fotos (Unsplash, Wikimedia Commons, Creative Commons) e do vídeo citado em M2-11. Todos abrem em nova aba, com `rel="noopener noreferrer"`.

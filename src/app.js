@@ -1,5 +1,6 @@
 import {layersFlow} from './m3-flow.js';
-import './clic-header-mock.js';
+import cursoUrl from './content/curso.json?url';
+import {asset,toUrl,fromUrl,currentPath,resolveAssets,watchRouteLinks} from './base.js';
 import {reactionsTimeline} from './learning-diagrams.js';
 import {markInvites} from './invite.js';
 import {stepsSemicircle} from './m3-steps.js';
@@ -10,7 +11,7 @@ import {composeScreen,moduleContext,transitionBetweenScreens,isOpening,isMoving}
 import {clearCursoFimConfetti} from './curso-fim.js';
 const main=document.querySelector('main');
 const modal=document.querySelector('#modal');
-const DATA=await fetch('/curso.json').then(r=>{if(!r.ok)throw Error('Conteúdo indisponível');return r.json();}).catch(()=>null);
+const DATA=await fetch(cursoUrl).then(r=>{if(!r.ok)throw Error('Conteúdo indisponível');return r.json();}).then(resolveAssets).catch(()=>null);
 if(!DATA){main.textContent='Não foi possível carregar o curso. Atualize esta página para tentar novamente.';throw Error('Curso indisponível');}
 const titles=['Apresentação',...DATA.summary.map(group=>group.title)];
 const steps={
@@ -146,7 +147,7 @@ function attachNotes(container){
     const sets={1:['lilas','azul'],2:['vermelha','laranja'],3:['azul','lilas'],4:['amarela','laranja']};
     const colors=sets[current?.module]||sets[1];
     forumCard.classList.add('forum-card');
-    forumCard.prepend(E('div',{class:'forum-dots','aria-hidden':'true'},...colors.map((c,i)=>E('img',{src:`/assets/composicao/bolota-${c}.svg`,alt:'',width:i?40:48,height:i?36:44}))));
+    forumCard.prepend(E('div',{class:'forum-dots','aria-hidden':'true'},...colors.map((c,i)=>E('img',{src:asset(`/assets/composicao/bolota-${c}.svg`),alt:'',width:i?40:48,height:i?36:44}))));
   }
   // Figma field frames become native form controls with local persistence.
   const frames=[...container.querySelectorAll('[data-name]')].filter(n=>/^(campo|caixa de resposta)/i.test(n.dataset.name));
@@ -243,7 +244,7 @@ function openModal(key,trigger=document.activeElement,start=0){
   modal.insertBefore(header,target);target.replaceChildren();modal.classList.toggle('papert-modal',key==='papert'||key==='freire'||key==='piaget');
   modal.classList.toggle('caramelo-modal',key==='caramelo');modal.classList.toggle('novelo-modal',key==='novelo');
   if(key==='caramelo'){document.querySelector('#modal-title').textContent='Caramelo';renderCarameloModal(target,modal,{start,onActivity:()=>saveStore('caramelo-atividade',[true])});modal.showModal();return;}
-  if(key==='novelo'){document.querySelector('#modal-title').textContent='Conheça o Novelo';target.append(E('p',{},'Crie conversas e narrativas com caminhos diferentes. No Novelo, mensagens e perguntas se conectam por opções que você escolhe.'),E('img',{class:'novelo-preview',src:'/assets/novelo.webp',alt:'Interface do Novelo com blocos de mensagens e conexões entre caminhos.'}),E('a',{class:'pill',href:'https://clic.tltlab.org/app/novelo/editor',target:'_blank',rel:'noopener noreferrer'},'Experimentar no Novelo'));modal.showModal();return;}
+  if(key==='novelo'){document.querySelector('#modal-title').textContent='Conheça o Novelo';target.append(E('p',{},'Crie conversas e narrativas com caminhos diferentes. No Novelo, mensagens e perguntas se conectam por opções que você escolhe.'),E('img',{class:'novelo-preview',src:asset('/assets/novelo.webp'),alt:'Interface do Novelo com blocos de mensagens e conexões entre caminhos.'}),E('a',{class:'pill',href:'https://clic.tltlab.org/app/novelo/editor',target:'_blank',rel:'noopener noreferrer'},'Experimentar no Novelo'));modal.showModal();return;}
   const nodes=DATA.modals[key]||[];
   if(key==='papert'||key==='freire'||key==='piaget'){
     const all=nodes.flatMap(walk),photo=all.find(n=>n.tag==='figure');
@@ -477,7 +478,7 @@ function render(focus=true){
   main.classList.remove('supplemental-page');
   main.querySelectorAll('.coloring-demo').forEach(n=>n.dispose?.());
   hideTip();if(modal.open)modal.close();
-  let path=location.pathname.replace(/\/+$/,'')+'/';if(path==='/')path='/boas-vindas/';
+  let path=currentPath().replace(/\/+$/,'')+'/';if(path==='/')path='/boas-vindas/';
   if(path==='/sumario/'){document.title='Sumário | CLIC';renderSummary();if(focus)main.focus();return;}
   if(path==='/creditos/'){document.title='Créditos das imagens | CLIC';renderCredits();if(focus)main.focus();return;}
   let screen=DATA.screens.find(s=>s.path===path||s.legacyPath===path);
@@ -487,7 +488,7 @@ function render(focus=true){
     screen=DATA.screens.find(s=>s.code.toLowerCase()===clean)||byCode(aliases.find(alias=>alias.code.toLowerCase()===clean)?.target);
   }
   if(!screen){main.replaceChildren(E('div',{class:'summary-page'},E('h1',{},'Página não encontrada'),routeLink(DATA.screens[0],'Ir para o início')));return;}
-  if(location.pathname!==screen.path){history.replaceState(history.state||{},'',screen.path);}
+  if(currentPath()!==screen.path){history.replaceState(history.state||{},'',toUrl(screen.path));}
   current=screen;document.body.dataset.screen=screen.code;
   document.body.classList.toggle('intro-page',screen.module===0);
   document.querySelector('.course-path-label').textContent=screen.module===0?'Percurso':'Ver percurso';
@@ -537,26 +538,27 @@ function render(focus=true){
 }
 function navigate(path,origin,state={}){
   if(isMoving())return;
-  if(location.pathname===path){main.focus();return;}
+  if(currentPath()===path){main.focus();return;}
   const target=DATA.screens.find(screen=>screen.path===path);
   const next=Boolean(current&&target)&&DATA.screens.indexOf(target)===DATA.screens.indexOf(current)+1;
-  transitionBetweenScreens(current?.code,target?.code,()=>{history.pushState(state,'',path);render();scrollTo({top:0,behavior:'instant'});},{origin,next});
+  transitionBetweenScreens(current?.code,target?.code,()=>{history.pushState(state,'',toUrl(path));render();scrollTo({top:0,behavior:'instant'});},{origin,next});
 }
 document.addEventListener('click',e=>{
   const trigger=e.target.closest('[data-open-path]');if(trigger){openPath(trigger);return;}
   const overview=e.target.closest('[data-open-overview]');
   if(overview){const target=DATA.screens.find(s=>s.code==='E4');if(target&&current)navigate(target.path,overview,{pathFrom:current.path});return;}
   const a=e.target.closest('a[data-route]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
-  e.preventDefault();if(pathDialog.open){pathReturnFocus=false;pathDialog.close();}if(a.getAttribute('href')==='/sumario/'||a.getAttribute('href')==='/creditos/')backFromSummary=current;navigate(a.getAttribute('href'),a);
+  e.preventDefault();if(pathDialog.open){pathReturnFocus=false;pathDialog.close();}const route=fromUrl(a.getAttribute('href'));if(route==='/sumario/'||route==='/creditos/')backFromSummary=current;navigate(route,a);
 });
 addEventListener('popstate',()=>render());
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){hideTip(true);return;}
-  if(e.target.closest('input,textarea,button,a,summary,dialog')||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||!current||location.pathname==='/sumario/')return;
+  if(e.target.closest('input,textarea,button,a,summary,dialog')||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||!current||currentPath()==='/sumario/')return;
   const index=DATA.screens.indexOf(current),target=e.key==='ArrowRight'?DATA.screens[index+1]:e.key==='ArrowLeft'?DATA.screens[index-1]:null;
   if(target){e.preventDefault();navigate(target.path);}
 });
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.term,.tooltip'))hideTip();});
 addEventListener('resize',()=>hideTip(!!tooltip?.contains(document.activeElement)));
 addEventListener('scroll',()=>{if(tooltip?.trigger!==document.activeElement&&!tooltip?.contains(document.activeElement))hideTip();},{passive:true});
+watchRouteLinks();
 render(false);

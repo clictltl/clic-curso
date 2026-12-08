@@ -1,3 +1,4 @@
+import {asset} from './base.js';
 // Textos das telas finais F-01 e F-02, usados por curso-fim.js. Fontes dos fatos: títulos e tópicos dos módulos e
 // compreensões vêm de `summary` e `understandings` do curso.json; "Uma sequência viva" é o texto de M4-31; fórum,
 // materiais e Novelo são os textos de M4-25 (M4-28 e M4-29 são seus alias); descrições das duas sequências, de M3-17;
@@ -20,7 +21,7 @@ export const SEQUENCES=[
   {kind:'grid',title:'Criando desenhos com o Caramelo',text:'Nesta sequência as crianças descobrem maneiras diferentes de criar algoritmos e desenhos divertidos usando o Caramelo, um cachorrinho que se move na malha quadriculada.',href:'https://clic.tltlab.org/unidades/612/',label:'Conheça a unidade'}
 ];
 export const TOOLS=[
-  {kind:'caramelo',name:'Caramelo',logo:'/assets/ferramentas/caramelo.svg',text:'Descubra como a lógica de programação funciona na prática ao mover o Caramelo pelo grid, transformando sequências de blocos em desenhos.',href:'https://clic.tltlab.org/app/caramelo/',moreHref:'https://clic.tltlab.org/ferramentas/caramelo/',label:'Acesse a ferramenta',tint:3},
-  {kind:'grafite',name:'Grafite',logo:'/assets/ferramentas/grafite.svg',text:'Descubra uma nova maneira de organizar, visualizar e comparar informações a partir do Grafite, uma ferramenta que simplifica a construção de grafos.',href:'https://clic.tltlab.org/app/grafite/',moreHref:'https://clic.tltlab.org/ferramentas/grafite/',label:'Acesse a ferramenta',tint:2},
-  {kind:'novelo',name:'Novelo',logo:'/assets/ferramentas/novelo.svg',text:'Descubra como a lógica de programação funciona na prática ao criar chatbots interativos que tomam decisões e constroem diálogos personalizados.',href:'https://clic.tltlab.org/app/novelo/',moreHref:'https://clic.tltlab.org/ferramentas/novelo/',label:'Acesse a ferramenta',tint:1}
+  {kind:'caramelo',name:'Caramelo',logo:asset('/assets/ferramentas/caramelo.svg'),text:'Descubra como a lógica de programação funciona na prática ao mover o Caramelo pelo grid, transformando sequências de blocos em desenhos.',href:'https://clic.tltlab.org/app/caramelo/',moreHref:'https://clic.tltlab.org/ferramentas/caramelo/',label:'Acesse a ferramenta',tint:3},
+  {kind:'grafite',name:'Grafite',logo:asset('/assets/ferramentas/grafite.svg'),text:'Descubra uma nova maneira de organizar, visualizar e comparar informações a partir do Grafite, uma ferramenta que simplifica a construção de grafos.',href:'https://clic.tltlab.org/app/grafite/',moreHref:'https://clic.tltlab.org/ferramentas/grafite/',label:'Acesse a ferramenta',tint:2},
+  {kind:'novelo',name:'Novelo',logo:asset('/assets/ferramentas/novelo.svg'),text:'Descubra como a lógica de programação funciona na prática ao criar chatbots interativos que tomam decisões e constroem diálogos personalizados.',href:'https://clic.tltlab.org/app/novelo/',moreHref:'https://clic.tltlab.org/ferramentas/novelo/',label:'Acesse a ferramenta',tint:1}
 ];

@@ -248,7 +248,7 @@ function moduleRail(screen){
 }
 document.addEventListener('clic:open-modal',e=>openModal(e.detail.key,e.detail.trigger));
 function openModal(key,trigger=document.activeElement,start=0){
-  const closeButton=document.querySelector('#close-modal');closeButton.textContent=(key==='caramelo'||key==='novelo')?'×':'Fechar';closeButton.setAttribute('aria-label','Fechar');
+  const closeButton=document.querySelector('#close-modal');closeButton.style.display='';closeButton.textContent=(key==='caramelo'||key==='novelo')?'×':'Fechar';closeButton.setAttribute('aria-label','Fechar');
   modalTrigger=trigger;
   hideTip();clearConfetti();document.querySelector('#modal-title').textContent=key==='papert'?'Seymour Papert (1928 a 2016)':key==='freire'?'Paulo Freire (1921 a 1997)':key==='piaget'?'Jean Piaget (1896 a 1980)':key==='engrenagens'?'Engrenagens da minha infância':'O que são rotinas de pensamento?';
   const target=document.querySelector('#modal-content'),header=modal.querySelector('.modal-top');

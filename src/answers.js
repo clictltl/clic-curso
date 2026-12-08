@@ -155,6 +155,10 @@ export function renderMural(target,confirm=false){
 function renderConfirm(target,title){
   const {fieldNames,pending}=shown;
   title.textContent=TEXT.confirmTitle;
+  // Na confirmação, as saídas são "Voltar" e "Enviar e ver mural" (e o Esc); o "Fechar" do topo volta no mural.
+  // style.display, e não hidden: a regra geral de botões do curso venceria o atributo hidden.
+  const close=document.querySelector('#close-modal');
+  close.style.display='none';
   const error=el('p',{class:'mural-error',role:'alert'});
   const back=el('button',{type:'button',class:'secondary'},TEXT.confirmBack);
   const send=el('button',{type:'button',class:'mural-confirm-send'},TEXT.confirmSend);
@@ -168,6 +172,7 @@ function renderConfirm(target,title){
       shown.afterSent(target.closest('dialog'));
       target.replaceChildren();
       title.textContent=TEXT.muralTitle;
+      close.style.display='';
       const banner=el('p',{class:'mural-sent',role:'status',tabindex:'-1'},TEXT.sentBanner);
       target.append(banner);
       renderList(target);

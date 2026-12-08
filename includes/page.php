@@ -24,7 +24,7 @@ function clic_curso_route_base() {
 }
 
 /** Caminho lógico da requisição atual: "/curso/modulo-1/x" → "/modulo-1/x/"; "/curso" → "/". */
-function clic_curso_caminho_logico() {
+function clic_curso_logical_path() {
     $path = (string) wp_parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH);
     $path = rawurldecode($path);
     $base = clic_curso_route_base();
@@ -34,19 +34,19 @@ function clic_curso_caminho_logico() {
 }
 
 /** dist/rotas.json decodificado (lido uma vez por requisição). */
-function clic_curso_rotas() {
-    static $rotas = null;
-    if ($rotas === null) {
-        $file  = CLIC_CURSO_DIR . 'dist/rotas.json';
-        $rotas = file_exists($file) ? json_decode((string) file_get_contents($file), true) : [];
-        if (!is_array($rotas)) {
-            $rotas = [];
+function clic_curso_routes() {
+    static $routes = null;
+    if ($routes === null) {
+        $file   = CLIC_CURSO_DIR . 'dist/rotas.json';
+        $routes = file_exists($file) ? json_decode((string) file_get_contents($file), true) : [];
+        if (!is_array($routes)) {
+            $routes = [];
         }
     }
-    return $rotas;
+    return $routes;
 }
 
-function clic_curso_servir() {
+function clic_curso_serve() {
     $shell_file = CLIC_CURSO_DIR . 'dist/index.html';
     if (!file_exists($shell_file)) {
         status_header(503);
@@ -55,16 +55,16 @@ function clic_curso_servir() {
         exit;
     }
 
-    $caminho = clic_curso_caminho_logico();
-    $rotas   = clic_curso_rotas();
-    $rota    = $rotas[$caminho] ?? null;
-    $base    = clic_curso_route_base();
+    $course_path = clic_curso_logical_path();
+    $routes      = clic_curso_routes();
+    $route       = $routes[$course_path] ?? null;
+    $base        = clic_curso_route_base();
 
     // Endereço antigo, alias, código da tela ou a raiz do curso: leva ao endereço atual.
-    if ($rota && $rota['canonical'] !== $caminho) {
-        $destino = $base . ltrim($rota['canonical'], '/');
-        $query   = (string) wp_parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_QUERY);
-        wp_redirect($destino . ($query !== '' ? '?' . $query : ''), 301, 'CLIC Curso');
+    if ($route && $route['canonical'] !== $course_path) {
+        $target = $base . ltrim($route['canonical'], '/');
+        $query  = (string) wp_parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_QUERY);
+        wp_redirect($target . ($query !== '' ? '?' . $query : ''), 301, 'CLIC Curso');
         exit;
     }
 
@@ -73,14 +73,14 @@ function clic_curso_servir() {
     header('Referrer-Policy: strict-origin-when-cross-origin');
     header('Content-Type: text/html; charset=utf-8');
 
-    if (!$rota) {
+    if (!$route) {
         status_header(404);
         header('X-Robots-Tag: noindex');
     } else {
         status_header(200);
     }
 
-    echo clic_curso_montar_pagina((string) file_get_contents($shell_file), $rota, $caminho, $base);
+    echo clic_curso_build_page((string) file_get_contents($shell_file), $route, $course_path, $base);
     exit;
 }
 
@@ -90,7 +90,7 @@ function clic_curso_servir() {
  * - window.CLIC_CURSO com as bases de endereço, antes do script do curso (ver src/base.js);
  * - <title> e rel=canonical da tela.
  */
-function clic_curso_montar_pagina($html, $rota, $caminho, $base) {
+function clic_curso_build_page($html, $route, $course_path, $base) {
     $dist = CLIC_CURSO_URL . 'dist/';
     $html = str_replace(['="./', "='./"], ['="' . esc_url($dist), "='" . esc_url($dist)], $html);
 
@@ -100,9 +100,9 @@ function clic_curso_montar_pagina($html, $rota, $caminho, $base) {
     ], JSON_UNESCAPED_SLASHES);
     $head = "<script>window.CLIC_CURSO={$config};</script>\n";
 
-    if ($rota) {
-        $title = $rota['title'] . ' | CLIC';
-        $head .= '  <link rel="canonical" href="' . esc_url(home_url('/' . CLIC_CURSO_SLUG . $caminho)) . '">' . "\n";
+    if ($route) {
+        $title = $route['title'] . ' | CLIC';
+        $head .= '  <link rel="canonical" href="' . esc_url(home_url('/' . CLIC_CURSO_SLUG . $course_path)) . '">' . "\n";
         // Função no replace: um título com $ não vira referência de grupo.
         $html = preg_replace_callback('/<title>.*?<\/title>/s', function () use ($title) {
             return '<title>' . esc_html($title) . '</title>';

@@ -38,7 +38,7 @@ src/
   content/curso.json   todo o conteúdo do curso
   public/assets/       imagens, fontes e logos, copiados sem transformação (figma-*.svg, fotos WebP, subpastas por assunto)
 clic-curso.php         plugin: registra /curso/ e entrega a página (sem o tema do site)
-includes/pagina.php    404, redirecionamentos 301 e montagem da página a partir de dist/index.html
+includes/page.php      404, redirecionamentos 301 e montagem da página a partir de dist/index.html
 scripts/rotas.mjs      depois do build, cria uma página por endereço, o 404.html e o rotas.json
 server.mjs             servidor do npm run preview (sem dependências)
 vite.config.js         endereço base de cada modo e pasta de saída
@@ -94,7 +94,7 @@ O Pages só funciona com o repositório **público**. Para ligar, use Settings �
 
 ### Site do CLIC (WordPress)
 
-O plugin serve o curso em `/curso/` como uma página independente do tema, sem o cabeçalho, o rodapé e o `wp_head` do site, porque o curso tem cabeçalho próprio. A página é a mesma para quem está logado e para quem não está. O `includes/pagina.php`:
+O plugin serve o curso em `/curso/` como uma página independente do tema, sem o cabeçalho, o rodapé e o `wp_head` do site, porque o curso tem cabeçalho próprio. A página é a mesma para quem está logado e para quem não está. O `includes/page.php`:
 
 - lê o `dist/rotas.json`: endereços antigos, aliases, códigos de tela e a raiz `/curso/` levam ao endereço atual com 301; endereços desconhecidos recebem 404 (com `noindex`), e o curso mostra "Página não encontrada";
 - entrega o `dist/index.html` com o `<title>` e o `rel=canonical` da tela, e os cabeçalhos `X-Content-Type-Options: nosniff` e `Referrer-Policy: strict-origin-when-cross-origin`.

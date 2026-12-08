@@ -73,14 +73,10 @@
   .module-view .carousel{background:var(--module-surface);border-color:var(--module-border)}
   .module-view .carousel-panel{padding:28px}
   .module-view .screen-body .carousel-controls p,.module-view .screen-body .carousel-count{font-size:15px!important}
-  .module-view .layout.reflection-followup-layout{max-width:760px;min-height:calc(100dvh - 136px)}
-  .module-view .reflection-followup-layout .screen-body>p{font-size:26px!important;line-height:1.65!important}
-  .module-view .reflection-followup-layout .screen-body [data-name="Frase em destaque (compacta)"] p{font-size:30px!important}
-  .module-view main.supplemental-page{background:#fff}
+        .module-view main.supplemental-page{background:#fff}
   .module-view main.supplemental-page .carousel{background:var(--module-surface)}
 }
 @media(min-width:1100px) and (max-height:500px){
   .module-view .module-rail{position:absolute;height:auto;min-height:100dvh;overflow:visible}
-  .module-view .module-rail-full{margin-top:24px}
-  .module-view .reading{min-height:0}
+    .module-view .reading{min-height:0}
 }

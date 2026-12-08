@@ -4,7 +4,6 @@ const TARGETS=[
   ['.hist-dot','.hist-mark'],
   ['.m4w-pill','.m4w-pill'],
   ['.m3b-dot','.m3b-mark'],
-  ['.m3s-ring','.m3s-item'],
   ['.reader-tab','.reader-tab'],
   ['.understanding-toggle','.understanding-toggle'],
   ['.banking-toggle','.banking-toggle'],

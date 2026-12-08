@@ -1,5 +1,7 @@
 # Revisão da transposição
 
+> Registro histórico das rodadas de 24/11/2026. As contagens de telas (91 e 92) e as pendências de conferência visual listadas abaixo refletem aquele momento e não o estado atual: o site tem hoje 65 telas, descritas no `README.md`.
+
 Fonte visual: Figma CLIC-AVAMEC, página Piloto - Módulos. Extração em 24/11/2026. As telas sem contexto visual completo usam o manuscrito local, com os componentes já extraídos.
 
 - Conferência visual pendente por limite do Figma: M4-16

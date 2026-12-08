@@ -12,7 +12,6 @@
 .m3f .m3f-layer[aria-pressed="true"]{opacity:1;translate:0 -10px;filter:drop-shadow(0 12px 10px rgb(0 0 0 / .16));color:var(--cor-titulo,#2b2b2b)}
 .m3f .m3f-layer[aria-pressed="true"] .m3f-name{font-weight:600}
 .m3f .m3f-layer:focus-visible{outline:3px solid #2a4687;outline-offset:4px;border-radius:6px}
-.m3f .m3f-layer[data-invite]{animation-name:invite-glow;animation-duration:2.6s}
 .m3f-band{min-height:0;padding:26px 36px 28px;border-radius:20px;background:#eef6f9;border:1px solid #cfe3ea}
 .m3f-copy h2{margin:0 0 14px;font-size:22px;font-weight:600;line-height:1.25}
 .m3f-copy p{margin:0;font-size:18px;line-height:1.7;max-width:none;text-align:left}

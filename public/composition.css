@@ -10,9 +10,6 @@
 .header-brands .tc-logo{width:172px;height:auto}
 .intro-header-link{display:none;color:var(--cor-titulo);font-size:15px;text-decoration:none}
 .header-navigation{display:flex;align-items:center;gap:24px}
-.module-rail-course{margin:0 16px 20px}
-.module-rail-course h2{font-size:25px;line-height:1.3}
-.module-rail-course p{margin-top:56px;font-size:15px;color:var(--cor-texto-suave)}
 dialog.course-path-dialog{inset:0 auto 0 0}
 
 body.intro-page>.site-header{display:none}
@@ -93,19 +90,6 @@ body.intro-page:has(.page-nav){padding-bottom:0}
 .axes-common>p{grid-column:1/-1;text-align:center;font-size:15px!important;line-height:1.5!important}
 .axes-study-ending{display:grid;gap:24px}
 .axis-study-definition{margin:0}
-.composition-adaptation{width:100%;max-width:920px;margin:auto;display:flex;flex-direction:column;gap:32px}
-.adaptation-page-heading{display:flex;align-items:center;gap:16px}
-.adaptation-page-heading>img{flex:none;object-fit:contain}
-.adaptation-content{display:grid;grid-template-columns:minmax(0,640px) 201px;gap:48px;align-items:center}
-.adaptation-copy{display:flex;flex-direction:column;gap:16px;min-height:286px;justify-content:center}
-.adaptation-copy h2{font-size:22px;line-height:1.3}
-.adaptation-art{width:201px;height:auto;display:block}
-.adaptation-controls{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:640px;border-top:1px solid #e9eaf8;margin-top:24px;padding-top:8px;font-size:15px}
-.adaptation-controls button{font:inherit;font-size:15px;border:0;padding:8px 0;min-height:44px;background:transparent;color:var(--cor-titulo);text-align:left}
-.adaptation-controls button[aria-disabled="true"]{color:var(--cor-texto-suave);opacity:.55;cursor:default}
-.adaptation-controls button:last-of-type{text-align:right}
-.adaptation-count{font-size:15px;color:var(--cor-texto-suave);text-align:center}
-.adaptation-reader:focus-visible{outline:3px solid var(--cor-foco);outline-offset:10px;border-radius:4px}
 .composition-closing{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:center;justify-content:space-between;width:100%}
 .closing-copy{display:flex;flex-direction:column;gap:28px}
 .closing-copy h1{margin-bottom:20px}
@@ -125,9 +109,7 @@ body.intro-page:has(.page-nav){padding-bottom:0}
   .module-view .module-rail .header-brands{margin-bottom:12px}
   .module-view main,body.module-view:has(.page-nav) main{padding-top:24px}
   body.module-view .layout.no-aside{max-width:1012px}
-  body.module-view .reflection-followup-layout .screen-body{justify-content:flex-start;padding:0}
-  body.module-view .composition-adaptation{max-width:none;margin:0}
-  .module-view .reading>.composition-position{display:block}
+      .module-view .reading>.composition-position{display:block}
   .module-view .reading{min-height:calc(100dvh - 154px)}
   /* Conteúdo alinhado à largura do cabeçalho; linhas de texto corrido seguem em até 900 px. */
   .module-view .screen-body:not(.composed-screen){max-width:1012px;width:100%;margin-inline:0}
@@ -138,11 +120,9 @@ body.intro-page:has(.page-nav){padding-bottom:0}
   .module-view .page-nav{max-width:1012px}
   .module-view .composition-position .composition-institutions img{flex:none}
   .module-view .axes-study-grid{align-items:stretch}
-  .module-view .axes-study-card{min-height:411px}
-  .module-view .screen-body .axis-study-card p{font-size:20px!important;line-height:1.55!important}
+    .module-view .screen-body .axis-study-card p{font-size:20px!important;line-height:1.55!important}
   .module-view .axes-study-compact .axis-study-card{min-height:112px}
-  .module-view .composition-adaptation p{font-size:20px!important;line-height:1.55!important}
-  .module-view .axes-study-ending p{font-size:20px!important;line-height:1.55!important}
+    .module-view .axes-study-ending p{font-size:20px!important;line-height:1.55!important}
 }
 @media(max-width:1099px){
   .composition-heading .composition-institutions{display:none}
@@ -151,9 +131,7 @@ body.intro-page:has(.page-nav){padding-bottom:0}
   .axis-study-card{padding:20px 16px}
   .axis-study-card p{font-size:17px!important}
   .axis-study-card h2{font-size:20px}
-  .adaptation-content{grid-template-columns:minmax(0,1fr) 160px;gap:24px}
-  .adaptation-art{width:160px}
-}
+    }
 @media(min-width:1100px) and (max-width:1340px){
   .module-view .screen-body .axis-study-card p,.module-view .axes-study-ending p{font-size:18px!important;line-height:1.55!important}
   .axis-study-card{padding:24px 20px;gap:16px}
@@ -197,12 +175,7 @@ body.intro-page:has(.page-nav){padding-bottom:0}
   .axes-study-compact .axes-study-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   .axes-study-compact .axis-study-card{padding:16px 10px;min-height:98px}
   .axes-study-compact .axis-study-card h2{font-size:15px;line-height:1.3}
-  .adaptation-content{grid-template-columns:1fr;gap:24px}
-  .adaptation-copy{min-height:0}
-  .adaptation-art{width:180px;justify-self:center}
-  .adaptation-controls{gap:8px;font-size:13px}
-  .adaptation-controls button,.adaptation-count{font-size:13px}
-  .header-brands .tc-logo{width:140px;height:auto}
+            .header-brands .tc-logo{width:140px;height:auto}
 }
 @media(min-width:1100px) and (max-height:500px){
   .module-view .reading{min-height:0}
@@ -220,9 +193,7 @@ body.intro-page:has(.page-nav){padding-bottom:0}
 
 /* Janelas baixas: menu e grandes compreensões mais compactos. */
 @media(min-width:1100px) and (max-height:800px){
-  .module-rail-course p{margin-top:24px}
-  .module-rail-course h2{font-size:22px}
-  .module-view .module-rail-steps{gap:4px}
+      .module-view .module-rail-steps{gap:4px}
   .understandings-lead{padding-top:24px}
   .understanding-toggle{min-height:60px;padding-block:8px}
 }
@@ -343,16 +314,6 @@ body.module-view .composition-reader .carousel{min-height:clamp(380px,calc(100dv
 .using-programming-screen .using-card p{line-height:1.6!important}
 .using-programming-screen .using-conclusion{margin-top:8px;background:#e9eaf8;border-radius:18px;padding:22px 28px;max-width:none!important}
 @media(max-width:650px){.using-programming-screen .using-comparison{grid-template-columns:1fr!important;gap:40px!important}.using-programming-screen .using-card{min-height:0;padding:36px 24px 24px}.using-programming-screen .using-conclusion{padding:20px 24px}}
-
-/* Identificação visual da pausa de M1-06. */
-
-/* Quatro abordagens com opções visíveis e leitura em branco. */
-body.module-view .four-approaches-screen .carousel{background:transparent!important;padding:12px 0 16px 24px!important;border-radius:0;min-height:370px}
-body.module-view .four-approaches-screen .carousel-panel{padding:8px 0!important}
-body.module-view .four-approaches-screen .carousel-panel p{font-size:18px!important;line-height:1.6!important}
-body.module-view .four-approaches-screen .carousel-controls{border-top:1px solid #e9eaf8;padding-top:16px;margin-top:24px}
-.four-approaches-screen .carousel-controls button{border:0!important;background:transparent!important;padding:8px 0!important;min-height:44px}
-@media(max-width:900px){body.module-view .four-approaches-screen .carousel{padding-left:0!important}}
 
 /* Carrossel de cartões das quatro respostas. */
 .approach-deck-stage{position:relative;width:100%;padding:20px 76px 0 64px;isolation:isolate;margin-top:36px}

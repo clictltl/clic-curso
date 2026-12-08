@@ -4,7 +4,6 @@
 @media(min-width:801px){.m4f .m4p1-stage>.m4p1-part{align-self:start}}
 .m4f ul,.m4f ol{list-style:none;margin:0;padding:0}
 .screen-body.m4-passo1-screen .m4p1.m4f p,.screen-body.m4-passo1-screen .m4p1.m4f h3{margin:0}
-.m4f .m4p5-label{font-size:14px;line-height:1.3;color:var(--cor-texto,#3a3a3b);font-weight:400}
 
 /* Sequência viva */
 .m4f-chips{display:flex;flex-wrap:wrap;gap:12px 14px}
@@ -12,7 +11,6 @@
 .m4f-chip::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--c)}
 
 /* Sua vez */
-.m4f-eyebrow{color:#6b6b6e!important}
 .m4f-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
 .m4f-step-head{display:flex;align-items:center;gap:10px}
 .m4f-step{display:flex;flex-direction:column;gap:8px;padding:14px 16px;border-radius:16px;background:#fff;border:1.5px solid #ddd}
@@ -32,21 +30,9 @@
 .m4f-ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
 .m4f-idea{display:flex;flex-direction:column;gap:6px;padding:12px 16px;border-radius:16px;background:var(--c)}
 .m4f-novelo{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
-.m4f-novelo-text{display:flex;flex-direction:column;gap:clamp(12px,2vh,22px);align-items:flex-start}
 .screen-body.m4-passo1-screen .m4p1.m4f .m4f-q{font-size:17px!important;line-height:1.4!important}
 .m4f-novelo-img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 6px 18px rgb(0 0 0 / .16);border:1.5px solid #ddd}
-.m4f-materials{display:flex;flex-wrap:wrap;gap:16px}
-.m4f-material{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border-radius:999px;background:var(--c);font-size:18px;font-weight:600;color:var(--cor-titulo,#2b2b2b)}
-.screen-body.m4-passo1-screen .m4p1.m4f .m4f-note{color:#6b6b6e}
-
 /* Bastidores */
-.m4f-b{gap:clamp(16px,3.4vh,34px)}
-.m4f-thread{position:relative;display:flex;justify-content:space-between;align-items:center;width:100%;max-width:520px;height:36px}
-.m4f-thread .m4p1-thread{left:0;right:0}
-.m4f-station{position:relative;width:15%;height:auto}
-.m4f-station.m4f-off{filter:grayscale(1);opacity:.28}
-.screen-body.m4-passo1-screen .m4p1.m4f .m4f-body{font-size:18px!important;line-height:1.6!important;max-width:720px}
-
 /* O que levamos */
 .m4f-takes{position:relative;margin-top:clamp(40px,12vh,130px)}
 .m4f-take-line{position:absolute;left:0;right:0;top:36px;height:0}
@@ -61,22 +47,6 @@
   .m4f-steps,.m4f-ideas,.m4f-take-list,.m4f-novelo{grid-template-columns:1fr}
   .m4f-take-line{display:none}
 }
-
-/* Fórum */
-.screen-body.m4-passo1-screen .m4p1.m4f .m4f-forum-sub{font-weight:700;color:var(--cor-titulo,#2b2b2b)}
-.m4f-questions{display:flex;flex-direction:column;gap:10px;counter-reset:q}
-.m4f-questions li{counter-increment:q;position:relative;padding-left:34px;font-size:16px;line-height:1.45;color:var(--cor-texto,#3a3a3b)}
-.m4f-questions li::before{content:counter(q);position:absolute;left:0;top:1px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#2b2b2b;color:#fff;font-size:14px;font-weight:600}
-.m4f-answer{display:flex;flex-direction:column;gap:8px}
-.m4f-forum{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
-.m4f-answer textarea{box-sizing:border-box;width:100%;height:clamp(110px,17vh,170px);padding:12px 14px;border:1.5px solid #2d2d2e;border-radius:14px;font:inherit;font-size:16px;resize:vertical;background:#fff}
-.m4f-answer-row{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
-.m4f-answer-row .note-info{flex:1;font-size:13px!important;color:#6b6b6e}
-@media(max-width:800px){.m4f-forum{grid-template-columns:1fr}}
-.screen-body.m4-passo1-screen .m4p1.m4f .m4f-answer-row .note-info{font-size:13px!important;line-height:1.4!important;color:#6b6b6e}
-.m4f-answer-row [data-copy]{align-self:flex-start;width:auto}
-.m4f-thread{max-width:340px;height:30px;margin-bottom:6px}
-.m4f-station{width:13%}
 
 /* Respiro (07/12, noite): a autora pediu mais espaço entre os blocos e dentro dos desenhos. Vale para todas as telas-passo
    do Módulo 4 e vence os ajustes anteriores, que priorizavam não rolar. Em janelas baixas a página rola um pouco. */
@@ -105,42 +75,16 @@
   /* Demais telas-passo: cartões e painéis com o mesmo respiro */
   .m4f .m4f-step,.m4f .m4f-idea{padding:calc(var(--g) * .55) calc(var(--g) * .65);gap:calc(var(--g) * .3)}
   .m4f .m4f-steps,.m4f .m4f-ideas{gap:calc(var(--g) * .65)}
-  .m4f .m4f-questions{gap:calc(var(--g) * .35)}
-  .m4f .m4f-chips{gap:calc(var(--g) * .4) calc(var(--g) * .5)}
+    .m4f .m4f-chips{gap:calc(var(--g) * .4) calc(var(--g) * .5)}
 }
-.screen-body.m4-passo1-screen .m4p1.m4f .m4f-answer>.note-info{font-size:13px!important;line-height:1.4!important;color:#6b6b6e;margin:0}
-.screen-body.m4-passo1-screen .m4p1.m4f .m4f-answer-row [data-copy]{width:auto!important;align-self:flex-start;padding:10px 26px;min-height:42px}
-
-/* Fórum em três colunas (uma pergunta por coluna) e resposta embaixo; Novelo com a captura em largura total */
+/* Novelo com a captura em largura total */
 @media(min-width:801px){
-  .m4f .m4f-questions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--g) * .7);align-items:stretch;counter-reset:q}
-  .m4f .m4f-questions li{display:flex;flex-direction:column;gap:12px;padding:calc(var(--g) * .7) calc(var(--g) * .75);border-radius:16px;background:#fff;border:1.5px solid #ddd;font-size:16px}
-  .m4f .m4f-questions li::before{position:static;flex:none}
-  .m4f .m4f-answer{flex-direction:column}
-  .m4f .m4f-answer textarea{height:clamp(90px,13vh,130px)}
-  .m4f .m4f-answer-row{flex-direction:row;align-items:center;justify-content:space-between;gap:24px}
-  .m4f .m4f-answer>.note-info{order:3}
-  .m4f .m4f-novelo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"p q" "img img" "go go";gap:calc(var(--g) * .8) 32px;align-items:start}
+                .m4f .m4f-novelo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"p q" "img img" "go go";gap:calc(var(--g) * .8) 32px;align-items:start}
   .m4f .m4f-novelo-p{grid-area:p}
   .m4f .m4f-novelo-q{grid-area:q}
   .m4f .m4f-novelo-go{grid-area:go}
   .m4f .m4f-novelo-img{grid-area:img;width:100%;max-height:34vh;object-fit:contain;object-position:left top}
 }
-@media(min-width:801px){
-  .m4f .m4f-questions li{flex-direction:row;align-items:flex-start;gap:12px;padding:calc(var(--g) * .55) calc(var(--g) * .6);font-size:15px;line-height:1.45}
-  .m4f .m4f-questions li::before{margin-top:1px}
-}
-@media(min-width:801px){
-  .m4f .m4f-questions li{flex-direction:column;gap:8px;padding:14px 16px;font-size:14.5px;line-height:1.45}
-  .m4f .m4f-questions{align-items:stretch}
-}
-
-/* Fórum: acordeão aberto no desenho do Passo 4 (classes m4p4-*) */
-.m4f-acc{max-width:860px}
-.m4f .m4f-acc .m4p4-panel{padding:0 18px 16px}
-.screen-body.m4-passo1-screen .m4p1.m4f .m4f-acc .m4p4-panel p{font-size:16px!important;line-height:1.5!important}
-.m4f-acc .m4p4-item:nth-child(2) .m4p4-num{color:#2b2b2b}
-
 /* Bastidores: quatro cartões grandes empilhados (sanfona de um aberto por vez), sem bolotas no topo e sem submenu à direita */
 .screen-body.m4f-bastidores-screen .m4p1.m4f-bast{display:block;margin-top:0}
 .m4f-bacc{display:flex;flex-direction:column;gap:clamp(10px,1.8vh,16px);list-style:none;margin:0;padding:0}

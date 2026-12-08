@@ -1,8 +1,10 @@
-import {cp, mkdir, readFile, writeFile} from 'node:fs/promises';
+import {cp, mkdir, readFile, rm, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root=path.dirname(fileURLToPath(import.meta.url));
 const data=JSON.parse(await readFile(path.join(root,'content/curso.json'),'utf8'));
+// Limpa dist/ antes de copiar, para não sobrarem arquivos de builds antigos.
+await rm(path.join(root,'dist'),{recursive:true,force:true});
 await mkdir(path.join(root,'dist'),{recursive:true});
 await cp(path.join(root,'public'),path.join(root,'dist'),{recursive:true});
 await cp(path.join(root,'content/curso.json'),path.join(root,'dist/curso.json'));

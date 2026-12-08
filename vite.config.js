@@ -20,6 +20,14 @@ export default defineConfig(({mode})=>({
   },
   server:{port:5173,open:'/curso/'},
   plugins:[{
+    // O curso.json fica formatado no repositório (para o diff e o merge serem legíveis) e sai compacto
+    // no build: ~650 KB → ~380 KB antes da compressão.
+    name:'clic-curso-json-compacto',
+    generateBundle(_,bundle){
+      for(const file of Object.values(bundle))
+        if(file.type==='asset'&&file.fileName.endsWith('.json'))file.source=JSON.stringify(JSON.parse(String(file.source)));
+    }
+  },{
     // No GitHub Pages o curso é só para teste: não deve aparecer no Google.
     name:'clic-curso-noindex',
     transformIndexHtml:html=>mode==='pages'?html.replace('<head>','<head>\n  <meta name="robots" content="noindex, nofollow">'):html

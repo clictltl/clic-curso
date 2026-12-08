@@ -20,6 +20,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-Esta licença cobre apenas o código: `build.mjs`, `server.mjs` e os arquivos
-`.js` e `.css` de `public/`. O texto do curso e os materiais de terceiros
-seguem outras licenças. Ver `LICENSE-CONTEUDO.md`.
+Esta licença cobre apenas o código-fonte deste repositório. Não cobre o texto
+do curso (`src/content/curso.json`) nem os arquivos de `src/public/assets/`
+(imagens, fontes e logotipos), que seguem outras licenças. Ver
+`LICENSE-CONTEUDO.md`.

@@ -9,7 +9,7 @@ import {renderCarameloModal,ACTIVITY_SLIDE} from './caramelo-modal.js';
 import {createColoringAnimation} from './coloring-animation.js';
 import {composeScreen,moduleContext,transitionBetweenScreens,isOpening,isMoving} from './composition.js';
 import {clearCursoFimConfetti} from './curso-fim.js';
-import {attachAnswers,renderMural,MURAL_TITLE} from './answers.js';
+import {attachAnswers,renderMural} from './answers.js';
 const main=document.querySelector('main');
 const modal=document.querySelector('#modal');
 const DATA=await fetch(cursoUrl).then(r=>{if(!r.ok)throw Error('Conteúdo indisponível');return r.json();}).then(resolveAssets).catch(()=>null);
@@ -179,7 +179,7 @@ function attachNotes(container){
     field.value=readStore(key,'');field.addEventListener('input',()=>saveStore(key,field.value));
   });
   if(fields.length){
-    const hint=E('p',{class:'note-info',id:hintId},'Sua resposta fica somente neste navegador e pode se perder se os dados de navegação forem apagados.');
+    const hint=E('p',{class:'note-info',id:hintId},fields.length>1?'O texto destes campos fica guardado apenas neste navegador e pode se perder se os dados de navegação forem apagados.':'O texto deste campo fica guardado apenas neste navegador e pode se perder se os dados de navegação forem apagados.');
     fields.at(-1).after(hint);
   }
   for(const button of container.querySelectorAll('[data-copy]'))button.addEventListener('click',async()=>{
@@ -253,8 +253,8 @@ function openModal(key,trigger=document.activeElement,start=0){
   hideTip();clearConfetti();document.querySelector('#modal-title').textContent=key==='papert'?'Seymour Papert (1928 a 2016)':key==='freire'?'Paulo Freire (1921 a 1997)':key==='piaget'?'Jean Piaget (1896 a 1980)':key==='engrenagens'?'Engrenagens da minha infância':'O que são rotinas de pensamento?';
   const target=document.querySelector('#modal-content'),header=modal.querySelector('.modal-top');
   modal.insertBefore(header,target);target.replaceChildren();modal.classList.toggle('papert-modal',key==='papert'||key==='freire'||key==='piaget');
-  modal.classList.toggle('caramelo-modal',key==='caramelo');modal.classList.toggle('novelo-modal',key==='novelo');modal.classList.toggle('mural-modal',key==='mural');
-  if(key==='mural'){document.querySelector('#modal-title').textContent=MURAL_TITLE;renderMural(target);modal.showModal();modal.scrollTop=0;return;}
+  modal.classList.toggle('caramelo-modal',key==='caramelo');modal.classList.toggle('novelo-modal',key==='novelo');modal.classList.toggle('mural-modal',key==='mural'||key==='mural-send');
+  if(key==='mural'||key==='mural-send'){renderMural(target,key==='mural-send');modal.showModal();modal.scrollTop=0;return;}
   if(key==='caramelo'){document.querySelector('#modal-title').textContent='Caramelo';renderCarameloModal(target,modal,{start,onActivity:()=>saveStore('caramelo-atividade',[true])});modal.showModal();return;}
   if(key==='novelo'){document.querySelector('#modal-title').textContent='Conheça o Novelo';target.append(E('p',{},'Crie conversas e narrativas com caminhos diferentes. No Novelo, mensagens e perguntas se conectam por opções que você escolhe.'),E('img',{class:'novelo-preview',src:asset('/assets/novelo.webp'),alt:'Interface do Novelo com blocos de mensagens e conexões entre caminhos.'}),E('a',{class:'pill',href:'https://clic.tltlab.org/app/novelo/editor',target:'_blank',rel:'noopener noreferrer'},'Experimentar no Novelo'));modal.showModal();return;}
   const nodes=DATA.modals[key]||[];

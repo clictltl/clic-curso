@@ -23,4 +23,15 @@
 .mural-date{font-size:13px;color:var(--cor-texto-suave)}
 .mural-modal [hidden]{display:none!important}
 .mural-modal .mural-more,.mural-modal .mural-retry{align-self:center;min-height:38px;padding:6px 18px;font-size:15px}
+/* Confirmação do envio: a resposta como vai aparecer, as regras e os botões. */
+.mural-preview{display:flex;flex-direction:column;gap:8px}
+.mural-preview-label{font-size:15px;font-weight:500;color:var(--cor-titulo)}
+.mural-error:empty{display:none}
+.mural-error{padding:12px 16px;border-radius:12px;background:#fee4e2;color:var(--cor-titulo);font-size:15px}
+.mural-confirm-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px}
+.mural-confirm-actions>button{min-height:38px;padding:6px 18px;font-size:15px}
+.mural-confirm-actions>button:disabled{opacity:1;background:#fff;color:var(--cor-titulo)}
+/* Faixa depois do envio, no topo do mural. */
+.mural-sent{padding:12px 16px;border-radius:12px;background:#e3f1e4;color:var(--cor-titulo);font-weight:500}
+.mural-sent:focus{outline:none}.mural-sent:focus-visible{outline:3px solid var(--cor-foco);outline-offset:2px}
 @media(max-width:650px){.forum-card .answers-actions{flex-direction:column;align-items:flex-end}.forum-card .answers-actions .answers-open{order:1;margin-right:0}.mural-item{padding:16px 18px}.mural-fields{grid-template-columns:1fr;gap:2px}.mural-fields dd{margin-bottom:8px}}

@@ -9,11 +9,10 @@
 
 // Textos de interface do mural. O curso só existe em português (sem i18n); ficam aqui juntos para revisão.
 const TEXT={
-  notice:'Enviar para o mural é opcional. A resposta vai sem o seu nome e só aparece no mural depois de passar pela equipe do curso, que pode editar o texto. Não escreva nomes de pessoas nem de escolas. Depois de enviada, a resposta não pode ser apagada nem alterada por você.',
+  notice:'Enviar para o mural é opcional, mas gostaríamos muito de receber sua resposta. Ela vai sem o seu nome e passa pela equipe do curso antes de aparecer.',
   send:'Enviar para o mural',
   sending:'Enviando…',
   sentButton:'Enviada',
-  sent:'Resposta enviada. Ela aparece no mural depois de passar pela equipe do curso.',
   empty:'Escreva sua resposta antes de enviar.',
   tooLong:'Cada campo aceita até {max} caracteres. Encurte a resposta para enviar.',
   rateLimited:'Muitos envios a partir desta rede. Tente de novo mais tarde.',
@@ -29,9 +28,15 @@ const TEXT={
   muralEmpty:'Ainda não há respostas no mural desta pergunta.',
   muralError:'Não foi possível carregar o mural.',
   muralRetry:'Tentar de novo',
-  muralMore:'Carregar mais'
+  muralMore:'Carregar mais',
+  confirmTitle:'Enviar para o mural',
+  confirmYours:'Sua resposta',
+  confirmRules:'Sua resposta vai sem o seu nome e só aparece no mural depois de passar pela equipe do curso, que pode editar o texto. Confira se ela não tem nomes de pessoas nem de escolas. Depois de enviada, a resposta não pode ser apagada nem alterada por você.',
+  confirmWait:'Enquanto ela não aparece, veja o que outros participantes já compartilharam.',
+  confirmBack:'Voltar',
+  confirmSend:'Enviar e ver mural',
+  sentBanner:'Resposta enviada! Ela aparece aqui depois de passar pela equipe do curso.'
 };
-export const MURAL_TITLE=TEXT.muralTitle;
 
 const API=typeof window!=='undefined'?window.CLIC_CURSO?.answersApi:null;
 export const MAX_CHARS=2000;
@@ -45,8 +50,9 @@ function readQuestion(fields){
   if(!parts.length||parts.some(m=>!m||m[1]!==parts[0][1]))return null;
   return {question:parts[0][1],fieldNames:parts.map(m=>m[2])};
 }
-// Pergunta da tela aberta, usada pelo modal do mural.
+// Pergunta da tela aberta, usada pelo modal: {question, fieldNames, pending, submit, afterSent}.
 let shown=null;
+const openModal=(key,trigger)=>document.dispatchEvent(new CustomEvent('clic:open-modal',{detail:{key,trigger}}));
 
 const el=(tag,props={},...children)=>{const n=document.createElement(tag);for(const[k,v]of Object.entries(props)){if(k==='class')n.className=v;else n.setAttribute(k,String(v));}n.append(...children.filter(c=>c!=null));return n;};
 
@@ -78,7 +84,7 @@ export function attachAnswers(container,{notify,readStore,saveStore}){
 
   const send=el('button',{type:'button',class:'answers-send','aria-describedby':noticeId},TEXT.send);
   const open=el('button',{type:'button',class:'secondary answers-open','aria-haspopup':'dialog','aria-controls':'modal'},TEXT.muralOpen);
-  open.addEventListener('click',()=>document.dispatchEvent(new CustomEvent('clic:open-modal',{detail:{key:'mural',trigger:open}})));
+  open.addEventListener('click',()=>openModal('mural',open));
 
   const actions=el('div',{class:'answers-actions'},open);
   copy.replaceWith(actions);
@@ -86,9 +92,7 @@ export function attachAnswers(container,{notify,readStore,saveStore}){
 
   const storeKey=`mural-enviada:${question}`;
   const current=()=>Object.fromEntries(fieldNames.map((name,i)=>[name,fields[i].value.trim()]));
-  let sending=false;
   const refresh=()=>{
-    if(sending)return;
     const sent=readStore(storeKey,null)===signature(current());
     send.textContent=sent?TEXT.sentButton:TEXT.send;
     send.disabled=sent;
@@ -96,22 +100,28 @@ export function attachAnswers(container,{notify,readStore,saveStore}){
   for(const field of fields)field.addEventListener('input',refresh);
   refresh();
 
-  send.addEventListener('click',async()=>{
+  // Envio: devolve o status HTTP (0 sem conexão). Chamado pela confirmação, dentro do modal.
+  found.submit=async answer=>{
+    try{
+      const response=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',body:JSON.stringify({question,answer,website:trap.value})});
+      if(response.status===201)saveStore(storeKey,signature(answer));
+      return response.status;
+    }catch{return 0;}
+  };
+  // Depois do envio, o botão vira "Enviada" (desativado); ao fechar o modal, o foco vai para "Ver mural".
+  found.afterSent=dialog=>{
+    refresh();
+    dialog.addEventListener('close',()=>{if(send.disabled)open.focus({preventScroll:true});},{once:true});
+  };
+
+  // O botão confere o texto e abre a confirmação; o envio só acontece lá.
+  send.addEventListener('click',()=>{
     const answer=current();
     if(!Object.values(answer).some(Boolean)){notify(TEXT.empty);fields[0].focus();return;}
     const long=fields.find((f,i)=>answer[fieldNames[i]].length>MAX_CHARS);
     if(long){notify(TEXT.tooLong.replace('{max}',MAX_CHARS));long.focus();return;}
-    sending=true;send.disabled=true;send.setAttribute('aria-busy','true');send.textContent=TEXT.sending;
-    let status=0;
-    try{
-      const response=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',body:JSON.stringify({question,answer,website:trap.value})});
-      status=response.status;
-    }catch{status=0;}
-    sending=false;send.removeAttribute('aria-busy');
-    if(status===201){saveStore(storeKey,signature(answer));notify(TEXT.sent);}
-    else notify(status===429?TEXT.rateLimited:TEXT.error);
-    refresh();
-    if(send.disabled)open.focus({preventScroll:true});
+    found.pending=answer;
+    openModal('mural-send',send);
   });
 }
 
@@ -131,9 +141,52 @@ function renderItem(answer,fieldNames){
   return body;
 }
 
-/** Conteúdo do modal do mural (chamado pelo openModal do app.js, com o modal já limpo). */
-export function renderMural(target){
+/**
+ * Conteúdo do modal (chamado pelo openModal do app.js, com o modal já limpo).
+ * confirm=false: o mural. confirm=true: a confirmação do envio, que depois mostra o mural.
+ */
+export function renderMural(target,confirm=false){
   if(!API||!shown)return;
+  const title=document.querySelector('#modal-title');
+  if(confirm&&shown.pending)renderConfirm(target,title);
+  else{title.textContent=TEXT.muralTitle;renderList(target);}
+}
+
+function renderConfirm(target,title){
+  const {fieldNames,pending}=shown;
+  title.textContent=TEXT.confirmTitle;
+  const error=el('p',{class:'mural-error',role:'alert'});
+  const back=el('button',{type:'button',class:'secondary'},TEXT.confirmBack);
+  const send=el('button',{type:'button',class:'mural-confirm-send'},TEXT.confirmSend);
+  back.addEventListener('click',()=>target.closest('dialog')?.close());
+  send.addEventListener('click',async()=>{
+    send.disabled=back.disabled=true;send.setAttribute('aria-busy','true');send.textContent=TEXT.sending;error.replaceChildren();
+    const status=await shown.submit(pending);
+    send.removeAttribute('aria-busy');
+    if(status===201){
+      shown.pending=null;
+      shown.afterSent(target.closest('dialog'));
+      target.replaceChildren();
+      title.textContent=TEXT.muralTitle;
+      const banner=el('p',{class:'mural-sent',role:'status',tabindex:'-1'},TEXT.sentBanner);
+      target.append(banner);
+      renderList(target);
+      banner.focus();
+      return;
+    }
+    error.replaceChildren(status===429?TEXT.rateLimited:TEXT.error);
+    send.disabled=back.disabled=false;send.textContent=TEXT.confirmSend;
+  });
+  target.append(
+    el('section',{class:'mural-preview','aria-label':TEXT.confirmYours},el('p',{class:'mural-preview-label'},TEXT.confirmYours),el('div',{class:'mural-item'},renderItem(pending,fieldNames))),
+    el('p',{},TEXT.confirmRules),
+    el('p',{},TEXT.confirmWait),
+    error,
+    el('div',{class:'mural-confirm-actions'},back,send)
+  );
+}
+
+function renderList(target){
   const {question,fieldNames}=shown;
   const list=el('ul',{class:'mural-list'});
   const status=el('p',{class:'mural-status',role:'status'});

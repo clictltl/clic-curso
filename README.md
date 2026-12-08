@@ -108,7 +108,7 @@ O plugin serve o curso em `/curso/` como uma página independente do tema, sem o
 
 ### Mural das telas de fórum
 
-Nas telas de fórum (hoje M1-14, M2-17, M3-18 e M4-25-F), além de salvar a anotação no navegador, quem faz o curso pode enviar a resposta para o mural e ver as respostas já publicadas, num modal.
+Nas telas de fórum (hoje M1-14, M2-17, M3-18 e M4-25-F), além de salvar a anotação no navegador, quem faz o curso pode enviar a resposta para o mural e ver as respostas já publicadas, num modal. O botão "Enviar para o mural" abre uma confirmação com a resposta e as regras do envio; "Enviar e ver mural" envia e mostra o mural no mesmo modal.
 
 - **Envio sem identificação:** o plugin grava só a pergunta, o texto e a data (sem hora). Não grava usuário, IP nem identificador do navegador. Cada envio é uma resposta nova; quem enviou não pode apagar nem editar. O navegador guarda só um hash do texto enviado, para o botão mostrar "Enviada" até o texto mudar.
 - **Proteção:** campo escondido contra robôs e limite de 60 envios por hora para cada endereço de rede. O limite é contado num transient com o hash do IP, que expira em uma hora. Cada campo aceita até 2.000 caracteres.

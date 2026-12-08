@@ -6,3 +6,7 @@
 
 /* Reserva o espaço da barra de rolagem para o conteúdo não se deslocar entre telas. */
 html{scrollbar-gutter:stable}
+
+/* Antes de o curso montar a tela, o cabeçalho e o aviso de carregamento do HTML inicial não aparecem (não existem no curso). O aviso fica só para leitores de tela. */
+body:not(.intro-page):not(.module-view):not(.module-opening)>.site-header{display:none}
+main>.loading{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

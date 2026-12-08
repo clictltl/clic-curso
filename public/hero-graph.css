@@ -20,7 +20,7 @@
   stroke-dasharray:26 calc(var(--len) + 60);
   stroke-dashoffset:calc(var(--len) + 26);
   opacity:0;
-  animation:hg-pulse 4.8s ease-in-out calc(1.7s + var(--pulse-delay)) infinite;
+  animation:hg-pulse 4.8s ease-in-out calc(1.7s + var(--pulse-delay)) 1;
 }
 
 .hero-graph-node{

@@ -22,13 +22,21 @@ function launchConfetti(body){
   clearCursoFimConfetti();
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   if(document.body.dataset.screen!=='F-01'||!body?.isConnected)return;
+  // Duas camadas: a de baixo guarda as peças já pousadas e só é redesenhada quando muda; a de cima leva só as peças em
+  // movimento e é limpa a cada quadro. No celular o canvas usa resolução menor e há cerca de 40% menos peças.
+  const mobile=matchMedia('(max-width:650px)').matches;
+  const pieceScale=mobile?0.6:1;
+  const maxDpr=mobile?1.5:2;
+  const sCanvas=document.createElement('canvas');
+  sCanvas.className='cfim-canvas cfim-settled';
+  sCanvas.setAttribute('aria-hidden','true');
   const canvas=document.createElement('canvas');
   canvas.className='cfim-canvas';
   canvas.setAttribute('aria-hidden','true');
-  document.body.append(canvas);
-  const ctx=canvas.getContext('2d');
-  if(!ctx){canvas.remove();return;}
-  let width=innerWidth,height=innerHeight,dpr=Math.min(devicePixelRatio||1,2);
+  document.body.append(sCanvas,canvas);
+  const ctx=canvas.getContext('2d'),sctx=sCanvas.getContext('2d');
+  if(!ctx||!sctx){sCanvas.remove();canvas.remove();return;}
+  let width=innerWidth,height=innerHeight,dpr=Math.min(devicePixelRatio||1,maxDpr);
   let rafId=0,stopped=false,fired=0,elapsed=0;
   let navZones=[];
   const settled=[];
@@ -41,24 +49,27 @@ function launchConfetti(body){
     return zones;
   };
   const hitsNav=x=>navZones.some(([left,right])=>x>=left&&x<=right);
-  const drawPiece=(q,alpha)=>{
-    ctx.save();
-    ctx.globalAlpha=alpha;
-    ctx.translate(q.x,q.y);
-    ctx.rotate(q.rot);
-    if(q.kind<=1&&q.img.complete&&q.img.naturalWidth>0)ctx.drawImage(q.img,-q.s/2,-q.s*0.43,q.s,q.s*0.86);
+  // As bolotas (SVG) viram bitmaps uma única vez; desenhar o SVG girado a cada quadro era o custo principal no celular.
+  const SPRITE_W=30;
+  const sprites=[];
+  const drawPiece=(c,q,alpha)=>{
+    const cos=Math.cos(q.rot),sin=Math.sin(q.rot);
+    c.setTransform(cos*dpr,sin*dpr,-sin*dpr,cos*dpr,q.x*dpr,q.y*dpr);
+    c.globalAlpha=alpha;
+    const sp=q.kind<=1?sprites[q.imgIndex]:null;
+    if(sp)c.drawImage(sp,-q.s/2,-q.s*0.43,q.s,q.s*0.86);
     else{
-      ctx.fillStyle=q.color;
-      if(q.kind===2){ctx.beginPath();ctx.arc(0,0,q.s/2,0,6.283);ctx.fill();}
-      else if(q.kind===3)ctx.fillRect(-q.s/4,-q.s*1.4,q.s/2,q.s*2.8);
-      else ctx.fillRect(-q.s/2,-q.s*0.8,q.s,q.s*1.6);
+      c.fillStyle=q.color;
+      if(q.kind===2){c.beginPath();c.arc(0,0,q.s/2,0,6.283);c.fill();}
+      else if(q.kind===3)c.fillRect(-q.s/4,-q.s*1.4,q.s/2,q.s*2.8);
+      else c.fillRect(-q.s/2,-q.s*0.8,q.s,q.s*1.6);
     }
-    ctx.restore();
   };
   const drawSettled=()=>{
-    ctx.clearRect(0,0,width,height);
+    sctx.setTransform(1,0,0,1,0,0);
+    sctx.clearRect(0,0,sCanvas.width,sCanvas.height);
     for(const q of settled){
-      if(q.x>=8&&q.x<=width-8&&!hitsNav(q.x))drawPiece(q,1);
+      if(q.x>=8&&q.x<=width-8&&!hitsNav(q.x))drawPiece(sctx,q,1);
     }
   };
   const cleanup=()=>{
@@ -68,28 +79,35 @@ function launchConfetti(body){
     rafId=0;
     removeEventListener('resize',resize);
     canvas.remove();
+    sCanvas.remove();
     if(stopConfetti===cleanup)stopConfetti=null;
   };
   const finishAnimation=()=>{
     cancelAnimationFrame(rafId);
     rafId=0;
-    if(settled.length)drawSettled();
+    if(settled.length){ctx.clearRect(0,0,canvas.width,canvas.height);canvas.remove();drawSettled();}
     else cleanup();
   };
   const resize=()=>{
-    if(stopped||document.body.dataset.screen!=='F-01'||!body.isConnected||!canvas.isConnected){cleanup();return;}
-    width=innerWidth;height=innerHeight;dpr=Math.min(devicePixelRatio||1,2);
-    canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
-    ctx.setTransform(dpr,0,0,dpr,0,0);
+    if(stopped||document.body.dataset.screen!=='F-01'||!body.isConnected||!sCanvas.isConnected){cleanup();return;}
+    width=innerWidth;height=innerHeight;dpr=Math.min(devicePixelRatio||1,maxDpr);
+    canvas.width=sCanvas.width=Math.round(width*dpr);canvas.height=sCanvas.height=Math.round(height*dpr);
     navZones=getNavZones();
     for(const q of settled){q.x=q.rx*width;q.y=height-q.bottomOffset;}
     if(!rafId&&settled.length)drawSettled();
   };
   resize();
   addEventListener('resize',resize);
-  const imgs=BOLOTAS.map(b=>{
+  const imgs=BOLOTAS.map((b,i)=>{
     const im=new Image();
-    im.addEventListener('load',()=>{if(!stopped&&!rafId&&settled.length)drawSettled();},{once:true});
+    im.addEventListener('load',()=>{
+      if(stopped)return;
+      const w=Math.round(SPRITE_W*dpr),h=Math.round(w*0.86),c=document.createElement('canvas');
+      c.width=w;c.height=h;
+      c.getContext('2d').drawImage(im,0,0,w,h);
+      sprites[i]=c;
+      if(!rafId&&settled.length)drawSettled();
+    },{once:true});
     im.src=b.src;
     return im;
   });
@@ -107,13 +125,14 @@ function launchConfetti(body){
   const gravity=()=>Math.max(1750,height*2.55);
   const fire=shot=>{
     const g=gravity(),x0=shot.ox*width,y0=shot.oy*height;
-    for(let i=0;i<shot.n;i++){
+    const total=Math.round(shot.n*pieceScale);
+    for(let i=0;i<total;i++){
       if(shot.rain){
         const kind=Math.floor(Math.random()*5);
         parts.push({
           x:width*(0.04+Math.random()*0.92),y:-height*(0.03+Math.random()*0.32),vx:(Math.random()-0.5)*140,vy:60+Math.random()*180,kind,
           color:colors[Math.floor(Math.random()*colors.length)],
-          img:imgs[Math.floor(Math.random()*imgs.length)],
+          imgIndex:Math.floor(Math.random()*imgs.length),
           s:kind<=1?20+Math.random()*10:8+Math.random()*9,
           rot:Math.random()*6.283,vr:(Math.random()-0.5)*12,
           life:2.9+Math.random()*0.3,age:0,
@@ -132,7 +151,7 @@ function launchConfetti(body){
       parts.push({
         x:x0,y:y0,vx,vy,kind,
         color:colors[Math.floor(Math.random()*colors.length)],
-        img:imgs[Math.floor(Math.random()*imgs.length)],
+        imgIndex:Math.floor(Math.random()*imgs.length),
         s:kind<=1?20+Math.random()*10:8+Math.random()*9,
         rot:Math.random()*6.283,vr:(Math.random()-0.5)*14,
         life:canSettle?2.95+Math.random()*0.35:2.55+Math.random()*0.45,age:0,
@@ -157,7 +176,7 @@ function launchConfetti(body){
       finishAnimation();
       return;
     }
-    const dt=Math.min(Math.max((now-last)/1000,0),0.05);
+    const dt=Math.min(Math.max((now-last)/1000,0),0.1);
     last=now;
     elapsed+=dt;
     while(fired<shots.length&&elapsed>=shots[fired].t){
@@ -168,10 +187,8 @@ function launchConfetti(body){
     const g=gravity();
     const dampX=Math.exp(-dragX*dt),dampUp=Math.exp(-dragUp*dt),dampDown=Math.exp(-dragDown*dt);
     const settleDampX=Math.exp(-10*dt),settleDampR=Math.exp(-9*dt);
-    ctx.clearRect(0,0,width,height);
-    for(const q of settled){
-      if(q.x>=8&&q.x<=width-8&&!hitsNav(q.x))drawPiece(q,1);
-    }
+    ctx.setTransform(1,0,0,1,0,0);
+    ctx.clearRect(0,0,canvas.width,canvas.height);
     for(let i=parts.length-1;i>=0;i--){
       const q=parts[i];
       q.age+=dt;
@@ -187,12 +204,12 @@ function launchConfetti(body){
           if(q.x>10&&q.x<width-10&&!hitsNav(q.x)){
             q.y=q.floorY;q.rx=q.x/width;q.bottomOffset=Math.max(4,height-q.y);
             settled.push(q);
-            drawPiece(q,1);
+            drawPiece(sctx,q,1);
           }
           parts.splice(i,1);
           continue;
         }
-        drawPiece(q,1);
+        drawPiece(ctx,q,1);
         continue;
       }
       q.vy+=g*dt;
@@ -211,12 +228,12 @@ function launchConfetti(body){
           q.vx*=0.45;q.vr*=0.4;
           q.settling=true;
           bins[bin]++;
-          drawPiece(q,1);
+          drawPiece(ctx,q,1);
           continue;
         }
       }
       if(q.age>=q.life||q.y>height+48){parts.splice(i,1);continue;}
-      drawPiece(q,q.canSettle?1:Math.min(1,(q.life-q.age)/fadeWindow));
+      drawPiece(ctx,q,q.canSettle?1:Math.min(1,(q.life-q.age)/fadeWindow));
     }
     if(parts.length||fired<shots.length)rafId=requestAnimationFrame(frame);
     else finishAnimation();

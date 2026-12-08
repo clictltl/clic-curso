@@ -34,7 +34,7 @@ export function layersFlow(points){
     const b=el('button',{type:'button',class:'plain m3f-layer','aria-pressed':'false','aria-controls':'m3f-band'},
       el('span',{class:'m3f-shape'}),el('span',{class:'m3f-name'},`${i+1}  ${point.title}`));
     b.firstChild.append(layerSvg(i));
-    b.style.setProperty('--x',`${POS[i][0]/VW*100}%`);b.style.setProperty('--y',`${POS[i][1]/VH*100}%`);b.style.setProperty('--w',`${W/VW*100}%`);
+    b.style.setProperty('--n',String(i));b.style.setProperty('--x',`${POS[i][0]/VW*100}%`);b.style.setProperty('--y',`${POS[i][1]/VH*100}%`);b.style.setProperty('--w',`${W/VW*100}%`);
     b.addEventListener('click',()=>select(i));
     b.addEventListener('keydown',e=>{const n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:-1;if(n<0||n>=layers.length)return;e.preventDefault();select(n);layers[n].focus({preventScroll:true});});
     stage.append(b);return b;
@@ -42,6 +42,7 @@ export function layersFlow(points){
   band.id='m3f-band';
   function select(i){
     layers.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
+    layers[i].dataset.seen='';
     const content=el('div',{class:'m3f-copy'},el('h2',{},points[i].title),el('p',{},points[i].description));
     band.replaceChildren(content);
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches)content.animate([{opacity:0,translate:'0 10px'},{opacity:1,translate:'0 0'}],{duration:320,easing:'cubic-bezier(.22,1,.36,1)'});

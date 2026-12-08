@@ -5,7 +5,7 @@
 .screen-body.cfim-screen h1.cfim-title{font-size:clamp(38px,4.2vw,52px)!important;line-height:1.15!important;font-weight:500;color:var(--cor-titulo,#2b2b2b);text-align:center}
 
 /* Confetes em tela cheia (canvas criado por curso-fim.js) */
-.cfim-canvas{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:40}
+.cfim-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
 
 .cfim-top{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:16px;max-width:760px;margin:clamp(12px,3vh,36px) auto 0;text-align:center}
 .cfim-top-left{align-items:flex-start;text-align:left;max-width:860px;margin:clamp(8px,2vh,24px) 0 0}

@@ -47,6 +47,14 @@
   .m4f-steps,.m4f-ideas,.m4f-take-list,.m4f-novelo{grid-template-columns:1fr}
   .m4f-take-line{display:none}
 }
+/* Celular (08/12): bolotas de "O que levamos" menores e espaços verticais mais curtos, para os três itens ficarem juntos. */
+@media(max-width:650px){
+  .m4f-takes{margin-top:8px}
+  .m4f-take-list{gap:18px}
+  .m4f-take{gap:6px}
+  .m4f-take-dot{width:60px;padding-right:0}
+  .screen-body.m4f-levamos-screen .m4f-take p{line-height:1.5}
+}
 
 /* Respiro (07/12, noite): a autora pediu mais espaço entre os blocos e dentro dos desenhos. Vale para todas as telas-passo
    do Módulo 4 e vence os ajustes anteriores, que priorizavam não rolar. Em janelas baixas a página rola um pouco. */

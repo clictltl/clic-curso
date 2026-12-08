@@ -16,3 +16,10 @@
 .m3f-copy h2{margin:0 0 14px;font-size:22px;font-weight:600;line-height:1.25}
 .m3f-copy p{margin:0;font-size:18px;line-height:1.7;max-width:none;text-align:left}
 @media(max-width:700px){.m3f-name{font-size:11px}.m3f-band{padding:18px 20px}.m3f-copy h2{font-size:19px}.m3f-copy p{font-size:16px}}
+
+/* Celular: sem hover, o brilho de convite (3 ciclos e depois parado) indica as camadas ainda não abertas. */
+@keyframes m3f-invite{0%{filter:grayscale(1) contrast(.3) brightness(1.6) drop-shadow(0 0 0 rgba(215,89,48,.7))}60%{filter:grayscale(1) contrast(.3) brightness(1.6) drop-shadow(0 0 10px rgba(215,89,48,.8))}100%{filter:grayscale(1) contrast(.3) brightness(1.6) drop-shadow(0 0 0 rgba(215,89,48,0))}}
+@media(max-width:650px){
+  .m3f .m3f-layer[aria-pressed="false"]:not([data-seen]){filter:grayscale(1) contrast(.3) brightness(1.6) drop-shadow(0 0 6px rgba(215,89,48,.6));animation:m3f-invite 2.2s ease-out 3;animation-delay:calc(var(--n,0) * .25s)}
+}
+@media(max-width:650px) and (prefers-reduced-motion:reduce){.m3f .m3f-layer[aria-pressed="false"]:not([data-seen]){animation:none}}

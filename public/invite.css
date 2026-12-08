@@ -1,6 +1,7 @@
 /* Convite ao clique (invite.js) */
-[data-invite]{animation:invite-ring 2.2s ease-out infinite;animation-delay:var(--invite-delay,0s)}
-.m3b-dot[data-invite]{animation-name:invite-glow}
+/* Pulsa 3 vezes (cerca de 6,6 s) e para; o destaque parado fica (WCAG 2.2.2). */
+[data-invite]{box-shadow:0 0 0 5px rgba(215,89,48,.35);animation:invite-ring 2.2s ease-out 3;animation-delay:var(--invite-delay,0s)}
+.m3b-dot[data-invite]{box-shadow:none;filter:drop-shadow(0 0 6px rgba(215,89,48,.6));animation-name:invite-glow}
 @keyframes invite-ring{0%{box-shadow:0 0 0 0 rgba(215,89,48,.5)}70%,100%{box-shadow:0 0 0 12px rgba(215,89,48,0)}}
 @keyframes invite-glow{0%{filter:drop-shadow(0 0 0 rgba(215,89,48,.7))}60%{filter:drop-shadow(0 0 10px rgba(215,89,48,.75))}100%{filter:drop-shadow(0 0 0 rgba(215,89,48,0))}}
 @media(prefers-reduced-motion:reduce){[data-invite]{animation:none;box-shadow:0 0 0 5px rgba(215,89,48,.35)}.m3b-dot[data-invite]{box-shadow:none;filter:drop-shadow(0 0 6px rgba(215,89,48,.6))}}

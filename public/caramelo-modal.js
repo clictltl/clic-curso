@@ -53,7 +53,7 @@ export function renderCarameloModal(target,dialog,{start=0,onActivity}={}){
       media.append(el('ul',{class:'caramelo-steps'},...slide.steps.map(step=>el('li',{},
         el('img',{src:step.marker,alt:'',width:'24',height:'24'}),
         el('div',{},el('strong',{},step.title),el('p',{},step.text))))));
-      media.append(el('p',{class:'caramelo-mobile-note'},'Esta atividade funciona melhor no celular ou no tablet.'));
+      media.append(el('p',{class:'caramelo-mobile-note'},'Esta atividade funciona melhor no computador ou no tablet.'));
     }else if(index===0){
       media.append(el('div',{class:'caramelo-introduction'},
         el('img',{src:ASSETS+'mascote.svg',alt:'Mascote original do Caramelo, um cachorro visto de cima.',width:'170',height:'264'}),

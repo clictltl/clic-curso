@@ -195,6 +195,10 @@ body:has(#course-path[open]){overflow:hidden}
 .tooltip{background:#fff;color:var(--cor-texto);font-weight:400;text-decoration:none}
 .tooltip *{color:inherit!important;font-weight:400!important;text-decoration:none!important}
 .screen-body a,.screen-body .term,.screen-body .modal-link{text-decoration:none!important}
+/* Termos e fontes que abrem balão têm uma só linha: pontilhada (WCAG 1.4.1). Links comuns, modais (fundo laranja), pílulas, cartões e menus ficam sem sublinhado. */
+.screen-body .term{text-decoration:underline dotted!important;text-decoration-thickness:2px!important;text-underline-offset:3px!important}
+.screen-body .term:hover{text-decoration-thickness:2.5px!important}
+.tooltip .term,.tooltip a{text-decoration:none!important}
 
 #modal.caramelo-modal{width:1040px;max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);padding:24px 32px}
 #modal.caramelo-modal .modal-top{margin-bottom:16px;align-items:center}

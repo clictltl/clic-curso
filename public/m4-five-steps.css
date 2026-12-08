@@ -18,7 +18,7 @@
 .m4s-aula{font-family:var(--fonte-sans);font-size:13px;line-height:1.4;color:var(--cor-texto-suave,#6b6b6b)}
 .m4s-title{font-family:var(--fonte-sans);font-size:22px;font-weight:700;line-height:1.25;color:var(--cor-titulo,#2b2b2b)}
 .m4s-phrase{margin-bottom:8px;font-family:var(--fonte-sans);font-size:16px;line-height:1.55;color:var(--cor-texto,#3a3a3b);text-wrap:balance}
-.m4s-bolota img[data-invite]{animation-name:invite-glow;animation-duration:2.6s;box-shadow:none}
+.m4s-bolota img[data-invite]{animation-name:invite-glow;animation-duration:2.2s;box-shadow:none;filter:drop-shadow(0 0 6px rgba(215,89,48,.6))}
 .m4s-link:hover .m4s-title,.m4s-link:focus-visible .m4s-title{text-decoration:underline;text-underline-offset:4px}
 
 @media(prefers-reduced-motion:reduce){.m4s-bolota img[data-invite]{animation:none;filter:drop-shadow(0 0 6px rgba(215,89,48,.6))}.m4s-bolota img{transition:none}.m4s-link:hover .m4s-bolota img,.m4s-link:focus-visible .m4s-bolota img{transform:translate(-50%,-50%)}}

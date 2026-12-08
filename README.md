@@ -29,8 +29,7 @@ As anotações e o progresso ficam no `localStorage` do navegador, que é separa
 src/
   index.html           casca única: cabeçalho do curso, <main>, diálogos e as folhas de estilo
   base.js              endereços: converte caminhos do curso para o endereço publicado (ver abaixo)
-  answers.js, answers.css   mural das telas de fórum: envio da resposta e modal (só no WordPress)
-  i18n.js              textos de interface novos, com t('chave')
+  answers.js, answers.css   mural das telas de fórum: envio da resposta e modal (só no WordPress); os textos do mural ficam na constante TEXT
   app.js               roteamento, renderização, menu lateral, Sumário, percurso, balões, modais, anotações
   composition.js       montagem das telas por código (composeScreen) e transições entre telas
   m1-*, m2-*, m3-*, m4-*   um .js e/ou .css por tela ou família de telas

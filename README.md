@@ -125,7 +125,7 @@ Para publicar:
 2. Enviar para `wp-content/plugins/clic-curso/`: `clic-curso.php`, `includes/` e `dist/`, além de `LICENSE` e `LICENSE-CONTEUDO.md`. Não enviar `src/`, `node_modules/`, `scripts/` nem `dist-pages/`. Dentro de `dist/`, envie primeiro `assets/` e por último `index.html` e `routes.json`.
 3. Na primeira vez, ativar o plugin no painel. A ativação registra o endereço `/curso/`.
 4. Limpar o cache do LiteSpeed, que guarda as páginas do curso para visitantes.
-5. Os arquivos antigos de `dist/assets/` (com outro hash no nome) não são apagados pelo envio. Apague-os à mão depois de um dia, para não quebrar quem estiver com o curso aberto.
+5. Os arquivos antigos de `dist/assets/` (com outro hash no nome) não são apagados pelo envio. Apague-os à mão logo depois de limpar o cache. Quem estiver com o curso aberto nesse momento pode ver "Não foi possível carregar o curso" e resolve recarregando a página.
 
 ## Repositório original
 
